@@ -12,7 +12,7 @@
  * pada pembaruan berikutnya. File itu tidak pernah ikut ke GitHub.
  */
 var KRA = {
-  VERSI: 'API-1.1',
+  VERSI: 'API-1.2',
   PERAN: ['ADMIN', 'MANAGER', 'GILANG', 'FUAD', 'RYAN'],
   SESI_INGAT_HARI: 30,          // "Ingat di perangkat ini"
   SESI_SINGKAT_JAM: 14,         // tanpa centang Ingat
@@ -263,7 +263,7 @@ function aiAtur_(req, s) {
 function aiTes_(req, s) {
   var k = String(req.penyedia || '').toUpperCase(); if (!AI_P[k]) return { ok: false, message: 'Penyedia tidak dikenal' };
   if (!PROP.getProperty(AI_P[k].kunci)) return { ok: false, message: 'Kunci belum diisi' };
-  var t0 = Date.now(), r = aiPanggil_(k, { messages: [{ role: 'user', content: 'Balas satu kata: OK' }], max_tokens: 20 });
+  var t0 = Date.now(), r = aiPanggil_(k, { messages: [{ role: 'user', content: 'Balas satu kata: OK' }], max_tokens: 2048 });   // model berpikir (gpt-oss, gemini flash) butuh ruang token untuk berpikir dulu
   return r.ok ? { ok: true, ms: Date.now() - t0, model: r.model } : { ok: false, message: r.message };
 }
 function ai_(req, s) {
@@ -336,7 +336,7 @@ function aiGemini_(kunci, model, req) {
     });
     if (parts.length) isi.push({ role: m.role === 'assistant' ? 'model' : 'user', parts: parts });
   });
-  var body = { contents: isi, generationConfig: { maxOutputTokens: Math.min(+req.max_tokens || 3000, 8000) } };
+  var body = { contents: isi, generationConfig: { maxOutputTokens: Math.max(1024, Math.min(+req.max_tokens || 3000, 8000)) } };
   if (req.system) body.systemInstruction = { parts: [{ text: String(req.system) }] };
   if (req.tools && req.tools.length) body.tools = [{ functionDeclarations: req.tools.map(function (t) { return { name: t.name, description: t.description || '', parameters: aiSkema_(t.input_schema) }; }) }];
   var h = aiHttp_('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', { method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { 'x-goog-api-key': kunci }, payload: JSON.stringify(body) });
@@ -346,7 +346,7 @@ function aiGemini_(kunci, model, req) {
     if (p.text && !p.thought) out.push({ type: 'text', text: p.text });
     else if (p.functionCall) { var tu = { type: 'tool_use', id: 'g' + Date.now() + (n++), name: p.functionCall.name, input: p.functionCall.args || {} }; if (p.thoughtSignature) tu.sig = p.thoughtSignature; out.push(tu); }
   });
-  if (!out.length) return { ok: false, message: 'Gemini menjawab kosong' + (c.finishReason ? ' (' + c.finishReason + ')' : ''), limit: false };
+  if (!out.length) return { ok: false, message: 'Gemini menjawab kosong' + (c.finishReason ? ' (' + c.finishReason + ')' : '') + (h.json.promptFeedback && h.json.promptFeedback.blockReason ? ' diblokir: ' + h.json.promptFeedback.blockReason : ''), limit: false };
   var pakai = out.some(function (b) { return b.type === 'tool_use'; });
   return { ok: true, model: model, hasil: { content: out, model: model, stop_reason: pakai ? 'tool_use' : c.finishReason === 'MAX_TOKENS' ? 'max_tokens' : 'end_turn' } };
 }
@@ -364,14 +364,15 @@ function aiGroq_(kunci, model, req) {
       if (teks) msgs.push({ role: 'user', content: teks });
     }
   });
-  var body = { model: model, messages: msgs, max_completion_tokens: Math.min(+req.max_tokens || 3000, 8000) };
+  var body = { model: model, messages: msgs, max_completion_tokens: Math.max(1024, Math.min(+req.max_tokens || 3000, 8000)) };
+  if (/gpt-oss/i.test(model)) { body.reasoning_effort = 'low'; body.include_reasoning = false; }   // penalaran ikut memakan jatah token; tanpa ini jawaban bisa kosong
   if (req.tools && req.tools.length) body.tools = req.tools.map(function (t) { return { type: 'function', 'function': { name: t.name, description: t.description || '', parameters: t.input_schema || { type: 'object', properties: {} } } }; });
   var h = aiHttp_('https://api.groq.com/openai/v1/chat/completions', { method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { Authorization: 'Bearer ' + kunci }, payload: JSON.stringify(body) });
   if (h.kode < 200 || h.kode >= 300) return aiGagal_('Groq', h);
   var ch = (h.json.choices || [])[0] || {}, msg = ch.message || {}, out = [];
   if (msg.content) out.push({ type: 'text', text: String(msg.content) });
   (msg.tool_calls || []).forEach(function (t) { var a = {}; try { a = JSON.parse((t['function'] || {}).arguments || '{}'); } catch (x) {} out.push({ type: 'tool_use', id: t.id, name: (t['function'] || {}).name, input: a }); });
-  if (!out.length) return { ok: false, message: 'Groq menjawab kosong', limit: false };
+  if (!out.length) return { ok: false, message: 'Groq menjawab kosong' + (ch.finish_reason ? ' (' + ch.finish_reason + ')' : ''), limit: false };
   return { ok: true, model: model, hasil: { content: out, model: model, stop_reason: (msg.tool_calls || []).length ? 'tool_use' : ch.finish_reason === 'length' ? 'max_tokens' : 'end_turn' } };
 }
 

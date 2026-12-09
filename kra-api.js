@@ -119,21 +119,22 @@
   }
   var db = { doc: docRef, collection: kolRef };
 
-  /* ---- "sample": Tanya asisten lewat API Claude (di server) ---- */
+  /* ---- "sample": Tanya asisten lewat server (Gemini / Groq, bergantian bila satu kena limit) ---- */
   function sample(input, opts) {
     opts = opts || {};
     var msgs = (typeof input === 'string' ? [{ role: 'user', content: input }] : input.map(function (m) { return { role: m.role, content: String(m.content) }; }));
     var gabung = []; msgs.forEach(function (m) { var a = gabung[gabung.length - 1]; if (a && a.role === m.role && typeof a.content === 'string') a.content += '\n\n' + m.content; else gabung.push(m); });
     var alat = (opts.tools || []).map(function (t) { return { name: t.name, description: t.description, input_schema: t.inputSchema || { type: 'object', properties: {} } }; });
-    var semua = '', putaran = 0, sig = opts.signal;
+    var semua = '', putaran = 0, sig = opts.signal, penyedia = '', cadangan = false;
     function batal() { return { code: 'cancelled', message: 'Dihentikan', text: semua }; }
     function langkah() {
       if (sig && sig.aborted) return Promise.reject(batal());
       var t = token(); if (!t) return Promise.reject({ code: 'not_granted', message: 'Belum masuk' });
-      return kirim({ aksi: 'ai', token: t, model: opts.model, messages: gabung, tools: alat.length ? alat : undefined }).then(function (res) {
+      return kirim({ aksi: 'ai', token: t, messages: gabung, tools: alat.length ? alat : undefined, penyedia: penyedia || undefined }).then(function (res) {
         if (sig && sig.aborted) throw batal();
         if (!res || !res.ok) { if (res && res.code === 'sesi_habis') sesiHabis(); throw { code: (res && res.code) || 'upstream_error', message: res && res.message, text: semua || undefined }; }
-        var m = res.hasil || {}, isi = m.content || [], teks = isi.filter(function (b) { return b.type === 'text'; }).map(function (b) { return b.text; }).join('');
+        var m = res.hasil || {}; if (m.penyedia) { penyedia = m.penyedia; if (m.cadangan) cadangan = true; }
+        var isi = m.content || [], teks = isi.filter(function (b) { return b.type === 'text'; }).map(function (b) { return b.text; }).join('');
         if (teks) { var delta = (semua ? '\n\n' : '') + teks; semua += delta; if (opts.onText) try { opts.onText({ text: semua, delta: delta }); } catch (e) {} }
         var pakai = isi.filter(function (b) { return b.type === 'tool_use'; });
         if (m.stop_reason === 'tool_use' && pakai.length && putaran++ < 5) {
@@ -147,7 +148,7 @@
         }
         if (!semua) throw { code: 'empty_completion', message: 'Jawaban kosong' };
         var model = String(m.model || '');
-        return { text: semua, truncated: m.stop_reason === 'max_tokens', modelTierApplied: 'default', modelApplied: opts.model && model.indexOf(opts.model) === 0 ? opts.model : undefined };
+        return { text: semua, truncated: m.stop_reason === 'max_tokens', modelTierApplied: 'default', penyedia: penyedia, model: model, cadangan: cadangan };
       });
     }
     return Promise.resolve().then(langkah);
@@ -159,6 +160,15 @@
   window.claude = { use: function (n) { return Promise.resolve(n === 'mcp' ? mcp : n === 'db' ? db : n === 'sample' ? sample : null); } };
 
   /* ---- masuk/keluar: dipakai halaman (lihat build.py) ---- */
+  function sesiKirim(body) {   // aksi akun/AI yang butuh sesi; server lama (API-1.0) menjawab "Aksi tidak dikenal"
+    var t = token(); if (!t) return Promise.reject({ code: 'not_granted', message: 'Belum masuk' });
+    body.token = t;
+    return kirim(body).then(function (r) {
+      if (r && r.code === 'sesi_habis') { sesiHabis(); throw { code: 'sesi_habis', message: r.message }; }
+      if (r && r.ok === false && /Aksi tidak dikenal/i.test(r.message || '')) return { ok: false, message: 'Server dashboard masih versi lama. Jalankan UPDATE_DASHBOARD.bat untuk memperbaruinya.' };
+      return r;
+    });
+  }
   var AKSES = {}, NAMA = {};
   (function () { var inf = info(), skr = Date.now(), t = token(); Object.keys(inf).forEach(function (k) { if (inf[k] && inf[k].exp > skr) { AKSES[k] = inf[k].peran; NAMA[k] = inf[k].nama; } else delete inf[k]; }); simpanInfo(inf);
     if (t && !AKSES[t]) { try { localStorage.removeItem(SESI_KEY); sessionStorage.removeItem(SESI_KEY); } catch (e) {} } })();
@@ -175,6 +185,10 @@
         return r.token;
       });
     },
+    gantiKode: function (lama, baru) { return sesiKirim({ aksi: 'gantiKode', lama: lama, baru: baru }); },
+    aiInfo: function () { return sesiKirim({ aksi: 'aiInfo' }); },
+    aiAtur: function (o) { return sesiKirim({ aksi: 'aiAtur', urutan: o && o.urutan, kunci: o && o.kunci, model: o && o.model }); },
+    aiTes: function (k) { return sesiKirim({ aksi: 'aiTes', penyedia: k }); },
     keluar: function () {
       var t = token(); if (!t) return;
       var inf = info(); delete inf[t]; simpanInfo(inf); delete AKSES[t];

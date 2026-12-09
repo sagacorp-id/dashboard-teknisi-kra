@@ -12,7 +12,7 @@
  * pada pembaruan berikutnya. File itu tidak pernah ikut ke GitHub.
  */
 var KRA = {
-  VERSI: 'API-1.2',
+  VERSI: 'API-1.3',
   PERAN: ['ADMIN', 'MANAGER', 'GILANG', 'FUAD', 'RYAN'],
   SESI_INGAT_HARI: 30,          // "Ingat di perangkat ini"
   SESI_SINGKAT_JAM: 14,         // tanpa centang Ingat
@@ -223,17 +223,25 @@ function dbHapus_(path) {
 
 /* ================= Tanya asisten: Gemini & Groq (gratis), bergantian bila satu kena limit ================= */
 var AI_P = {
-  GEMINI: { kunci: 'GEMINI_API_KEY', model: 'GEMINI_MODEL', cadangan: ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-flash-lite-latest'] },
+  GEMINI: { kunci: 'GEMINI_API_KEY', model: 'GEMINI_MODEL', cadangan: ['gemini-flash-lite-latest', 'gemini-2.5-flash-lite', 'gemini-flash-latest'] },
   GROQ: { kunci: 'GROQ_API_KEY', model: 'GROQ_MODEL', cadangan: ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'] }
 };
 var AI_ATUR = ['ADMIN', 'MANAGER', 'GILANG'];
 function aiUrutan_() {
-  var u = String(PROP.getProperty('AI_URUTAN') || 'GEMINI,GROQ').toUpperCase().split(',').map(function (x) { return x.trim(); }).filter(function (x) { return AI_P[x]; });
+  var u = String(PROP.getProperty('AI_URUTAN') || 'GROQ,GEMINI').toUpperCase().split(',').map(function (x) { return x.trim(); }).filter(function (x) { return AI_P[x]; });
   Object.keys(AI_P).forEach(function (k) { if (u.indexOf(k) < 0) u.push(k); });
   return u;
 }
 function aiAda_() { return Object.keys(AI_P).some(function (k) { return !!PROP.getProperty(AI_P[k].kunci); }); }
 function aiModel_(k) { return PROP.getProperty(AI_P[k].model) || AI_P[k].cadangan[0]; }
+function aiBawaanV13_() {   // sekali saja: Groq jadi nomor 1 (paling cepat), Gemini pakai Flash Lite
+  try {
+    if (PROP.getProperty('AI_BAWAAN_V13')) return;
+    PROP.setProperty('AI_URUTAN', 'GROQ,GEMINI');
+    var gm = PROP.getProperty('GEMINI_MODEL'); if (gm && !/lite/i.test(gm)) PROP.deleteProperty('GEMINI_MODEL');
+    PROP.setProperty('AI_BAWAAN_V13', '1');
+  } catch (x) {}
+}
 function kunciAwalPindah_() {   // Kunci.js (dibuat .bat dari api-keys.ini) → Script Properties, sekali saja
   try {
     if (typeof KUNCI_AWAL_ !== 'function') return;
@@ -243,6 +251,7 @@ function kunciAwalPindah_() {   // Kunci.js (dibuat .bat dari api-keys.ini) → 
     if (k.AI_URUTAN) PROP.setProperty('AI_URUTAN', String(k.AI_URUTAN));
     PROP.setProperty('KUNCI_AWAL_TANDA', tanda);
   } catch (x) {}
+  finally { aiBawaanV13_(); }
 }
 function aiInfo_(s) {
   kunciAwalPindah_();

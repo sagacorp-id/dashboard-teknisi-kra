@@ -2,13 +2,13 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI Asisten Teknisi Karanganyar</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.4">
+<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.4.1">
 <link rel="icon" type="image/png" sizes="32x32" href="ikon/ikon-32.png">
 <link rel="apple-touch-icon" href="ikon/ikon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Teknisi KRA">
 <script src="config.js"></script>
-<script src="kra-api.js?v=14"></script>
+<script src="kra-api.js?v=14b"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -2649,6 +2649,14 @@ html::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.6); backgrou
   body.side-mini #side.side .nav-i[aria-current="page"] .nav-badge { box-shadow: 0 0 0 2px #1d50e6 !important; }
   :root[data-theme="dark"] body.side-mini .side-ind { background: rgba(255,255,255,.18) !important; }
 }
+
+/* lama respon jawaban AI */
+.tools .ai-ms { align-self: center; font-size: 11px; font-variant-numeric: tabular-nums; padding: 2px 8px; border-radius: 999px; margin-left: 8px; white-space: nowrap; background: rgba(47,158,99,.12); color: #1f7a4a; }
+.tools .ai-ms.sedang { background: rgba(201,151,58,.14); color: #8a5d12; }
+.tools .ai-ms.lambat { background: rgba(217,32,48,.10); color: #b3202d; }
+[data-theme="dark"] .tools .ai-ms { background: rgba(80,200,140,.16); color: #8fe3b6; }
+[data-theme="dark"] .tools .ai-ms.sedang { background: rgba(230,180,80,.16); color: #f0cb85; }
+[data-theme="dark"] .tools .ai-ms.lambat { background: rgba(255,110,120,.16); color: #ff9ea6; }
 </style>
 </head><body>
 
@@ -3598,7 +3606,7 @@ html::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.6); backgrou
       if (state.role) { doneDocId = null; bukaDoneDoc(); }
     });
     (window.KRA_CLAUDE || window.claude).use('sample').then(function (s) {
-      sample = s;
+      sample = s ? function (a, o) { var t0 = Date.now(); return s(a, o).then(function (r) { try { if (r && typeof r === 'object') r.ms = Date.now() - t0; } catch (e) {} return r; }); } : s;   // catat lama respon
       if (!s) { $('quick').hidden = true; $('askForm').hidden = true; bubble('ai', '<p>Asisten AI hanya aktif saat halaman dibuka di claude.ai.</p>'); }
     });
   } else {
@@ -10072,7 +10080,7 @@ html::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.6); backgrou
       'Daftar Pendingan serta Retur, Lempar & Komplain bisa ditampilkan Grid atau Detail dengan animasi perpindahan', 'Progres target servis, sparepart, pekan ini dan unit hari ini',
       'Ceklis KPI: kalender bulan (jumlah tercentang & status hari) dan dropdown Status hari mengikuti pilihan di sheet KPI', 'Rekap Harian ikut tercatat di sheet SID (tab _REKAP_HARIAN); bisa diedit dari dashboard atau langsung di sheet',
       'Notifikasi hal mendesak + notifikasi browser; pengaturan untuk semua teknisi: foto profil, ganti password, keluar, performa tampilan', 'Masuk dengan satu kolom kode akses beranimasi + tombol Tampilkan kode',
-      'Tanya Asisten dengan 2 penyedia AI gratis: Gemini dan Groq, otomatis pindah bila satu kena limit', 'Edit SID · Ket. jasa: nominal jasa yang belum pernah diisi wajib diisi manual, lalu diingat dan otomatis dipakai untuk unit berikutnya (nominal baru menggantikan yang lama)', 'Perpindahan halaman: konten muncul dari blur, sorotan menu transparan meluncur ke menu tujuan, angka di kartu naik dari 0', 'Scrollbar tipis mengikuti sudut kartu dan warna tema', 'Kotak centang rapi dan tombol + Tambah jasa terlihat di tema gelap', 'Ryan: kartu Form Done memakai Form TSL', 'Versi dashboard: neon saat disorot, kembang api & konfeti saat diklik'] },
+      'Tanya Asisten dengan 2 penyedia AI gratis: Groq (utama, cepat) dan Gemini Flash Lite, otomatis pindah bila satu kena limit; tiap jawaban menampilkan lama respon', 'Edit SID · Ket. jasa: nominal jasa yang belum pernah diisi wajib diisi manual, lalu diingat dan otomatis dipakai untuk unit berikutnya (nominal baru menggantikan yang lama)', 'Perpindahan halaman: konten muncul dari blur, sorotan menu transparan meluncur ke menu tujuan, angka di kartu naik dari 0', 'Scrollbar tipis mengikuti sudut kartu dan warna tema', 'Kotak centang rapi dan tombol + Tambah jasa terlihat di tema gelap', 'Ryan: kartu Form Done memakai Form TSL', 'Versi dashboard: neon saat disorot, kembang api & konfeti saat diklik'] },
     { v: 'v1.3', tgl: '8 Des 2026', isi: ['Daftar Pendingan: satu kartu per unit (sheet + nota SID digabung), tanpa Compare/Tabel', 'Tombol Selesai/Cancel/Ubah menulis ke sheet dan SID sekaligus; Edit SID "Ket. jasa" + ceklis Selesai service',
       'Simpan ke sheet langsung tanpa langkah Periksa', 'Cari nomor faktur SRV-/PJT-', 'Rekap Bulanan: nomor SID bertanggal ganda, SRV ≠ PJT, DP part tidak dihitung, nama teknisi di LAP & jam baca LAP'] },
     { v: 'v1.2', tgl: '8 Des 2026', isi: ['Belum dibagi untuk Fuad & Ryan; format DEADSTOK rekap harian', 'Ryan: Form Done TSL (kirim otomatis lewat skrip SID v5.8), agenda awal/pulang format TSL, urutan pendingan second di atas (juga di sheet)',
@@ -10400,7 +10408,7 @@ html::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.6); backgrou
   });
   /* ---------- Tanya Asisten: 3 penyedia AI cadangan (Gemini, Groq, OpenRouter) ---------- */
   var AI_P = {
-    GEMINI: { nama: 'Google Gemini', model: 'gemini-flash-latest', link: 'https://aistudio.google.com/apikey', ket: 'aistudio.google.com' },
+    GEMINI: { nama: 'Google Gemini', model: 'gemini-flash-lite-latest', link: 'https://aistudio.google.com/apikey', ket: 'aistudio.google.com' },
     GROQ: { nama: 'Groq', model: 'openai/gpt-oss-120b', link: 'https://console.groq.com/keys', ket: 'console.groq.com' },
   };
   var aiInfo = null;
@@ -10410,7 +10418,7 @@ html::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.6); backgrou
   }
   function aiIsiRender() {
     var box = $('aiIsi'); if (!box || !aiInfo) return;
-    var ur = (aiInfo.urutan || ['GEMINI', 'GROQ']).filter(function (k) { return AI_P[k]; });
+    var ur = (aiInfo.urutan || ['GROQ', 'GEMINI']).filter(function (k) { return AI_P[k]; });
     box.innerHTML = '<div class="save-st">Pertanyaan dikirim ke penyedia nomor 1. Kalau penuh, kena limit atau error, otomatis pindah ke nomor 2.</div>' +
       '<div class="ai-l">' + ur.map(function (k, i) {
         var p = AI_P[k] || { nama: k, model: '' }, on = aiInfo.ada && aiInfo.ada[k], ek = (aiInfo.ekor && aiInfo.ekor[k]) || '';
@@ -10426,7 +10434,7 @@ html::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.6); backgrou
   function aiMuat() { if (!$('aiIsi') || !window.KRA || !window.KRA.aiInfo) return; window.KRA.aiInfo().then(function (r) { if (r && r.ok === false) { $('aiIsi').innerHTML = '<div class="save-st">' + esc(r.message || 'Status AI tidak terbaca.') + '</div>'; return; } aiInfo = r || {}; aiIsiRender(); }, function (e) { $('aiIsi').innerHTML = '<div class="save-st">Status AI tidak terbaca: ' + esc((e && e.message) || String(e)) + '</div>'; }); }
   $('aturModal').addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('#atAi button'); if (!b || !aiInfo) return;
-    var kartu = b.closest('.ai-p'), k = kartu && kartu.getAttribute('data-ai'), ur = (aiInfo.urutan || ['GEMINI', 'GROQ']).filter(function (k) { return AI_P[k]; }), i = ur.indexOf(k);
+    var kartu = b.closest('.ai-p'), k = kartu && kartu.getAttribute('data-ai'), ur = (aiInfo.urutan || ['GROQ', 'GEMINI']).filter(function (k) { return AI_P[k]; }), i = ur.indexOf(k);
     var simpanKunci = function () { var o = {}; Array.prototype.forEach.call(document.querySelectorAll('#atAi .ai-p'), function (x) { var v = x.querySelector('.ai-in').value.trim(); if (v) o[x.getAttribute('data-ai')] = v; }); return o; };
     if (b.classList.contains('ai-up') || b.classList.contains('ai-dn')) {
       var j = b.classList.contains('ai-up') ? i - 1 : i + 1; if (j < 0 || j >= ur.length) return;
@@ -10446,9 +10454,20 @@ html::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.6); backgrou
     }
   });
   var _aiModel14 = aiModel;
-  aiModel = function (el, res) {
+  function aiWaktu(ms) { return ms < 1000 ? ms + ' ms' : (ms / 1000).toFixed(ms < 10000 ? 1 : 0).replace('.', ',') + ' dtk'; }
+  var _aiModelW = function (el, res) {
     if (!(res && res.penyedia)) return _aiModel14(el, res);
     try { var bar = el.querySelector('.tools'); if (!bar || bar.querySelector('.ai-model')) return; var sp = document.createElement('span'); sp.className = 'ai-model'; var p = AI_P[res.penyedia] || { nama: res.penyedia }; sp.textContent = p.nama + (res.model ? ' · ' + String(res.model).split('/').pop().replace(/:free$/, '') : ''); sp.title = 'Dijawab ' + p.nama + (res.cadangan ? ' (cadangan: penyedia sebelumnya penuh/limit)' : ''); bar.appendChild(sp); } catch (e) {}
+  };
+  aiModel = function (el, res) {
+    _aiModelW(el, res);
+    try {
+      if (!(res && res.ms > 0)) return;
+      var bar = el.querySelector('.tools'); if (!bar || bar.querySelector('.ai-ms')) return;
+      var t = document.createElement('span'); t.className = 'ai-ms'; t.textContent = '⏱ ' + aiWaktu(res.ms); t.title = 'Lama respon (sampai jawaban lengkap)';
+      t.classList.add(res.ms < 3000 ? 'cepat' : res.ms < 10000 ? 'sedang' : 'lambat');
+      var m = bar.querySelector('.ai-model'); if (m) m.after(t); else { t.style.marginLeft = 'auto'; bar.appendChild(t); }
+    } catch (e) {}
   };
 
   $('aturModal').addEventListener('change', function (ev) {

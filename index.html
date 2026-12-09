@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Teknisi KRA">
 <script src="config.js"></script>
-<script src="kra-api.js?v=14b"></script>
+<script src="kra-api.js?v=141"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -2657,6 +2657,8 @@ html::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.6); backgrou
 [data-theme="dark"] .tools .ai-ms { background: rgba(80,200,140,.16); color: #8fe3b6; }
 [data-theme="dark"] .tools .ai-ms.sedang { background: rgba(230,180,80,.16); color: #f0cb85; }
 [data-theme="dark"] .tools .ai-ms.lambat { background: rgba(255,110,120,.16); color: #ff9ea6; }
+/* tema gelap: sorotan menu lebar tetap transparan (sebelumnya putih menutupi teks putih) */
+:root[data-theme="dark"] .side-ind { background: rgba(255,255,255,.16) !important; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.38), 0 10px 22px -10px rgba(0,0,0,.8) !important; }
 </style>
 </head><body>
 
@@ -10071,8 +10073,13 @@ html::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.6); backgrou
   try { $('cariQ').setAttribute('placeholder', 'Cari nama + seri, atau no faktur (SRV-051226007)'); } catch (e) {}
 
   /* ============ KRA standalone v1.4 (9 Des 2026): tampilan baru ============ */
-  var KRA_VERSI = 'v1.4';
+  var KRA_VERSI = 'v1.4.1';
   var KRA_LOG = [
+    { v: 'v1.4.1', tgl: '9 Des 2026', isi: ['Perbaikan: tombol Tes Tanya Asisten tidak lagi "menjawab kosong" (model berpikir kehabisan jatah token)',
+      'Tanya Asisten lebih cepat: Groq jadi penyedia utama, Gemini memakai Flash Lite sebagai cadangan',
+      'Setiap jawaban asisten menampilkan lama respon (hijau < 3 dtk, kuning 3–10 dtk, merah > 10 dtk)',
+      'Perbaikan: menu kiri di tema gelap, menu aktif tidak lagi tertutup sorotan putih',
+      'Perbaikan alat update: server dashboard dikirim ke akun Google yang benar (AKUN INTER AI), skrip SID tidak tersentuh'] },
     { v: 'v1.4', tgl: '9 Des 2026', isi: ['Tampilan baru biru identitas toko (foto latar hanya di layar masuk) dengan kartu putih padat; kontras teks memenuhi WCAG AA',
       'Header satu baris: shift, status PC (hijau neon saat aktif, merah seperti listrik putus saat tidak tersambung), Refresh, sakelar tema Light/Dark, notifikasi, foto profil; tanggal & jam di atas sapaan',
       'Tema berganti langsung dengan animasi lingkaran, tanpa layar muat', 'Menu kiri berupa rail ikon di tepi kiri: riak & ikon memantul saat diklik, label muncul saat disorot, badge AI',

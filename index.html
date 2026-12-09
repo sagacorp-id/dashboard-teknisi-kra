@@ -2,13 +2,13 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI Asisten Teknisi Karanganyar</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.4.2">
+<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.4.4">
 <link rel="icon" type="image/png" sizes="32x32" href="ikon/ikon-32.png">
 <link rel="apple-touch-icon" href="ikon/ikon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Teknisi KRA">
 <script src="config.js"></script>
-<script src="kra-api.js?v=142"></script>
+<script src="kra-api.js?v=144"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -5706,7 +5706,7 @@ html::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.6); backgrou
     if (!jualAktif()) return null;
     var P = rbPeriode(bln), digit = function (k) { return String(k).replace(/\D/g, ''); };
     var dalam = function (iso) { return P ? !!P.set[iso] : iso.slice(0, 7) === bln; };
-    var sidSemua = state.jual.filter(function (x) { return dalam(x.tgl); }), sid = sidSemua.filter(function (x) { return x.tab === t; });
+    var sidSemua = state.jual.filter(function (x) { return dalam(x.tgl); }), sid = sidSemua.filter(function (x) { return x.tab === t && !rbDp(x) && !rbToko(x.item); });   // v1.4.3: nota DP part bukan servis ditunggu
     var batas = new Date(); batas.setDate(batas.getDate() - 44);
     var o = { n: sid.length, total: sid.reduce(function (a, x) { return a + x.jumlah; }, 0), periode: P, lap: null, hanyaSid: [], hanyaLap: [], sebagian: (P ? P.awal : bln + '-01') < msIso(batas) };
     if (!P) return o;
@@ -7616,6 +7616,7 @@ html::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.6); backgrou
         if (pc.sisaA.length) hc += '<p><b>Ada di Daftar Cancel, belum di tab CANCEL (' + pc.sisaA.length + '):</b> admin belum mencatat, atau unitnya belum diambil.</p>' + rbLi(pc.sisaA.map(function (a) { return esc(a.nama) + ' · ' + esc(a.seri) + ' · ' + esc(a.kat); })) + rbSalinBtn('Mohon dicek di tab CANCEL LAP SERVIS ' + nm + ' (teknisi ' + t + '):\n' + pc.sisaA.map(function (a) { return '- ' + a.nama + ' ' + a.seri + ' (' + a.kat + ')'; }).join('\n'));
         out.push(rbItem(L + ': ' + x.a + ' vs ' + x.b, hc));
       } else if (/^Srv ditunggu/.test(L) && R.J) {
+        if (/dashboard/.test(L)) { out.push(rbItem(L + ': ' + x.a + ' vs ' + x.b, rbTungguHtml(t, rk, bln))); return; }
         out.push(rbItem(L + ': ' + x.a + ' vs ' + x.b, (R.J.hanyaSid.length ? '<p><b>Nota T: di SID, belum di LAP SERVIS:</b> ' + R.J.hanyaSid.map(esc).join(', ') + '</p>' : '') + (R.J.hanyaLap.length ? '<p><b>Di LAP SERVIS, tidak bertanda T: ' + esc(t) + ' di SID:</b> ' + R.J.hanyaLap.map(esc).join(', ') + '</p>' : '') + (/dashboard/.test(L) ? '<p>Baris "Ditunggu" di Daftar Service Jadi ditambah lewat Kelola Sheet › + Servis ditunggu.</p>' : '')));
       }
     });
@@ -10077,8 +10078,11 @@ html::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.6); backgrou
   try { $('cariQ').setAttribute('placeholder', 'Cari nama + seri, atau no faktur (SRV-051226007)'); } catch (e) {}
 
   /* ============ KRA standalone v1.4 (9 Des 2026): tampilan baru ============ */
-  var KRA_VERSI = 'v1.4.2';
+  var KRA_VERSI = 'v1.4.4';
   var KRA_LOG = [
+    { v: 'v1.4.4', tgl: '10 Des 2026', isi: ['Rekap Bulanan: ongkos kerja / ongkos kirim (mis. PJT-031226004) dihitung sebagai pendapatan toko (kolom OTHER), tidak masuk unit dibayar maupun servis ditunggu teknisi; baris "Ditunggu" berisi ongkos ditandai supaya dihapus dari Daftar Service Jadi'] },
+    { v: 'v1.4.3', tgl: '10 Des 2026', isi: ['Rekap Bulanan · cancel & cek normal dihitung per baris tab CANCEL LAP SERVIS menurut kategorinya (tidak lagi dari kolom cancel/non yang dicentang admin)',
+      'Rekap Bulanan · servis ditunggu: nota DP part tidak dihitung (pelunasannya masuk nota SRV); baris "Ditunggu" dicocokkan satu per satu dengan nota jual T: di SID (tanggal + pekerjaan) dan yang tidak berpasangan ditampilkan'] },
     { v: 'v1.4.2', tgl: '10 Des 2026', isi: [
       'Perbaikan: kalender Ceklis KPI tanggal 8 tidak lagi terbaca 0/12 (angka "Total Hari Aktif" di sheet ikut terbaca sebagai tanggal); persentase sekarang sama dengan Persentase KPI di sheet; kalender langsung diperbarui setelah mencentang',
       'Rekap Bulanan · unit dibayar: nomor nota salah ketik (SRV-0212260015 = SRV-021226015) tetap cocok, nota yang diinput dobel di LAP SERVIS ditandai, penjualan barang tanpa jasa (charger, SSD) tidak dihitung sebagai unit, dan nota jual tanpa tanda teknisi di SID diberi keterangan',
@@ -11154,7 +11158,7 @@ html::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.6); backgrou
   var _kodeKunci141 = kodeKunci;
   kodeKunci = function (k) { var s = String(k || '').toUpperCase().trim(), m = s.match(/^(.*?)(\d{10})$/); if (m && m[2].charAt(6) === '0') s = m[1] + m[2].slice(0, 6) + m[2].slice(7); return _kodeKunci141(s); };
   // nota jual dihitung sebagai unit hanya bila ada jasanya (penjualan barang seperti charger/SSD tidak)
-  var JASA_KATA = /^(INSTAL|INSTALL|AKTIVASI|SERVICE|SERVIS|SERVISE|SETTING|RESET|REFILL|ISI |FLUSHING|ONGKOS KERJA|BIAYA|CLEAN|KURAS|BACKUP|PASANG|GANTI|PERBAIKAN|EDIT|UPGRADE|CEK|REPARASI|BONGKAR|RECOVERY|UPDATE|FORMAT|SCAN|PERAWATAN|TUNE)/;
+  var JASA_KATA = /^(INSTAL|INSTALL|AKTIVASI|SERVICE|SERVIS|SERVISE|SETTING|RESET|REFILL|ISI |FLUSHING|BIAYA|CLEAN|KURAS|BACKUP|PASANG|GANTI|PERBAIKAN|EDIT|UPGRADE|CEK|REPARASI|BONGKAR|RECOVERY|UPDATE|FORMAT|SCAN|PERAWATAN|TUNE)/;
   var jasaSet = null, jasaSrc = null;
   function normJasa(x) { return String(x || '').toUpperCase().replace(/\(X\d+\)/g, '').replace(/[^A-Z0-9]/g, ''); }
   function adaJasa(item) {
@@ -11164,10 +11168,67 @@ html::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.6); backgrou
   var _rbUnitBayar141 = rbUnitBayar;
   rbUnitBayar = function (t, bln) {
     var U = _rbUnitBayar141(t, bln); if (!U) return U;
-    U.barang = U.jual.filter(function (x) { return !adaJasa(x.item); });
-    if (U.barang.length) { U.jual = U.jual.filter(function (x) { return adaJasa(x.item); }); U.n = U.srv.length + U.jual.length; }
+    U.barang = U.jual.filter(function (x) { return !adaJasa(x.item) || rbToko(x.item); });
+    if (U.barang.length) { U.jual = U.jual.filter(function (x) { return adaJasa(x.item) && !rbToko(x.item); }); U.n = U.srv.length + U.jual.length; }
     return U;
   };
+
+  /* ---------- v1.4.3: Rekap Bulanan cancel & servis ditunggu ---------- */
+  // cancel: LAP SERVIS dihitung per baris tab CANCEL (kategori), bukan dari kolom "cancel"/"non" yang dicentang admin
+  var _rbRingkas143 = rbRingkas;
+  rbRingkas = function (t, rk, bln) {
+    var R = _rbRingkas143(t, rk, bln);
+    try {
+      var ada = (state.lapRinci || []).some(function (r) { return String(r[0]).trim() === bln && String(r[1]).trim() === 'CANCEL'; });
+      if (ada) {
+        var lC = rbRinci(bln, 'CANCEL', t), hit = function (g) { return lC.filter(function (r) { return g.indexOf(String(r[12]).trim()) >= 0; }).length; };
+        R.baris.forEach(function (x) {
+          var g = x.label === 'Cancel user + cancel teknisi' ? ['Cancel User', 'Cancel Teknisi'] : x.label === 'Cek normal + garansi' ? ['Cek Normal', 'Unit Masih Garansi SC'] : null;
+          if (!g) return;
+          var lama = x.b; x.b = hit(g); x.sb = 'tab CANCEL · per baris' + (lama != null && lama !== x.b ? ' (kolom ' + (g[0] === 'Cancel User' ? 'cancel' : 'non') + ' dicentang: ' + lama + ')' : '');
+          x.selisih = x.a - x.b;
+        });
+        R.nSelisih = R.baris.filter(function (x) { return x.selisih; }).length;
+      }
+      R.baris.forEach(function (x) {
+        if (x.label !== 'Srv ditunggu: dashboard ↔ SID') return;
+        x.a = rk.jadi.filter(function (a) { return /^\s*DI\s*TUNGGU/i.test(a.nama) && !rbToko(a.seri); }).length; x.selisih = x.b == null ? null : x.a - x.b;
+      });
+      R.nSelisih = R.baris.filter(function (x) { return x.selisih; }).length;
+    } catch (e) {}
+    return R;
+  };
+  // servis ditunggu: cocokkan baris "Ditunggu" Daftar Service Jadi dengan nota jual T: di SID (tanggal + pekerjaan)
+  // ongkos kerja / ongkos kirim = pendapatan toko (kolom OTHER di LAP SERVIS), bukan pekerjaan teknisi
+  function rbToko(item) {
+    var p = String(item || '').toUpperCase().split(/[;+]/).map(function (x) { return x.trim(); }).filter(function (x) { return x && !/^GARANSI/.test(x); });
+    return p.length > 0 && p.every(function (x) { return /^(ONGKOS\s*(KERJA|KIRIM)|ONGKIR|ONGKOS)\b/.test(x); });
+  }
+  function rbIsoDmy(s) { var m = String(s || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/); if (!m) return ''; var y = m[3].length === 2 ? '20' + m[3] : m[3]; return y + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2); }
+  function rbKata(s) { return String(s || '').toUpperCase().replace(/\(X\d+\)/g, ' ').replace(/[^A-Z0-9]+/g, ' ').split(' ').filter(function (w) { return w.length > 2 && !/^(DAN|GARANSI|MINGGU)$/.test(w); }); }
+  function rbTungguHtml(t, rk, bln) {
+    var P = rbPeriode(bln), dalam = function (iso) { return P ? !!P.set[iso] : iso.slice(0, 7) === bln; };
+    var D = rk.jadi.filter(function (a) { return /^\s*DI\s*TUNGGU/i.test(a.nama) && !rbToko(a.seri); }).map(function (a) { return { a: a, iso: rbIsoDmy(a.tgl), w: rbKata(a.seri) }; });
+    var S = (state.jual || []).filter(function (x) { return x.tab === t && dalam(x.tgl) && !rbDp(x) && !rbToko(x.item); }).map(function (x) { return { x: x, iso: x.tgl, w: rbKata(x.item) }; });
+    var pakai = {};
+    var cocok = function (s, ketat) {
+      for (var i = 0; i < D.length; i++) {
+        if (pakai[i] || D[i].iso !== s.iso) continue;
+        if (ketat && !s.w.some(function (w) { return D[i].w.indexOf(w) >= 0 || D[i].w.some(function (v) { return v.indexOf(w) === 0 || w.indexOf(v) === 0; }); })) continue;
+        pakai[i] = 1; return true;
+      }
+      return false;
+    };
+    var sisaS = S.filter(function (s) { return !cocok(s, true); }).filter(function (s) { return !cocok(s, false); });
+    var sisaD = D.filter(function (d, i) { return !pakai[i]; });
+    var h = '<p>Baris "Ditunggu" di Daftar Service Jadi dicocokkan dengan nota jual bertanda T: ' + esc(t) + ' di SID menurut tanggal dan pekerjaannya. Nota <b>DP part</b> tidak dihitung (pelunasannya masuk di nota SRV), begitu juga <b>ongkos kerja / ongkos kirim</b> (pendapatan toko, kolom OTHER).</p>';
+    var tk = rk.jadi.filter(function (a) { return /^\s*DI\s*TUNGGU/i.test(a.nama) && rbToko(a.seri); });
+    if (tk.length) h += '<p><b>Baris "Ditunggu" berisi ongkos (' + tk.length + '):</b> pendapatan toko, sebaiknya dihapus dari Daftar Service Jadi supaya tidak ikut unit & jasa teknisi.</p>' + rbLi(tk.map(function (a) { return esc(a.seri) + ' · ' + esc(a.tgl); }));
+    if (sisaS.length) h += '<p><b>Nota T: di SID, belum ada baris "Ditunggu" (' + sisaS.length + '):</b> tambahkan lewat Kelola Sheet › + Servis ditunggu.</p>' + rbLi(sisaS.map(function (s) { return '<span class="mono">' + esc(s.x.kode) + '</span> ' + esc(s.x.item) + ' · ' + sidTgl(s.x.tgl); }));
+    if (sisaD.length) h += '<p><b>Baris "Ditunggu" tanpa nota T: ' + esc(t) + ' di SID (' + sisaD.length + '):</b> nota jualnya belum diberi tanda teknisi (T ' + esc(t) + '), bertanggal lain, atau baris ini dobel.</p>' + rbLi(sisaD.map(function (d) { return esc(d.a.seri) + ' · ' + esc(d.a.tgl); }));
+    if (!sisaS.length && !sisaD.length) h += '<p>Semua baris sudah berpasangan.</p>';
+    return h;
+  }
 
   (function pulihkan() {
     var h = null;

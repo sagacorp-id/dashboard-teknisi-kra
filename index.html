@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Teknisi KRA">
 <script src="config.js"></script>
-<script src="kra-api.js?v=141"></script>
+<script src="kra-api.js?v=141b"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -10079,6 +10079,7 @@ html::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.6); backgrou
       'Tanya Asisten lebih cepat: Groq jadi penyedia utama, Gemini memakai Flash Lite sebagai cadangan',
       'Setiap jawaban asisten menampilkan lama respon (hijau < 3 dtk, kuning 3–10 dtk, merah > 10 dtk)',
       'Perbaikan: menu kiri di tema gelap, menu aktif tidak lagi tertutup sorotan putih',
+      'Perbaikan: kalender Ceklis KPI tanggal 8 tidak lagi terbaca 0/12 (angka "Total Hari Aktif" di sheet ikut terbaca sebagai tanggal); persentase sekarang sama dengan Persentase KPI di sheet; kalender langsung diperbarui setelah mencentang',
       'Perbaikan alat update: server dashboard dikirim ke akun Google yang benar (AKUN INTER AI), skrip SID tidak tersentuh'] },
     { v: 'v1.4', tgl: '9 Des 2026', isi: ['Tampilan baru biru identitas toko (foto latar hanya di layar masuk) dengan kartu putih padat; kontras teks memenuhi WCAG AA',
       'Header satu baris: shift, status PC (hijau neon saat aktif, merah seperti listrik putus saat tidak tersambung), Refresh, sakelar tema Light/Dark, notifikasi, foto profil; tanggal & jam di atas sapaan',
@@ -10786,7 +10787,10 @@ html::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.6); backgrou
       if (cell(rows, h, 1).toUpperCase() !== 'KEGIATAN HARIAN') continue;
       for (var c = 2; c < 30; c++) {
         var v = cell(rows, h, c); if (!/^\d+$/.test(v)) continue;
+        // kolom tanggal selalu diikuti kolom "Jam" di baris bawahnya; angka lain di baris judul (mis. "Total Hari Aktif 8") bukan tanggal
+        if (!/^Jam/i.test(cell(rows, h + 1, c + 1))) continue;
         var hari = +v, n = 0, tot = 0, ttdRow = -1;
+        if (hari < 1 || hari > 31 || peta[hari]) continue;
         for (var r = h + 2; r < rows.length; r++) { var nm = cell(rows, r, 1); if (!nm) break; if (/^TTD/i.test(nm)) { ttdRow = r; break; } tot++; if (/^TRUE$/i.test(cell(rows, r, c))) n++; }
         peta[hari] = { col: c, n: n, tot: tot, ttdRow: ttdRow, ttd: ttdRow >= 0 ? cell(rows, ttdRow, c) : '' };
       }
@@ -10827,21 +10831,24 @@ html::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.6); backgrou
     var box = $('kpiKal'); if (!box) return;
     var iso = KS.iso || ksIso(), d = new Date(iso + 'T00:00:00'), y = d.getFullYear(), m = d.getMonth(), hariIni = tglLokal();
     var awal = (new Date(y, m, 1).getDay() + 6) % 7, jml = new Date(y, m + 1, 0).getDate(), P = KS.peta || {};
-    var lengkap = 0, lewat = 0, ditampil = 0;
+    var lengkap = 0, lewat = 0, aktif = 0, libur = 0, poin = 0, poinTot = 0;
     var sel = '';
     for (var i = 0; i < awal; i++) sel += '<span class="kk-c kk-kosong" aria-hidden="true"></span>';
     for (var h = 1; h <= jml; h++) {
       var di = y + '-' + ('0' + (m + 1)).slice(-2) + '-' + ('0' + h).slice(-2), x = P[h], lb = ksLabel(x), nanti = di > hariIni;
-      if (!nanti && x) { ditampil++; if ((x.tot && x.n >= x.tot) || lb.c === 'st-lain') lengkap++; else lewat++; }
+      if (!nanti && x) {
+        if (lb.c === 'st-lain') libur++;
+        else if (x.n > 0 || di < hariIni) { aktif++; poin += x.n; poinTot += x.tot; if (x.tot && x.n >= x.tot) lengkap++; else lewat++; }
+      }
       sel += '<button type="button" class="kk-c' + (di === iso ? ' kk-pilih' : '') + (di === hariIni ? ' kk-kini' : '') + (nanti ? ' kk-nanti' : '') + (lb.c ? ' ' + lb.c : '') + '" data-kk="' + di + '"' + (nanti ? ' disabled' : '') +
         ' aria-label="' + h + ' ' + BLN14[m] + (x ? ', ' + x.n + ' dari ' + x.tot + ' tercentang' : '') + (lb.t ? ', ' + esc(lb.t) : '') + '"' + (di === iso ? ' aria-current="date"' : '') + '><b>' + h + '</b>' +
         (x ? '<span class="kk-n">' + x.n + '/' + x.tot + '</span>' : '') + (lb.t ? '<span class="kk-st">' + esc(lb.t) + '</span>' : '') + '</button>';
     }
-    var pct = ditampil ? Math.round(lengkap / ditampil * 100) : 0;
+    var pct = poinTot ? Math.round(poin / poinTot * 100) : 0;   // sama dengan Persentase KPI di sheet: poin tercentang / poin hari aktif
     box.innerHTML = '<div class="panel-h"><div><div class="eyebrow">Kalender ceklis · ' + esc(BLN14[m]) + ' ' + y + '</div><h2>Kalender ceklis</h2></div></div>' +
       '<p class="save-st">Klik tanggal untuk melihat atau mengisi. Status hari dari sheet KPI tertulis di tanggalnya.</p>' +
       (err ? '<div class="note">' + esc(err) + '</div>' : '') +
-      '<div class="kk-ring-row"><div class="kk-ring" style="--p:' + pct + '"><span>' + (KS.muat ? '…' : pct + '%') + '</span></div><div class="save-st"><b>' + lengkap + '</b> dari ' + ditampil + ' hari lengkap / berstatus' + (lewat ? ' · <b>' + lewat + '</b> hari belum lengkap' : '') + '</div></div>' +
+      '<div class="kk-ring-row"><div class="kk-ring" style="--p:' + pct + '"><span>' + (KS.muat ? '…' : pct + '%') + '</span></div><div class="save-st">Poin KPI <b>' + poin + '</b> dari ' + poinTot + ' · <b>' + lengkap + '</b> dari ' + aktif + ' hari aktif lengkap' + (lewat ? ' · <b>' + lewat + '</b> hari belum lengkap' : '') + (libur ? ' · ' + libur + ' hari libur/cuti/sakit' : '') + '</div></div>' +
       '<div class="kk-grid" role="group" aria-label="Pilih tanggal">' + ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].map(function (n) { return '<span class="kk-h" aria-hidden="true">' + n + '</span>'; }).join('') + sel + '</div>';
     ksStatusRender();
   }
@@ -10866,7 +10873,12 @@ html::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.6); backgrou
       }, function (e) { x.ttd = lama; sel.disabled = false; ksStatusRender(); $('kpiSt').textContent = 'Status tidak tersimpan: ' + pesanError(e); });
     });
   })();
-  var _kpiRender15 = kpiRender; kpiRender = function () { var r = _kpiRender15.apply(this, arguments); try { ksMuat(false); } catch (e) {} return r; };
+  var ksJalanLalu = false;
+  var _kpiRender15 = kpiRender; kpiRender = function () {
+    var r = _kpiRender15.apply(this, arguments);
+    try { var selesai = ksJalanLalu && !state.kpiJalan; ksJalanLalu = !!state.kpiJalan; if (selesai) { setTimeout(function () { ksMuat(true); }, 800); } else ksMuat(false); } catch (e) {}
+    return r;
+  };
   var _ktRender15 = ktRender; ktRender = function () { var r = _ktRender15.apply(this, arguments); try { ksMuat(false); } catch (e) {} return r; };
   var _kpiKirim15 = kpiKirim;
   document.addEventListener('click', function (ev) { if (ev.target && (ev.target.id === 'kpiMuatUlang')) { KS.peta = null; KS.opsi = null; setTimeout(function () { ksMuat(true); }, 50); } });

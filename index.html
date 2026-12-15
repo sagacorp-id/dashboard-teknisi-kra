@@ -2,13 +2,13 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI Asisten Teknisi Karanganyar</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.5.1">
+<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.5.2">
 <link rel="icon" type="image/png" sizes="32x32" href="ikon/ikon-32.png">
 <link rel="apple-touch-icon" href="ikon/ikon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Teknisi KRA">
 <script src="config.js"></script>
-<script src="kra-api.js?v=151"></script>
+<script src="kra-api.js?v=152"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -10139,8 +10139,9 @@ body.side-mini #navLempar .lp-n { display: none; }
   try { $('cariQ').setAttribute('placeholder', 'Cari nama + seri, atau no faktur (SRV-051226007)'); } catch (e) {}
 
   /* ============ KRA standalone v1.4 (9 Des 2026): tampilan baru ============ */
-  var KRA_VERSI = 'v1.5.1';
+  var KRA_VERSI = 'v1.5.2';
   var KRA_LOG = [
+    { v: 'v1.5.2', tgl: '15 Des 2026', isi: ['Agenda Shift (Awal) & (Pulang): nama, seri dan keluhan unit ditulis Title Case (Budi Acer A314 | Mati Total), singkatan seperti HP, SSD, SC dan kode seri tetap kapital', 'Nama seri ditulis seperti resminya: IdeaPad, ThinkPad, VivoBook, ZenBook, ROG, TUF, ProBook, EliteBook, OptiPlex, XPS, MacBook, EcoTank, PIXMA, dll. (juga di Rekap Harian)'] },
     { v: 'v1.5.1', tgl: '15 Des 2026', isi: ['Rekap Harian: jam masuk & jam pulang selalu format 24 jam HH:MM (08:51, bukan 8:51), cukup ketik 851 atau 0851', 'Rekap Harian: jam tidak lagi hilang / perlu diisi ulang (sheet SID tidak lagi mengubah 08:51 jadi 8:51) dan tersimpan otomatis saat diketik'] },
     { v: 'v1.5', tgl: '13 Des 2026', isi: ['Edit SID satu jendela seperti "Edit Data Servis" di SID: teknisi, seri/merk, Srv. jadi (jasa) dan status diisi sekaligus, pindah bagian tidak menghapus isian, satu tombol Simpan ke SID',
       '"Ket. jasa" diganti "Srv. jadi (jasa)"',
@@ -11640,6 +11641,26 @@ body.side-mini #navLempar .lp-n { display: none; }
     window.addEventListener('pagehide', simpanSisa);
     document.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('[data-view-go], .nav a, .nav button, #rhPrev, #rhNext, #rhHariIni')) simpanSisa(); }, true);
   })();
+
+  /* ---------- v1.5.2 Agenda Shift (Awal): nama, seri & keluhan unit ditulis Title Case ---------- */
+  var AG_TC = false;
+  var _agRapi152 = agRapi; agRapi = function (s) { var r = _agRapi152(s); return AG_TC ? r.split(' ').map(function (w) { return /\d/.test(w) ? w.toUpperCase() : rhJudul(w); }).join(' ') : r; };   // HP, SSD, SC, K413E, 14-EP tetap kapital
+  var _teksAgenda152 = teksAgenda; teksAgenda = function () { AG_TC = true; try { return _teksAgenda152.apply(this, arguments); } finally { AG_TC = false; } };
+
+  /* ---------- v1.5.2 Agenda Pulang ikut Title Case + nama seri laptop/printer ditulis seperti resminya ---------- */
+  var _teksLaporan152 = teksLaporan; teksLaporan = function () { AG_TC = true; try { return _teksLaporan152.apply(this, arguments); } finally { AG_TC = false; } };
+  var SERI_RESMI = {};
+  ('IdeaPad ThinkPad ThinkBook IdeaCentre ThinkCentre ThinkVision ThinkPlus Legion LOQ Yoga ' +   // Lenovo
+   'VivoBook ZenBook ExpertBook ExpertCenter ProArt ROG TUF StudioBook Chromebook AsusPro ' +    // Asus
+   'ProBook EliteBook ProDesk EliteDesk OMEN Victus ENVY Pavilion Spectre DeskJet LaserJet OfficeJet InkTank PageWide DesignJet Smart-Tank ' +   // HP
+   'TravelMate Aspire Nitro Predator Swift Spin Extensa ' +   // Acer
+   'XPS OptiPlex Inspiron Vostro Latitude Alienware Precision ' +   // Dell
+   'MacBook iMac iPad iPhone ' +   // Apple
+   'EcoTank WorkForce SureColor ' +   // Epson
+   'PIXMA imageCLASS i-SENSYS MAXIFY imagePROGRAF SELPHY ' +   // Canon
+   'MyBook Hype Pongo ZeroBook InBook MateBook RedmiBook MagicBook WorkPro Soulmate GalaxyBook ' +   // Axioo, Infinix, Huawei, Xiaomi, Honor, Advan, Samsung
+   'Satellite Portege Tecra Dynabook').split(/\s+/).forEach(function (w) { SERI_RESMI[w.toUpperCase()] = w; });
+  var _rhKata152 = rhKata; rhKata = function (w) { var r = SERI_RESMI[String(w || '').toUpperCase()]; return r || _rhKata152.apply(this, arguments); };
 
   (function pulihkan() {
     var h = null;

@@ -2,13 +2,13 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI Asisten Teknisi Karanganyar</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.5">
+<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.5.1">
 <link rel="icon" type="image/png" sizes="32x32" href="ikon/ikon-32.png">
 <link rel="apple-touch-icon" href="ikon/ikon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Teknisi KRA">
 <script src="config.js"></script>
-<script src="kra-api.js?v=15"></script>
+<script src="kra-api.js?v=151"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -2715,6 +2715,11 @@ body.side-mini #navLempar .lp-n { display: none; }
 .lp-milik { grid-column: 1 / -1; border-color: rgba(42,95,232,.35); background: rgba(42,95,232,.06); }
 .lp-milik .lp-av { background: linear-gradient(135deg, #2a5fe8, #5b8bff); color: #fff; } .lp-milik .lp-av svg { width: 18px; height: 18px; }
 :root[data-theme="dark"] .lp-milik { background: rgba(108,155,255,.12); border-color: rgba(108,155,255,.4); }
+.rh-jam { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.rh-jam[aria-invalid="true"] { border-color: #b42318; }
+.rh-jam-ket { grid-column: 1 / -1; margin-top: -4px; }
+.rh-jam-ket.err { color: #b42318; }
+[data-theme="dark"] .rh-jam-ket.err, .dark .rh-jam-ket.err { color: #f97066; }
 </style>
 </head><body>
 
@@ -10134,8 +10139,9 @@ body.side-mini #navLempar .lp-n { display: none; }
   try { $('cariQ').setAttribute('placeholder', 'Cari nama + seri, atau no faktur (SRV-051226007)'); } catch (e) {}
 
   /* ============ KRA standalone v1.4 (9 Des 2026): tampilan baru ============ */
-  var KRA_VERSI = 'v1.5';
+  var KRA_VERSI = 'v1.5.1';
   var KRA_LOG = [
+    { v: 'v1.5.1', tgl: '15 Des 2026', isi: ['Rekap Harian: jam masuk & jam pulang selalu format 24 jam HH:MM (08:51, bukan 8:51), cukup ketik 851 atau 0851', 'Rekap Harian: jam tidak lagi hilang / perlu diisi ulang (sheet SID tidak lagi mengubah 08:51 jadi 8:51) dan tersimpan otomatis saat diketik'] },
     { v: 'v1.5', tgl: '13 Des 2026', isi: ['Edit SID satu jendela seperti "Edit Data Servis" di SID: teknisi, seri/merk, Srv. jadi (jasa) dan status diisi sekaligus, pindah bagian tidak menghapus isian, satu tombol Simpan ke SID',
       '"Ket. jasa" diganti "Srv. jadi (jasa)"',
       'Cancel dari dashboard: alasan selalu bertanggal (mis. HEAD LEMAH - 07/12/26); Edit SID › Dibatalkan bisa langsung memilih kategori & alasan sehingga unit tercatat di Daftar Cancel tanpa buka sheet; kotak Cancel Hari Ini yang belum berkategori punya tombol Pilih kategori',
@@ -11569,6 +11575,71 @@ body.side-mini #navLempar .lp-n { display: none; }
     var a = ev.target.closest && ev.target.closest('a[href="#lempar"]'); if (!a) return;
     ev.preventDefault(); ev.stopPropagation(); lempBuka();
   }, true);
+
+  /* ---------- v1.5.1 Rekap Harian: jam masuk/pulang selalu HH:MM (24 jam) & tersimpan otomatis ---------- */
+  function rhJamN(v) {   // "8:51", "8.51", "08:51:00", "8:51 PM", "0851", 0.369 (nilai waktu sheet) → "08:51"; tidak dikenali → apa adanya
+    var p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+    if (v == null || v === '') return '';
+    if (typeof v === 'number' && isFinite(v)) { var mm = Math.round((v % 1) * 1440) % 1440; return p2(Math.floor(mm / 60)) + ':' + p2(mm % 60); }
+    var s = String(v).trim(), m = s.match(/^(\d{1,2})\s*[:.]\s*(\d{2})(?:\s*[:.]\s*\d{1,2})?\s*([AaPp])?\.?\s*[Mm]?\.?$/);
+    if (!m) { var d = s.match(/^(\d{1,2})(\d{2})$/); if (d) m = [s, d[1], d[2], '']; }
+    if (!m) return s;
+    var h = +m[1], mi = +m[2], ap = String(m[3] || '').toLowerCase();
+    if (ap === 'p' && h < 12) h += 12; if (ap === 'a' && h === 12) h = 0;
+    return h > 23 || mi > 59 ? s : p2(h) + ':' + p2(mi);
+  }
+  function rhJamOk(s) { return s === '' || /^([01]\d|2[0-3]):[0-5]\d$/.test(s); }
+  function rhJamDoc(d) { try { Object.keys(d.hari || {}).forEach(function (iso) { var h = d.hari[iso]; if (h) ['masuk', 'pulang'].forEach(function (f) { if (h[f]) h[f] = rhJamN(h[f]); }); }); } catch (e) {} return d; }
+  var _rhDoc151 = rhDoc; rhDoc = function () { return rhJamDoc(_rhDoc151.apply(this, arguments)); };
+  rhJam = function (s) { return rhJamN(s); };   // teks WA: 08:51 - 17:05
+  var _rhsBaca151 = rhsBaca; rhsBaca = function () {   // nilai jam dari sheet dibaca sebagai HH:MM supaya tidak dianggap isian baru
+    return _rhsBaca151.apply(this, arguments).then(function (rows) { return rows.map(function (r, i) { if (!i || !r) return r; r = r.slice(); r[4] = rhJamN(r[4]); r[5] = rhJamN(r[5]); return r; }); });
+  };
+  var _rhsNilai151 = rhsNilai; rhsNilai = function () {   // ditulis sebagai teks "08:51" (tanda ' agar sheet tidak mengubahnya jadi 8:51)
+    var v = _rhsNilai151.apply(this, arguments); [4, 5].forEach(function (i) { var j = rhJamN(v[i]); v[i] = j ? "'" + j : ''; }); return v;
+  };
+  (function () {
+    var ID = ['rhMasuk', 'rhPulang'], tSimpan = 0;
+    ID.forEach(function (id) {
+      var el = $(id); if (!el) return;
+      try { el.type = 'text'; } catch (e) {}
+      el.inputMode = 'numeric'; el.placeholder = 'HH:MM'; el.maxLength = 5; el.autocomplete = 'off'; el.spellcheck = false; el.classList.add('rh-jam');
+      el.setAttribute('aria-describedby', 'rhJamKet');
+      if (el.value) el.value = rhJamN(el.value);
+    });
+    var lbl = $('rhPulang') && $('rhPulang').closest('label');
+    if (lbl && !$('rhJamKet')) { var k = document.createElement('div'); k.id = 'rhJamKet'; k.className = 'save-st rh-jam-ket lebar'; k.setAttribute('role', 'status'); k.textContent = 'Format 24 jam, mis. 08:51 atau 17:05. Tersimpan otomatis.'; lbl.parentNode.insertBefore(k, lbl.nextSibling); }
+    function ket(teks, salah) { var k = $('rhJamKet'); if (k) { k.textContent = teks; k.classList.toggle('err', !!salah); } }
+    function rapikan(el, akhir) {   // akhir = keluar dari kotak: lengkapi jadi HH:MM atau kembalikan isian lama
+      var n = rhJamN(el.value);
+      if (rhJamOk(n)) { el.value = n; el.removeAttribute('aria-invalid'); return true; }
+      if (akhir) { var h = rhHari(RH.tek, RH.iso); el.value = el.id === 'rhMasuk' ? (h.masuk || '') : (h.pulang || ''); el.removeAttribute('aria-invalid'); ket('Jam "' + n + '" tidak dikenali, isian dikembalikan. Tulis seperti 08:51.', true); }
+      else el.setAttribute('aria-invalid', 'true');
+      return false;
+    }
+    document.addEventListener('change', function (ev) { if (ID.indexOf(ev.target.id) >= 0) rapikan(ev.target, true); }, true);   // jalan sebelum penyimpan lama
+    document.addEventListener('input', function (ev) {
+      var el = ev.target; if (ID.indexOf(el.id) < 0) return;
+      var v = el.value.replace(/\./g, ':').replace(/[^\d:]/g, '');
+      if (v.indexOf(':') < 0) { if (v.length >= 2 && +v.charAt(0) > 2) v = '0' + v; if (v.length > 2) v = v.slice(0, 2) + ':' + v.slice(2, 4); }   // 851 → 08:51, 1705 → 17:05
+      else v = v.split(':').slice(0, 2).map(function (x, i) { return x.slice(0, 2); }).join(':');
+      if (el.value !== v) el.value = v;
+      clearTimeout(tSimpan);
+      var lengkap = /^\d{1,2}:\d{2}$/.test(v) || v === '';
+      if (lengkap && rapikan(el, false)) { ket('Menyimpan…'); tSimpan = setTimeout(function () { if (rhBolehIsi()) { rhIsi(); ket('Tersimpan otomatis · ' + new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace('.', ':')); } }, 600); }
+      else ket('Format 24 jam, mis. 08:51 atau 17:05. Tersimpan otomatis.');
+    }, true);
+    function simpanSisa() {   // pindah halaman / tutup aplikasi: isian yang belum tersimpan langsung disimpan
+      try {
+        var fok = document.activeElement, idf = fok && fok.id;
+        if (ID.indexOf(idf) >= 0) rapikan(fok, true);
+        if (tSimpan || RH.tIsi || (fok && ['rhMasuk', 'rhPulang', 'rhCat', 'rhDead'].indexOf(idf) >= 0)) { clearTimeout(tSimpan); clearTimeout(RH.tIsi); tSimpan = 0; if (rhBolehIsi()) rhIsi(); }
+      } catch (e) {}
+    }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) simpanSisa(); });
+    window.addEventListener('pagehide', simpanSisa);
+    document.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('[data-view-go], .nav a, .nav button, #rhPrev, #rhNext, #rhHariIni')) simpanSisa(); }, true);
+  })();
 
   (function pulihkan() {
     var h = null;

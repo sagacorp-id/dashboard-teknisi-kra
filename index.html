@@ -2,13 +2,13 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI Asisten Teknisi Karanganyar</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.5.2">
+<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.5.3">
 <link rel="icon" type="image/png" sizes="32x32" href="ikon/ikon-32.png">
 <link rel="apple-touch-icon" href="ikon/ikon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Teknisi KRA">
 <script src="config.js"></script>
-<script src="kra-api.js?v=152"></script>
+<script src="kra-api.js?v=153"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -2720,6 +2720,39 @@ body.side-mini #navLempar .lp-n { display: none; }
 .rh-jam-ket { grid-column: 1 / -1; margin-top: -4px; }
 .rh-jam-ket.err { color: #b42318; }
 [data-theme="dark"] .rh-jam-ket.err, .dark .rh-jam-ket.err { color: #f97066; }
+/* v1.5.3 lempar: status di formulir ubah */
+.lpst { grid-column: 1 / -1; display: grid; gap: 6px; }
+.lp-ket { margin: 0; grid-column: 1 / -1; }
+/* v1.5.3 bilah FU / Stok di dalam kotak */
+.bk-wrap { display: flex; flex-direction: column; }
+.bk-wrap iframe { flex: 1 1 auto; height: auto !important; min-height: 0; }
+.bk-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px 8px 16px; border-bottom: 1px solid rgba(11,37,71,.1); background: rgba(255,255,255,.92); min-height: 46px; }
+.bk-bar-ket { min-width: 0; flex: 1 1 auto; font-size: 12.5px; color: #3d5370; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bk-bar-ket b { color: #0b2547; font-weight: 700; }
+.bk-bar-aksi { flex: none; display: flex; gap: 6px; }
+.bk-bar .bk-tb { display: inline-flex !important; background: #fff; border: 1px solid rgba(11,37,71,.16); color: #0b2547; box-shadow: none; min-height: 34px; padding: 6px 12px; }
+.bk-bar .bk-tb:hover { border-color: #1f5fe0; color: #1f5fe0; }
+.bk-wrap .bk-info { top: 46px; }
+body.bk-aktif header.topbar #bkKet { display: none !important; }
+:root[data-theme="dark"] .bk-bar { background: rgba(13,28,62,.92); border-bottom-color: rgba(255,255,255,.1); }
+:root[data-theme="dark"] .bk-bar-ket { color: #a9bad3; } :root[data-theme="dark"] .bk-bar-ket b { color: #e7eef8; }
+:root[data-theme="dark"] .bk-bar .bk-tb { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.18); color: #e7eef8; }
+@media (max-width: 600px) { .bk-bar { padding: 6px 8px 6px 12px; } .bk-bar .bk-tb { padding: 6px 10px; font-size: 12px; } }
+@media (max-width: 420px) { .bk-bar-ket { display: none; } .bk-bar { justify-content: flex-end; } }
+/* v1.5.3 lingkaran persen: warna stabilo + kilau */
+.kk-ring.kk-max { --kc: #2bff6a; --kg: rgba(43,255,106,.65); --kt: #0e7a2c; }
+.kk-ring.kk-mid { --kc: #ffe81a; --kg: rgba(255,214,0,.7); --kt: #8a6a00; }
+.kk-ring.kk-low { --kc: #ff2e5b; --kg: rgba(255,46,91,.6); --kt: #c0102f; }
+.kk-ring.kk-max, .kk-ring.kk-mid, .kk-ring.kk-low { position: relative; background: conic-gradient(var(--kc) calc(var(--p) * 1%), rgba(11,37,71,.1) 0); filter: drop-shadow(0 0 7px var(--kg)) drop-shadow(0 0 2px var(--kg)); }
+.kk-ring.kk-max span, .kk-ring.kk-mid span, .kk-ring.kk-low span { color: var(--kt); position: relative; z-index: 1; }
+.kk-ring.kk-max::after, .kk-ring.kk-mid::after, .kk-ring.kk-low::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 0deg, transparent 0 78%, rgba(255,255,255,.95) 86%, transparent 94%);
+  -webkit-mask: radial-gradient(closest-side, transparent 74%, #000 76%); mask: radial-gradient(closest-side, transparent 74%, #000 76%);
+  animation: kkKilau 2.8s linear infinite; }
+@keyframes kkKilau { to { transform: rotate(360deg); } }
+:root[data-theme="dark"] .kk-ring.kk-max, :root[data-theme="dark"] .kk-ring.kk-mid, :root[data-theme="dark"] .kk-ring.kk-low { background: conic-gradient(var(--kc) calc(var(--p) * 1%), rgba(255,255,255,.1) 0); }
+:root[data-theme="dark"] .kk-ring.kk-max span, :root[data-theme="dark"] .kk-ring.kk-mid span, :root[data-theme="dark"] .kk-ring.kk-low span { color: var(--kc); text-shadow: 0 0 10px var(--kg); }
+@media (prefers-reduced-motion: reduce) { .kk-ring::after { animation: none !important; display: none; } }
 </style>
 </head><body>
 
@@ -10139,8 +10172,9 @@ body.side-mini #navLempar .lp-n { display: none; }
   try { $('cariQ').setAttribute('placeholder', 'Cari nama + seri, atau no faktur (SRV-051226007)'); } catch (e) {}
 
   /* ============ KRA standalone v1.4 (9 Des 2026): tampilan baru ============ */
-  var KRA_VERSI = 'v1.5.2';
+  var KRA_VERSI = 'v1.5.3';
   var KRA_LOG = [
+    { v: 'v1.5.3', tgl: '18 Des 2026', isi: ['Lempar service: tombol Ubah / status — ubah vendor, biaya, analisa sekaligus pilih Kembali ke toko, Selesai atau Cancel dalam satu formulir, sekali simpan', 'Biaya vendor yang diisi saat Selesai / Kembali / Cancel ikut tercatat di tab LEMPAR', 'Biaya vendor otomatis tertulis juga di sheet vendor (Tomy, Hitech, Anim, dll.) kolom BIAYA; Selesai mengisi TGL AMBIL dan STATUS JADI', 'Kelola Sheet: riwayat lempar hanya menampilkan unit yang masih di vendor', 'FU Teknisi & Stok PL Inter: tombol Muat ulang dan Tab baru pindah ke bilah di dalam kotak', 'Kalender ceklis: lingkaran persen hijau stabilo (100%), kuning (85–99%), merah (di bawah 85%) dengan kilau', 'Retur On Process: cukup 2 tombol, Ubah (progress, status selesai gratis → Daftar Retur atau berbayar → Service Jadi, jasa & status ikut dikirim ke SID) dan Cancel (kategori & alasan, nota RTR ikut dibatalkan di SID); skrip SID KRA v6.1: nota RTR berbiaya otomatis ke Service Jadi'] },
     { v: 'v1.5.2', tgl: '15 Des 2026', isi: ['Agenda Shift (Awal) & (Pulang): nama, seri dan keluhan unit ditulis Title Case (Budi Acer A314 | Mati Total), singkatan seperti HP, SSD, SC dan kode seri tetap kapital', 'Nama seri ditulis seperti resminya: IdeaPad, ThinkPad, VivoBook, ZenBook, ROG, TUF, ProBook, EliteBook, OptiPlex, XPS, MacBook, EcoTank, PIXMA, dll. (juga di Rekap Harian)'] },
     { v: 'v1.5.1', tgl: '15 Des 2026', isi: ['Rekap Harian: jam masuk & jam pulang selalu format 24 jam HH:MM (08:51, bukan 8:51), cukup ketik 851 atau 0851', 'Rekap Harian: jam tidak lagi hilang / perlu diisi ulang (sheet SID tidak lagi mengubah 08:51 jadi 8:51) dan tersimpan otomatis saat diketik'] },
     { v: 'v1.5', tgl: '13 Des 2026', isi: ['Edit SID satu jendela seperti "Edit Data Servis" di SID: teknisi, seri/merk, Srv. jadi (jasa) dan status diisi sekaligus, pindah bagian tidak menghapus isian, satu tombol Simpan ke SID',
@@ -11481,11 +11515,11 @@ body.side-mini #navLempar .lp-n { display: none; }
         var r = T[i]; delete buka[k];
         if (String(r[7] || '') !== String(o.ke || '') || String(r[8] || '') !== String(o.biaya || '') || String(r[6] || '') !== String(o.analisa || '')) { var b = r.slice(); while (b.length < 14) b.push(''); b[6] = o.analisa; b[7] = o.ke; b[8] = o.biaya; tulis.push({ i: i, v: b }); }
       });
-      Object.keys(buka).forEach(function (k) { var i = buka[k], b = T[i].slice(); while (b.length < 14) b.push(''); b[9] = hariT; b[10] = posisi(k); b[11] = String(lpHari(b[1], hari)); tulis.push({ i: i, v: b }); });
+      Object.keys(buka).forEach(function (k) { var i = buka[k], b = T[i].slice(); while (b.length < 14) b.push(''); var ak = (LP.akhir || {})[k]; if (ak) { if (ak.analisa != null) b[6] = ak.analisa; if (ak.ke) b[7] = ak.ke; if (ak.biaya != null) b[8] = ak.biaya; delete LP.akhir[k]; } b[9] = hariT; b[10] = posisi(k); b[11] = String(lpHari(b[1], hari)); tulis.push({ i: i, v: b }); });
       var jalan = Promise.resolve();
       tulis.forEach(function (w) { jalan = jalan.then(function () { return panggil('update_values', { spreadsheetId: file, range: "'" + LP.tab + "'!A" + (w.i + 1) + ':N' + (w.i + 1), values: [w.v] }); }).then(function () { T[w.i] = w.v; }); });
       if (tambah.length) jalan = jalan.then(function () { return panggil('update_values', { spreadsheetId: file, range: "'" + LP.tab + "'!A" + (T.length + 1) + ':N' + (T.length + tambah.length), values: tambah }); }).then(function () { T = T.concat(tambah); });
-      if (LP.gid == null) jalan = jalan.then(function () { return panggil('get_spreadsheet', { spreadsheetId: file, fields: ['sheets.properties.title', 'sheets.properties.sheetId'] }).then(function (r) { var j = r && (r.content || r); ((j && j.sheets) || []).forEach(function (sh) { if (sh.properties && sh.properties.title === LP.tab) LP.gid = sh.properties.sheetId; }); }, function () {}); });
+      if (LP.gid == null) jalan = jalan.then(function () { return panggil('get_spreadsheet', { spreadsheetId: file, fields: ['sheets.properties.title', 'sheets.properties.sheetId'] }).then(function (r) { var p = r && r.payload; ((p && p.sheets) || (p && p.content && p.content.sheets) || []).forEach(function (sh) { if (sh.properties && sh.properties.title === LP.tab) LP.gid = sh.properties.sheetId; }); }, function () {}); });
       return jalan.then(function () { LP.data[file] = T; LP.jalan[file] = false; if (tulis.length || tambah.length) try { lpPanel(); } catch (e) {} return T; });
     }).catch(function (e) { LP.jalan[file] = false; LP.err = e; return null; });
   }
@@ -11497,9 +11531,9 @@ body.side-mini #navLempar .lp-n { display: none; }
     var isi = T.slice(1).filter(function (r) { return r[2]; }), terbuka = isi.filter(function (r) { return !String(r[9] || '').trim(); }), kembali = isi.filter(function (r) { return String(r[9] || '').trim(); }).slice(-8).reverse();
     var baris = function (r) { var di = !String(r[9] || '').trim(); return '<div class="ux-row"><div class="ux-main"><b>' + esc(r[2]) + '</b> <span class="mono">' + esc(r[3] || '-') + '</span>' + (di ? '<span class="chip acc">di ' + esc(r[7] || 'vendor') + '</span>' : '<span class="chip ' + (/Selesai/.test(r[10]) ? 'ok' : /Cancel/.test(r[10]) ? 'bad' : '') + '">' + esc(r[10] || 'kembali') + '</span>') +
       '<div class="ux-sub">dilempar ' + esc(r[1] || '-') + (r[7] ? ' ke <b>' + esc(r[7]) + '</b>' : '') + (r[8] ? ' · biaya ' + esc(r[8]) : '') + (di ? ' · ' + lpHari(r[1], tglLokal()) + ' hari di vendor' : ' · kembali ' + esc(r[9]) + (r[11] ? ' (' + esc(r[11]) + ' hari)' : '')) + '</div></div></div>'; };
-    el.innerHTML = '<div class="ux-gh"><h3>Riwayat lempar (tab LEMPAR)</h3><span class="chip">' + isi.length + ' total</span><a class="sl-btn" href="#lempar" aria-haspopup="dialog">Buka sheet lempar</a></div>' +
-      (terbuka.length ? '<div class="lp-cap">Masih di vendor (' + terbuka.length + ')</div>' + terbuka.map(baris).join('') : '') +
-      (kembali.length ? '<div class="lp-cap">Sudah kembali' + (isi.length - terbuka.length > 8 ? ' (8 terakhir)' : '') + '</div>' + kembali.map(baris).join('') : '') +
+    el.innerHTML = '<div class="ux-gh"><h3>Masih di vendor (tab LEMPAR)</h3><span class="chip">' + terbuka.length + ' unit</span><a class="sl-btn" href="#lempar" aria-haspopup="dialog">Buka sheet lempar</a></div>' +
+      (terbuka.length ? terbuka.map(baris).join('') : isi.length ? '<div class="save-st ux-kos">Tidak ada unit yang sedang di vendor. Riwayat yang sudah kembali tetap tercatat di tab LEMPAR (tombol Buka sheet lempar).</div>' : '') +
+      
       (!isi.length ? '<div class="save-st ux-kos">Belum ada riwayat. Setiap unit masuk Lempar Service tercatat otomatis di tab LEMPAR, lengkap dengan tanggal kembali dan hasilnya.</div>' : '');
   }
   var _uxRender15 = uxRender;
@@ -11661,6 +11695,409 @@ body.side-mini #navLempar .lp-n { display: none; }
    'MyBook Hype Pongo ZeroBook InBook MateBook RedmiBook MagicBook WorkPro Soulmate GalaxyBook ' +   // Axioo, Infinix, Huawei, Xiaomi, Honor, Advan, Samsung
    'Satellite Portege Tecra Dynabook').split(/\s+/).forEach(function (w) { SERI_RESMI[w.toUpperCase()] = w; });
   var _rhKata152 = rhKata; rhKata = function (w) { var r = SERI_RESMI[String(w || '').toUpperCase()]; return r || _rhKata152.apply(this, arguments); };
+
+  /* ---------- v1.5.3 (1) Lempar service: Ubah + status (Kembali / Selesai / Cancel) dalam satu formulir, sekali simpan ---------- */
+  UXA.ubahL = { judul: 'Ubah lempar service', ket: 'Ubah isian bila perlu, lalu pilih status unit. Sekali simpan, semuanya langsung ditulis ke sheet.', f: ['ke', 'konfirm', 'biaya', 'analisa'] };
+  var LP_ST = [['', 'Masih di vendor'], ['kembali', 'Kembali ke toko (pendingan)'], ['selesai', 'Selesai → Service Jadi'], ['cancel', 'Cancel']];
+  LP.akhir = LP.akhir || {};
+  new MutationObserver(function () {
+    var f = $('uxForm'), a = ux.aksi; if (!f || !a || a.aksi !== 'ubahL' || f.querySelector('.lpst')) return;
+    if (!f.querySelector('[data-uxf]')) return;   // tunggu isian utama selesai digambar
+    var o = a.o || {}, hari = tglLokal(), op = ux.opsi[uxFile()] || UXD;
+    f.insertAdjacentHTML('beforeend',
+      '<div class="lebar lpst"><span class="sq-lbl">Status unit</span><div class="sq-st" role="radiogroup" aria-label="Status unit lempar">' + LP_ST.map(function (s) {
+        return '<label class="sq-st-o"><input type="radio" name="lpSt" value="' + s[0] + '"' + (s[0] ? '' : ' checked') + '><span>' + esc(s[1]) + '</span></label>'; }).join('') + '</div></div>' +
+      '<div class="sq-stsub" data-lps="kembali" hidden><p class="save-st lebar lp-ket">Unit pindah ke Daftar Pendingan dengan progress <b>On Process</b>. Analisa dan tgl konfirm di atas ikut terbawa.</p></div>' +
+      '<div class="sq-stsub" data-lps="selesai" hidden><label><span>Tgl done</span><input type="date" data-lpf="done" value="' + hari + '"></label>' +
+        '<label><span>Seri / tindakan di Service Jadi</span><input type="text" data-lpf="seri" value="' + esc(o.seri || '') + '" autocomplete="off"></label></div>' +
+      '<div class="sq-stsub" data-lps="cancel" hidden><label><span>Kategori cancel</span><select data-lpf="kat"><option value="">— pilih —</option>' + (op.kat || UXD.kat || []).map(function (k) { return '<option>' + esc(k) + '</option>'; }).join('') + '</select></label>' +
+        '<label class="lebar"><span>Alasan cancel <small>tanggal hari ini ditambahkan otomatis; kosong = isi analisa</small></span><input type="text" data-lpf="alasan" autocomplete="off" style="text-transform:uppercase"></label></div>');
+  }).observe($('uxForm'), { childList: true });
+  function lpStNilai() { var r = $('uxForm').querySelector('input[name="lpSt"]:checked'); return r ? r.value : ''; }
+  document.addEventListener('change', function (ev) {
+    if (!ev.target || ev.target.name !== 'lpSt') return;
+    var st = lpStNilai();
+    Array.prototype.forEach.call($('uxForm').querySelectorAll('[data-lps]'), function (d) { d.hidden = d.getAttribute('data-lps') !== st; });
+    var b = $('uxCek'); if (b) b.textContent = st === 'selesai' ? 'Simpan & pindah ke Service Jadi' : st === 'kembali' ? 'Simpan & kembalikan ke pendingan' : st === 'cancel' ? 'Simpan & cancel unit' : 'Simpan ke sheet';
+  });
+  var _uxAmbilForm153 = uxAmbilForm;
+  uxAmbilForm = function () {
+    var v = _uxAmbilForm153.apply(this, arguments);
+    if (ux.aksi && ux.aksi.aksi === 'ubahL') {
+      v.lst = lpStNilai();
+      Array.prototype.forEach.call($('uxForm').querySelectorAll('[data-lps="' + v.lst + '"] [data-lpf]'), function (el) {
+        var f = el.getAttribute('data-lpf'), x = String(el.value || '').trim();
+        if (el.type === 'date') x = x ? uxTampilTgl(x) : '';
+        v['lp_' + f] = x;
+      });
+    }
+    return v;
+  };
+  var _uxRencana153 = uxRencana;
+  uxRencana = function (aksi, v, rows, tab, hari) {
+    if (aksi !== 'ubahL' || !v || !v.lst) {
+      if (aksi === 'ubahL' && v) { v = Object.assign({}, v); delete v.lst; }
+      return _uxRencana153.call(this, aksi, v, rows, tab, hari);
+    }
+    var P = uxPeta(rows); if (P.error) return P;
+    var asal = uxCari(rows, P, 'L', v.k);
+    if (!asal) return { error: 'Unit ini tidak ditemukan lagi di Lempar Service (mungkin baru diubah dari sheet atau perangkat lain). Tekan Muat ulang lalu coba lagi.' };
+    var m = Object.assign({}, asal); ['ke', 'konfirm', 'biaya', 'analisa'].forEach(function (f) { if (v[f] != null) m[f] = v[f]; });
+    var R;
+    if (v.lst === 'selesai') R = _uxRencana153.call(this, 'selesaiL', { k: v.k, done: v.lp_done, seri: v.lp_seri }, rows, tab, hari);
+    else if (v.lst === 'cancel') R = uxRencana('cancelL', { k: v.k, kat: v.lp_kat, alasan: v.lp_alasan || m.analisa }, rows, tab, hari);
+    else {   // kembali: pakai isian terbaru (analisa, tgl konfirm)
+      var r = uxKosong(rows, P, 'P'); if (r < 0) return { error: 'Daftar Pendingan sudah penuh. Kosongkan / arsipkan dulu di sheet.' };
+      R = { langkah: [uxLangkah(tab, rows, r, UXS.P.c0, [uxBaris('P', { nama: m.nama, seri: m.seri, tgl: m.tgl, keluhan: m.keluhan, analisa: m.analisa, progress: 'On Process', konfirm: m.konfirm })], 'Daftar Pendingan baris ' + cell(rows, r, 0) + ' (kembali dari vendor)'), uxNaik(tab, rows, P, 'L', asal.r)],
+        log: ['LEMPAR>PENDING', m.nama + ' | ' + m.seri + ' | dari ' + m.ke] };
+    }
+    if (R && !R.error) {
+      LP.akhir[lpKunci(asal)] = { ke: m.ke, biaya: m.biaya, analisa: m.analisa };   // vendor & biaya terakhir ikut tercatat di tab LEMPAR
+      if (R.log && m.biaya && String(m.biaya) !== String(asal.biaya || '')) R.log[1] += ' | biaya ' + m.biaya;
+    }
+    return R;
+  };
+  var _pxBawah153 = pxBawah;
+  pxBawah = function () {   // kartu lempar: satu tombol saja
+    return _pxBawah153.apply(this, arguments).replace(/<button[^>]*data-uxe="(kembaliL|selesaiL|cancelL)"[^>]*>[^<]*<\/button>/g, '')
+      .replace(/(<button[^>]*data-uxe="ubahL"[^>]*>)Ubah(<\/button>)/g, '$1Ubah / status$2');
+  };
+  function lpRapikanTombol() {
+    var box = $('uxIsi'); if (!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll('[data-ux="kembaliL"],[data-ux="selesaiL"],[data-ux="cancelL"]'), function (b) { b.remove(); });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-ux="ubahL"]'), function (b) { b.textContent = 'Ubah / status'; });
+  }
+  var _uxRender153 = uxRender; uxRender = function () { var r = _uxRender153.apply(this, arguments); try { lpRapikanTombol(); } catch (e) {} return r; };
+
+  /* ---------- v1.5.3 (2) FU Teknisi & Stok PL Inter: tombol Muat ulang & Tab baru pindah ke bilah di dalam kotak ---------- */
+  ['stok', 'fu'].forEach(function (k) {
+    var w = $('bkWrap_' + k); if (!w || $('bkBar_' + k)) return;
+    var bar = document.createElement('div'); bar.className = 'bk-bar'; bar.id = 'bkBar_' + k;
+    bar.innerHTML = '<div class="bk-bar-ket" id="bkBarKet_' + k + '"></div><div class="bk-bar-aksi"></div>';
+    w.insertBefore(bar, w.firstChild);
+  });
+  var _bkBilah153 = bkBilah;
+  bkBilah = function () {
+    _bkBilah153.apply(this, arguments);
+    var k = BK.kini, bar = $('bkBar_' + k); if (!bar) return;
+    var ak = bar.querySelector('.bk-bar-aksi');
+    [$('bkUlang'), $('bkLuar')].forEach(function (b) { if (b && b.parentNode !== ak) { b.classList.remove('bk-only'); ak.appendChild(b); } });
+    var kt = $('bkBarKet_' + k); if (kt) kt.innerHTML = BK.ket[k] || '';
+  };
+  try { bkBilah(); } catch (e) {}
+
+  /* ---------- v1.5.3 (3) lingkaran persen kalender ceklis: hijau stabilo 100%, kuning 85–99%, merah < 85% ---------- */
+  function kkWarna() {
+    Array.prototype.forEach.call(document.querySelectorAll('.kk-ring'), function (r) {
+      var p = parseFloat(r.style.getPropertyValue('--p')), t = r.textContent.trim();
+      r.classList.remove('kk-max', 'kk-mid', 'kk-low');
+      if (t === '…' || isNaN(p)) return;
+      r.classList.add(p >= 100 ? 'kk-max' : p >= 85 ? 'kk-mid' : 'kk-low');
+      r.setAttribute('role', 'img'); r.setAttribute('aria-label', 'Ketuntasan ceklis ' + Math.round(p) + '%');
+    });
+  }
+  new MutationObserver(function () { kkWarna(); }).observe(document.body, { childList: true, subtree: true });
+  kkWarna();
+
+  /* ---------- v1.5.3 (5) Retur beda kerusakan (berbayar): Edit SID di kartu retur, selesai → Daftar Service Jadi ---------- */
+  function rtrNota(t, u) {   // nota RTR di SID yang cocok dengan baris Retur On Process
+    var l = (state.sid || []).filter(function (x) { return x.tab === t && /^RTR/.test(x.kode) && x.diToko; });
+    return l.filter(function (x) { return pdCocok(u, x); })[0] || l.filter(function (x) { return pdCocokLonggar(u, x); })[0] || null;
+  }
+  function rtrBayar(x) { return !!x && ((+x.jasa || 0) > 0 || (+x.jumlah || 0) > 0); }
+  var _pxBawah153b = pxBawah;
+  pxBawah = function (d) {
+    var h = _pxBawah153b.apply(this, arguments), t = state.tab;
+    (d && d.retur || []).forEach(function (u) {
+      var x = rtrNota(t, u); if (!x) return;
+      var cari = 'data-uxe="ubahRB" data-sek="RB" data-nm="' + esc(u.nama) + '" data-sr="' + esc(u.seri || '') + '"', i = h.indexOf(cari); if (i < 0) return;
+      var a = h.lastIndexOf('<button', i);
+      var chip = rtrBayar(x) ? '<span class="chip warn rtr-bayar">berbayar ' + sqRp(x.jumlah || x.jasa) + '</span>' : '';
+      if (chip) { var j = h.lastIndexOf('<div class="px-chips">', a); if (j >= 0) h = h.slice(0, j + 22) + chip + h.slice(j + 22); }
+    });
+    return h;
+  };
+  var _puSheetUnit153 = puSheetUnit;
+  puSheetUnit = function (x) {   // nota RTR: unitnya ada di kotak Retur On Process
+    var u = _puSheetUnit153.apply(this, arguments); if (u || !x || !/^RTR/.test(x.kode)) return u;
+    var d = state.data[state.role]; if (!d || d.error || x.tab !== state.role) return null;
+    return (d.retur || []).filter(function (r) { return pdCocok(r, x); })[0] || (d.retur || []).filter(function (r) { return pdCocokLonggar(r, x); })[0] || null;
+  };
+  var _sqKirimForm153 = sqKirimForm;
+  sqKirimForm = function () {   // catat apakah retur ini jadi berbayar (jasa sudah ada di nota, atau ditambahkan sekarang)
+    try { var o = SQ.buka, x = o && sqNota(o.kode); if (x && /^RTR/.test(x.kode)) { var U = sqUbahan(x), rj = U.L.filter(function (c) { return c.sek === 'JASA'; })[0]; SQ.rtrBayar = rtrBayar(x) || !!(rj && rj.R && rj.R.totalJasa > 0); } } catch (e) {}
+    return _sqKirimForm153.apply(this, arguments);
+  };
+  var _sqPratinjau153 = sqPratinjau;
+  sqPratinjau = function () {
+    _sqPratinjau153.apply(this, arguments);
+    try {
+      var o = SQ.buka, x = o && sqNota(o.kode); if (!x || !/^RTR/.test(x.kode)) return;
+      var U = sqUbahan(x), rj = U.L.filter(function (c) { return c.sek === 'JASA'; })[0], bayar = rtrBayar(x) || !!(rj && rj.R && rj.R.totalJasa > 0);
+      $('sqPrev').innerHTML = $('sqPrev').innerHTML.replace('pindah ke <b>Daftar Service Jadi</b> (tgl done hari ini)', bayar ? 'retur <b>berbayar</b> (beda kerusakan) → keluar dari Retur On Process, pindah ke <b>Daftar Service Jadi</b> (tgl done hari ini)' : 'retur gratis → keluar dari Retur On Process, tgl done di <b>Daftar Retur</b>');
+      var lb = $('sqForm').querySelector('[data-st="SELESAI"] [data-sqf="sheet"]'); if (lb && lb.nextElementSibling) lb.nextElementSibling.innerHTML = bayar ? 'Pindahkan juga ke <b>Daftar Service Jadi</b> (retur berbayar)' : 'Keluarkan juga dari <b>Retur On Process</b> ke <b>Daftar Retur</b>';
+    } catch (e) {}
+  };
+  var _puSheetSelesai153 = puSheetSelesai;
+  puSheetSelesai = function (x) {
+    if (!x || !/^RTR/.test(x.kode)) return _puSheetSelesai153.apply(this, arguments);
+    var bayar = SQ.rtrBayar != null ? SQ.rtrBayar : rtrBayar(x); SQ.rtrBayar = null;
+    return uxMuat().then(function (rows) {
+      var P = uxPeta(rows); if (P.error) return '<div class="atur-st warn">Sheet: ' + esc(P.error) + '</div>';
+      var l = uxDaftar(rows, P, 'RB').filter(function (o) { return pdCocok(o, x); }); if (!l.length) l = uxDaftar(rows, P, 'RB').filter(function (o) { return pdCocokLonggar(o, x); });
+      if (!l.length) return _puSheetSelesai153(x);   // nota RTR yang tercatat di pendingan
+      if (l.length !== 1) return '<div class="atur-st warn">Sheet tidak dipindah otomatis (' + l.length + ' baris retur cocok). Pakai tombol Retur selesai di kartu.</div>';
+      var R = uxRencana('selesaiRB', { k: l[0].k, done: uxTampilTgl(tglLokal()), rjenis: bayar ? 'bayar' : '', seri: l[0].seri }, rows, ux.tab, tglLokal());
+      if (R.error) return '<div class="atur-st warn">Sheet: ' + esc(R.error) + '</div>';
+      return uxJalankan(R, bayar ? 'Retur berbayar → Service Jadi' : 'Retur selesai').then(function (h) { return '<div class="atur-st ' + (h.meleset.length ? 'warn' : 'ok') + '">Sheet: ' + esc(l[0].nama) + (bayar ? ' (retur berbayar) pindah ke Daftar Service Jadi.' : ' pindah ke Daftar Retur.') + '</div>'; });
+    }, function (e) { return '<div class="atur-st warn">Sheet tidak bisa dibaca: ' + esc(uxPesanGagal(e)) + '</div>'; });
+  };
+  /* formulir "Retur selesai": pilih gratis (Daftar Retur) atau berbayar (Service Jadi) */
+  UXA.selesaiRB = { judul: 'Retur selesai', ket: 'Retur gratis (kerusakan sama) → tgl done di Daftar Retur. Beda kerusakan & ada biaya → pindah ke Daftar Service Jadi.', f: ['done'] };
+  new MutationObserver(function () {
+    var f = $('uxForm'), a = ux.aksi; if (!f || !a || a.aksi !== 'selesaiRB' || f.querySelector('.rtrst') || !f.querySelector('[data-uxf]')) return;
+    var o = a.o || {}, x = rtrNota(state.tab, o), bayar = rtrBayar(x);
+    f.insertAdjacentHTML('beforeend', '<div class="lebar lpst rtrst"><span class="sq-lbl">Jenis retur</span><div class="sq-st" role="radiogroup" aria-label="Jenis retur">' +
+      '<label class="sq-st-o"><input type="radio" name="rtrSt" value=""' + (bayar ? '' : ' checked') + '><span>Gratis (kerusakan sama) → Daftar Retur</span></label>' +
+      '<label class="sq-st-o"><input type="radio" name="rtrSt" value="bayar"' + (bayar ? ' checked' : '') + '><span>Beda kerusakan, berbayar → Service Jadi</span></label></div></div>' +
+      '<div class="sq-stsub" data-rts="bayar"' + (bayar ? '' : ' hidden') + '><label class="lebar"><span>Seri / tindakan di Service Jadi</span><input type="text" data-rtf="seri" value="' + esc(o.seri || '') + '" autocomplete="off"></label>' +
+      (x ? '<p class="save-st lebar lp-ket">Nota SID <b class="mono">' + esc(x.kode) + '</b>' + (bayar ? ': biaya ' + sqRp(x.jumlah || x.jasa) + ' sudah tercatat.' : ' belum ada biayanya. Isi jasanya lewat tombol <b>Edit SID</b> di kartu retur supaya ikut terhitung.') + '</p>' : '<p class="save-st lebar lp-ket">Nota RTR di SID tidak ditemukan; biaya dicatat manual di SID.</p>') + '</div>');
+  }).observe($('uxForm'), { childList: true });
+  document.addEventListener('change', function (ev) {
+    if (!ev.target || ev.target.name !== 'rtrSt') return;
+    var st = ev.target.value; Array.prototype.forEach.call($('uxForm').querySelectorAll('[data-rts]'), function (d) { d.hidden = d.getAttribute('data-rts') !== st; });
+    var b = $('uxCek'); if (b) b.textContent = st === 'bayar' ? 'Simpan & pindah ke Service Jadi' : 'Simpan ke sheet';
+  });
+  var _uxAmbilForm153b = uxAmbilForm;
+  uxAmbilForm = function () {
+    var v = _uxAmbilForm153b.apply(this, arguments);
+    if (ux.aksi && ux.aksi.aksi === 'selesaiRB') { var r = $('uxForm').querySelector('input[name="rtrSt"]:checked'); v.rjenis = r ? r.value : ''; var s = $('uxForm').querySelector('[data-rtf="seri"]'); if (v.rjenis && s) v.seri = String(s.value || '').trim(); }
+    return v;
+  };
+  var _uxRencana153b = uxRencana;
+  uxRencana = function (aksi, v, rows, tab, hari) {
+    if (aksi !== 'selesaiRB' || !v || v.rjenis !== 'bayar') { if (aksi === 'selesaiRB' && v) { v = Object.assign({}, v); delete v.rjenis; } return _uxRencana153b.call(this, aksi, v, rows, tab, hari); }
+    var P = uxPeta(rows); if (P.error) return P;
+    var asal = uxCari(rows, P, 'RB', v.k); if (!asal) return { error: 'Unit ini tidak ditemukan lagi di Retur On Process. Tekan Muat ulang lalu coba lagi.' };
+    var r = uxKosong(rows, P, 'J'); if (r < 0) return { error: 'Daftar Service Jadi sudah penuh. Kosongkan / arsipkan dulu di sheet.' };
+    var done = v.done || hari, L = [uxLangkah(tab, rows, r, UXS.J.c0, [uxBaris('J', { nama: asal.nama, seri: v.seri || asal.seri, tgl: asal.tgl, done: done })], 'Daftar Service Jadi baris ' + cell(rows, r, 0) + ' (retur berbayar)')];
+    var dr = null; (P.R || []).forEach(function (x) { var o = uxBarisObj(rows, 'R', x, UXS.R.c0); if (!dr && o.k === asal.k && !o.done) dr = o; });   // baris Daftar Retur tanpa tgl done (dari + Retur) dikeluarkan
+    if (dr) { var n1 = uxNaik(tab, rows, P, 'R', dr.r, 'Daftar Retur: baris ' + asal.nama + ' (belum done) dikeluarkan karena jadi servis berbayar'); if (n1) L.push(n1); }
+    L.push(uxNaik(tab, rows, P, 'RB', asal.r));
+    return { langkah: L, log: ['RETUR>SJ', asal.nama + ' | ' + asal.seri + ' | berbayar | done ' + uxTampilTgl(uxIso(done) || hari)] };
+  };
+
+  /* ---------- v1.5.3 (6) Retur On Process: cukup 2 tombol — Ubah (sheet + SID, selesai gratis / berbayar) & Cancel ---------- */
+  UXA.ubahRB = { judul: 'Ubah retur', ket: 'Ubah progress / keluhan / kerusakan, lalu pilih status. Bila nota RTR ada di SID, perubahan ikut dikirim ke SID dengan satu tombol.', f: ['rprog', 'keluhan', 'kerusakan'] };
+  UXA.cancelRB = { judul: 'Cancel retur', ket: 'Unit retur keluar dari Retur On Process, masuk ke Cancel Hari Ini dan Daftar Cancel sesuai kategori (mis. Cancel Teknisi: tidak bisa lanjut, biaya refund · Cek Normal: tidak ditemui kendala).', f: ['kat', 'alasan'] };
+  var RT_ST = [['', 'Masih proses'], ['gratis', 'Selesai · gratis (kerusakan sama)'], ['bayar', 'Selesai · berbayar (beda kerusakan)']];
+  function rtrJasaOpsi() { return (SQ.jasa || []).filter(function (j) { return j[1] && !/^GARANSI/i.test(j[1]); }).map(function (j) { return '<option value="' + esc(j[1]) + '">'; }).join(''); }
+  var _pxBawah153c = pxBawah;
+  pxBawah = function () {   // kartu retur: Ubah + Cancel
+    return _pxBawah153c.apply(this, arguments).replace(/(<button[^>]*?)data-uxe="selesaiRB"([^>]*>)[^<]*<\/button>/g, function (m, a, b) { return a.replace('class="sl-btn ok"', 'class="sl-btn bad"').replace('class="sl-btn"', 'class="sl-btn bad"') + 'data-uxe="cancelRB"' + b + 'Cancel</button>'; });
+  };
+  function rtRapikanTombol() {
+    var box = $('uxIsi'); if (!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll('[data-ux="selesaiRB"]'), function (b) { b.setAttribute('data-ux', 'cancelRB'); b.className = 'sl-btn bad'; b.textContent = 'Cancel'; });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-ux="ubahRB"]'), function (b) { b.textContent = 'Ubah'; });
+  }
+  var _uxRender153c = uxRender; uxRender = function () { var r = _uxRender153c.apply(this, arguments); try { rtRapikanTombol(); } catch (e) {} return r; };
+  var _uxBuka153 = uxBuka;
+  uxBuka = function (aksi, o) {   // retur: nota RTR di SID yang cocok dipakai untuk kirim ke SID
+    if (aksi === 'ubahRB' || aksi === 'cancelRB') { var x = o && rtrNota(state.tab, o); ux.sidKode = x && x.diToko && sqBolehNota(x) ? x.kode : ''; }
+    return _uxBuka153.apply(this, arguments);
+  };
+  new MutationObserver(function () {
+    var f = $('uxForm'), a = ux.aksi; if (!f || !a || a.aksi !== 'ubahRB' || f.querySelector('.rtst') || !f.querySelector('[data-uxf]')) return;
+    var o = a.o || {}, x = ux.sidKode ? sqNota(ux.sidKode) : null, hari = tglLokal(), bayar = rtrBayar(x);
+    f.insertAdjacentHTML('beforeend',
+      '<div class="lebar lpst rtst"><span class="sq-lbl">Status retur</span><div class="sq-st" role="radiogroup" aria-label="Status retur">' + RT_ST.map(function (s) {
+        return '<label class="sq-st-o"><input type="radio" name="rtSt" value="' + s[0] + '"' + (s[0] ? '' : ' checked') + '><span>' + esc(s[1]) + '</span></label>'; }).join('') + '</div></div>' +
+      '<div class="sq-stsub" data-rtx="selesai" hidden><label><span>Tgl done</span><input type="date" data-rtg="done" value="' + hari + '"></label></div>' +
+      '<div class="sq-stsub" data-rtx="gratis" hidden><p class="save-st lp-ket">Sheet: keluar dari Retur On Process, tgl done ditulis di <b>Daftar Retur</b>.' + (x ? ' SID: nota <b class="mono">' + esc(x.kode) + '</b> jadi <b>selesai di servis</b> tanpa biaya.' : '') + '</p></div>' +
+      '<div class="sq-stsub" data-rtx="bayar" hidden><label class="lebar"><span>Seri / tindakan di Service Jadi</span><input type="text" data-rtg="seri" value="' + esc(o.seri || '') + '" autocomplete="off"></label>' +
+        (x ? (bayar ? '<p class="save-st lp-ket">Nota <b class="mono">' + esc(x.kode) + '</b> sudah berbiaya ' + sqRp(x.jumlah || x.jasa) + '. Tambah jasa di bawah hanya bila ada biaya lain.</p>' : '') +
+          '<label><span>Jasa (item SID)</span><input type="text" list="rtJasaL" data-rtg="jnama" autocomplete="off" placeholder="ketik lalu pilih, mis. ganti fan"><datalist id="rtJasaL">' + rtrJasaOpsi() + '</datalist></label>' +
+          '<label><span>Nominal jasa (Rp)</span><input type="text" inputmode="numeric" data-rtg="jnom" autocomplete="off" placeholder="mis. 150000"></label>' +
+          '<p class="save-st lp-ket">Sheet: pindah ke <b>Daftar Service Jadi</b>. SID: jasa ditambahkan ke nota <b class="mono">' + esc(x.kode) + '</b>, lalu status <b>selesai di servis</b>.</p>'
+        : '<p class="save-st lp-ket">Nota RTR di SID tidak ditemukan: sheet saja yang dipindah ke Daftar Service Jadi, biaya dicatat manual di SID.</p>') + '</div>');
+  }).observe($('uxForm'), { childList: true });
+  function rtStNilai() { var r = $('uxForm').querySelector('input[name="rtSt"]:checked'); return r ? r.value : ''; }
+  document.addEventListener('change', function (ev) {
+    if (!ev.target || ev.target.name !== 'rtSt') return;
+    var st = rtStNilai();
+    Array.prototype.forEach.call($('uxForm').querySelectorAll('[data-rtx]'), function (d) { var k = d.getAttribute('data-rtx'); d.hidden = !(k === st || (k === 'selesai' && st)); });
+    var b = $('uxCek'); if (b) b.textContent = st === 'bayar' ? 'Simpan & pindah ke Service Jadi' : st === 'gratis' ? 'Simpan & pindah ke Daftar Retur' : 'Simpan';
+  });
+  document.addEventListener('change', function (ev) {   // nominal jasa terisi dari daftar item SID
+    if (!ev.target || ev.target.getAttribute('data-rtg') !== 'jnama') return;
+    var j = (SQ.jasa || []).filter(function (q) { return String(q[1]).toUpperCase() === String(ev.target.value).trim().toUpperCase(); })[0], n = $('uxForm').querySelector('[data-rtg="jnom"]');
+    if (j && n && !n.value && +j[2]) n.value = String(+j[2]);
+  });
+  var _uxAmbilForm153c = uxAmbilForm;
+  uxAmbilForm = function () {
+    var v = _uxAmbilForm153c.apply(this, arguments);
+    if (ux.aksi && ux.aksi.aksi === 'ubahRB') {
+      v.rst = rtStNilai();
+      Array.prototype.forEach.call($('uxForm').querySelectorAll('[data-rtg]'), function (el) {
+        if (el.closest('[hidden]')) return;
+        var f = el.getAttribute('data-rtg'), x = String(el.value || '').trim(); if (el.type === 'date') x = x ? uxTampilTgl(x) : '';
+        v['rt_' + f] = x;
+      });
+    }
+    return v;
+  };
+  var _uxRencana153c = uxRencana;
+  uxRencana = function (aksi, v, rows, tab, hari) {
+    if (aksi === 'ubahRB' && v) {
+      var st = v.rst, w = { k: v.k, progress: v.progress, keluhan: v.keluhan, kerusakan: v.kerusakan };
+      if (!st) return _uxRencana153c.call(this, 'ubahRB', w, rows, tab, hari);
+      if (st === 'bayar') {   // jasa wajib bila nota SID belum berbiaya
+        var x = ux.sidKode ? sqNota(ux.sidKode) : null, ikut = !!($('uxIkutSid') && $('uxIkutSid').checked);
+        if (x && ikut && !rtrBayar(x) && !(v.rt_jnama && sqAngka(v.rt_jnom) > 0)) return { error: 'Retur berbayar: isi jasa (item dari daftar SID) dan nominalnya, atau hilangkan centang kirim ke SID.' };
+      }
+      return uxRencana('selesaiRB', { k: v.k, done: v.rt_done, rjenis: st === 'bayar' ? 'bayar' : '', seri: v.rt_seri }, rows, tab, hari);
+    }
+    if (aksi === 'cancelRB' && v) {
+      var P = uxPeta(rows); if (P.error) return P;
+      var asal = uxCari(rows, P, 'RB', v.k); if (!asal) return { error: 'Unit ini tidak ditemukan lagi di Retur On Process. Tekan Muat ulang lalu coba lagi.' };
+      var kat = UXD.kat.filter(function (k) { return k === v.kat; })[0]; if (!kat) return { error: 'Pilih kategori cancel.' };
+      var CLk = P.CL[kat]; if (!CLk) return { error: 'Daftar Cancel "' + kat + '" tidak ditemukan di tab ' + tab + '.' };
+      var rl = uxKosong(rows, P, 'CL', kat); if (rl < 0) return { error: 'Daftar Cancel ' + kat + ' sudah penuh.' };
+      var rb = uxKosong(rows, P, 'CB'), alasan = cAlasan(v.alasan || asal.kerusakan || kat, kat, uxIso(hari) || hari), L = [];
+      if (rb >= 0) L.push(uxLangkah(tab, rows, rb, UXS.CB.c0, [uxBaris('CB', { nama: asal.nama, seri: asal.seri, tgl: asal.tgl, keluhan: asal.keluhan, kerusakan: asal.kerusakan, kat: kat })], 'Cancel Hari Ini baris ' + cell(rows, rb, 8)));
+      L.push(uxLangkah(tab, rows, rl, CLk.c + 1, [uxBaris('CL', { nama: asal.nama, seri: asal.seri, tgl: asal.tgl, keluhan: asal.keluhan, alasan: alasan })], 'Daftar Cancel ' + kat + ' baris ' + cell(rows, rl, CLk.c)));
+      var dr = null; (P.R || []).forEach(function (x) { var o = uxBarisObj(rows, 'R', x, UXS.R.c0); if (!dr && o.k === asal.k && !o.done) dr = o; });
+      if (dr) { var n1 = uxNaik(tab, rows, P, 'R', dr.r, 'Daftar Retur: baris ' + asal.nama + ' (belum done) dikeluarkan karena cancel'); if (n1) L.push(n1); }
+      L.push(uxNaik(tab, rows, P, 'RB', asal.r));
+      return { langkah: L, log: ['RETUR>CANCEL', asal.nama + ' | ' + asal.seri + ' | ' + kat + ' | ' + alasan], catatan: rb < 0 ? 'Kotak Cancel Hari Ini penuh (5 baris), jadi unit hanya dicatat di Daftar Cancel ' + kat + '.' : '' };
+    }
+    return _uxRencana153c.apply(this, arguments);
+  };
+  var _puIkutSidHtml153 = puIkutSidHtml;
+  puIkutSidHtml = function () {
+    var a = ux.aksi && ux.aksi.aksi, x = ux.sidKode && sqNota(ux.sidKode);
+    if ((a === 'ubahRB' || a === 'cancelRB') && x && x.diToko && sqBolehNota(x))
+      return '<label class="lebar sq-cek pu-ikut"><input type="checkbox" id="uxIkutSid" checked> <span>' + (a === 'cancelRB' ? 'Batalkan juga nota <b class="mono">' + esc(x.kode) + '</b> di SID' : 'Kirim juga ke SID (nota <b class="mono">' + esc(x.kode) + '</b>) saat status Selesai') + '</span></label>';
+    return _puIkutSidHtml153.apply(this, arguments);
+  };
+  var _puIkutSid153 = puIkutSid;
+  puIkutSid = function (aksi, v, kode) {
+    if (aksi !== 'ubahRB' && aksi !== 'cancelRB') return _puIkutSid153.apply(this, arguments);
+    var x = sqNota(kode); if (!x) return Promise.resolve('');
+    var kirim = function (ak, R, ket) {
+      if (R.error) return Promise.reject(new Error(R.error));
+      return sqKirim(ak, x, R.data).then(function () { return ket; });
+    };
+    var jalan, ket = [];
+    if (aksi === 'cancelRB') jalan = kirim('BATAL', sqRencana(x, 'BATAL', { yakin: true }), 'nota dibatalkan').then(function (k) { ket.push(k); });
+    else if (!v.rst) return Promise.resolve('');
+    else {
+      jalan = Promise.resolve();
+      var rSel = /SEDANG/i.test(x.status) ? sqRencana(x, 'SELESAI', {}) : null;   // dihitung sebelum kirim (seperti Edit SID)
+      if (v.rst === 'bayar' && v.rt_jnama && sqAngka(v.rt_jnom) > 0) {
+        var j = (SQ.jasa || []).filter(function (q) { return String(q[1]).toUpperCase() === String(v.rt_jnama).toUpperCase(); })[0];
+        if (!j) return Promise.resolve('<div class="atur-st warn">Sheet tersimpan. SID tidak diubah: jasa "' + esc(v.rt_jnama) + '" tidak ada di daftar item SID. Kirim lewat Edit SID.</div>');
+        var rJ = sqRencana(x, 'JASA', { baris: [{ no: 1, item: j[0], nama: j[1], nom: sqAngka(v.rt_jnom) }], diskon: String(sqDiskon(x) || 0) });
+        jalan = jalan.then(function () { return kirim('JASA', rJ, 'jasa ' + esc(j[1]) + ' ' + sqRp(sqAngka(v.rt_jnom))).then(function (k) { ket.push(k); }); });
+      }
+      if (rSel) jalan = jalan.then(function () { return kirim('SELESAI', rSel, 'status selesai di servis').then(function (k) { ket.push(k); }); });
+    }
+    return jalan.then(function () { return ket.length ? '<div class="atur-st ok">SID: ' + ket.join(' · ') + ' dikirim ke PC toko (±15–30 detik).</div>' : ''; },
+      function (e) { return '<div class="atur-st bad">Sheet sudah tersimpan' + (ket.length ? ', SID: ' + ket.join(' · ') + ' terkirim' : '') + ', tetapi perintah ke SID gagal: ' + esc(pesanError(e)) + '. Kirim lewat Edit SID.</div>'; });
+  };
+  new MutationObserver(function () {   // centang "kirim ke SID" selalu di paling bawah formulir retur
+    var f = $('uxForm'), c = f && f.querySelector('.pu-ikut'); if (!c || !f.querySelector('.rtst') || f.lastElementChild === c) return;
+    f.appendChild(c);
+  }).observe($('uxForm'), { childList: true });
+
+  /* ---------- v1.5.3 (7) biaya vendor ikut ditulis ke sheet vendor (Tomy, Hitech, …): kolom BIAYA; Selesai → TGL AMBIL & STATUS JADI ---------- */
+  var VD = { tab: {}, cek: {}, jalan: null };
+  var BLN3 = ['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'];
+  function vdFile(ke) { var n = vNorm(ke); if (!n) return null; var v = VENDOR.filter(function (x) { var a = vNorm(x[0]), b = vNorm(x[1]); return n === a || n === b || n.indexOf(a) === 0; })[0]; return v || null; }
+  function vdNorm(s) { var k = String(s || '').toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim().split(' '); while (k.length > 1 && RH_GELAR[k[0]]) k.shift(); return k.join(''); }
+  function vdAngka(s) { var n = Number(String(s == null ? '' : s).replace(/[^\d]/g, '')); return isFinite(n) ? n : 0; }
+  function vdTabs(fid) {   // tab bulan file vendor, terbaru dulu (DES_26, JAN_27, …)
+    if (VD.tab[fid]) return Promise.resolve(VD.tab[fid]);
+    return panggil('get_spreadsheet', { spreadsheetId: fid, fields: ['sheets.properties.title'] }).then(function (r) {
+      var p = r && r.payload, l = ((p && p.sheets) || (p && p.content && p.content.sheets) || []).map(function (s) { return s.properties && s.properties.title; }).filter(function (t) { return /^[A-Z]{3}_\d{2}$/.test(t || '') && BLN3.indexOf(t.slice(0, 3)) >= 0; });
+      l.sort(function (a, b) { return (+b.slice(4) * 12 + BLN3.indexOf(b.slice(0, 3))) - (+a.slice(4) * 12 + BLN3.indexOf(a.slice(0, 3))); });
+      return (VD.tab[fid] = l);
+    });
+  }
+  function vdCari(fid, u, tek) {   // baris unit di file vendor: {tab, r, c:{...}}
+    return vdTabs(fid).then(function (tabs) {
+      var coba = tabs.slice(0, 3), i = 0;
+      var satu = function () {
+        if (i >= coba.length) return null; var tab = coba[i++];
+        return panggil('get_values', { spreadsheetId: fid, range: "'" + tab + "'!A1:Q400" }).then(function (res) {
+          var rows = valuesOf(res) || [], h = -1, c = {};
+          for (var r = 0; r < Math.min(rows.length, 15) && h < 0; r++) (rows[r] || []).forEach(function (x, j) { if (String(x).trim().toUpperCase() === 'NAMA USER') h = r; });
+          if (h < 0) return satu();
+          rows[h].forEach(function (x, j) { var t = String(x).trim().toUpperCase(); if (t === 'NAMA TEKNISI') c.tek = j; else if (t === 'NAMA USER') c.user = j; else if (t === 'SERI UNIT' || t === 'SERI') c.seri = j; else if (t === 'TGL AMBIL') c.ambil = j; else if (t === 'STATUS SERVIS') c.st = j; else if (t === 'BIAYA') c.biaya = j; else if (t === 'STATUS PAYMENT') c.pay = j; });
+          if (c.user == null || c.biaya == null) return satu();
+          var nm = vdNorm(u.nama), sr = vdNorm(u.seri), hit = [];
+          for (var r2 = h + 1; r2 < rows.length; r2++) { var x = rows[r2] || []; if (vdNorm(x[c.user]) === nm && (!sr || c.seri == null || vdNorm(x[c.seri]) === sr)) hit.push(r2); }
+          if (hit.length > 1 && c.tek != null) { var ht = hit.filter(function (r3) { return String(rows[r3][c.tek] || '').trim().toUpperCase() === tek; }); if (ht.length) hit = ht; }
+          if (hit.length > 1 && c.ambil != null) { var hb = hit.filter(function (r3) { return !String(rows[r3][c.ambil] || '').trim(); }); if (hb.length) hit = hb; }
+          return hit.length ? { tab: tab, r: hit[hit.length - 1], c: c, row: rows[hit[hit.length - 1]] } : satu();
+        });
+      };
+      return satu();
+    });
+  }
+  function vdTulis(it) {   // it: {ke, nama, seri, biaya, jadi(tgl dd/mm/yy)} → teks hasil ('' bila bukan vendor berfile)
+    var v = vdFile(it.ke); if (!v) return Promise.resolve('');
+    var b = vdAngka(it.biaya); if (!b && !it.jadi) return Promise.resolve('');
+    var tek = String(state.role || '').toUpperCase();
+    return vdCari(v[2], it, tek).then(function (f) {
+      if (!f) return { ok: false, teks: 'unit ' + it.nama + ' belum ada di sheet vendor ' + v[1] + ' (dicoba lagi saat Kelola Sheet dibuka)' };
+      var tulis = [], A = function (c) { return "'" + f.tab + "'!" + uxKol(c) + (f.r + 1); };
+      if (b && vdAngka(f.row[f.c.biaya]) !== b) tulis.push({ range: A(f.c.biaya), values: [[b]] });
+      if (it.jadi && f.c.ambil != null && !String(f.row[f.c.ambil] || '').trim()) tulis.push({ range: A(f.c.ambil), values: [[uxTulisNilai(it.jadi, true)]] });
+      if (it.jadi && f.c.st != null && !/JADI/i.test(f.row[f.c.st] || '')) tulis.push({ range: A(f.c.st), values: [['JADI']] });
+      if (it.jadi && f.c.pay != null && !String(f.row[f.c.pay] || '').trim()) tulis.push({ range: A(f.c.pay), values: [['PENDING']] });
+      if (!tulis.length) return { ok: true, sama: true, teks: 'sheet vendor ' + v[1] + ' sudah sesuai' };
+      var jalan = Promise.resolve();
+      tulis.forEach(function (w) { jalan = jalan.then(function () { return panggil('update_values', { spreadsheetId: v[2], range: w.range, values: w.values }); }); });
+      return jalan.then(function () { return { ok: true, teks: 'sheet vendor ' + v[1] + ' (' + f.tab + ' baris ' + (f.r + 1) + '): ' + (b ? 'biaya ' + sqRp(b) : '') + (it.jadi ? (b ? ', ' : '') + 'tgl ambil ' + it.jadi + ' · JADI · payment PENDING' : '') }; });
+    }).catch(function (e) { return { ok: false, teks: 'sheet vendor ' + v[1] + ' tidak bisa diubah: ' + pesanError(e) }; });
+  }
+  var _uxRencana154 = uxRencana;
+  uxRencana = function (aksi, v, rows, tab, hari) {
+    var R = _uxRencana154.apply(this, arguments);
+    try {
+      if (R && !R.error && v && (aksi === 'ubahL' || aksi === 'lemparP')) {
+        var P = uxPeta(rows), asal = uxCari(rows, P, aksi === 'ubahL' ? 'L' : 'P', v.k);
+        if (asal) R.vd = { ke: v.ke || asal.ke, nama: asal.nama, seri: asal.seri, biaya: v.biaya != null && v.biaya !== '' ? v.biaya : asal.biaya, jadi: aksi === 'ubahL' && v.lst === 'selesai' ? (v.lp_done || uxTampilTgl(hari)) : '' };
+      }
+    } catch (e) {}
+    return R;
+  };
+  var _uxJalankan154 = uxJalankan;
+  uxJalankan = function (R) {
+    var p = _uxJalankan154.apply(this, arguments);
+    if (R && R.vd) p.then(function () {
+      return vdTulis(R.vd).then(function (h) {
+        if (!h || !h.teks || h.sama) return;
+        try { $('uxHasil').insertAdjacentHTML('beforeend', '<div class="atur-st ' + (h.ok ? 'ok' : 'warn') + '">' + esc(h.teks.charAt(0).toUpperCase() + h.teks.slice(1)) + '</div>'); } catch (e) {}
+        toast(h.teks.charAt(0).toUpperCase() + h.teks.slice(1));
+        if (h.ok) VD.cek[vNorm(R.vd.ke) + '|' + R.vd.nama + '|' + R.vd.seri + '|' + vdAngka(R.vd.biaya)] = 1;
+      });
+    }, function () {});
+    return p;
+  };
+  function vdSelaraskan() {   // unit yang masih di vendor: biaya di dashboard disamakan ke sheet vendor (sekali per nilai biaya)
+    if (VD.jalan || !uxBoleh() || !ux.rows) return;
+    var P = uxPeta(ux.rows); if (P.error) return;
+    var l = uxDaftar(ux.rows, P, 'L').filter(function (o) { return vdAngka(o.biaya) && vdFile(o.ke) && !VD.cek[vNorm(o.ke) + '|' + o.nama + '|' + o.seri + '|' + vdAngka(o.biaya)]; });
+    if (!l.length) return;
+    VD.jalan = Promise.resolve();
+    l.forEach(function (o) { VD.jalan = VD.jalan.then(function () { return vdTulis({ ke: o.ke, nama: o.nama, seri: o.seri, biaya: o.biaya }).then(function (h) { if (h && h.ok) VD.cek[vNorm(o.ke) + '|' + o.nama + '|' + o.seri + '|' + vdAngka(o.biaya)] = 1; if (h && h.ok && !h.sama) toast(h.teks.charAt(0).toUpperCase() + h.teks.slice(1)); }); }); });
+    VD.jalan.then(function () { VD.jalan = null; }, function () { VD.jalan = null; });
+  }
+  var _lpSinkron154 = lpSinkron;
+  lpSinkron = function () { var p = _lpSinkron154.apply(this, arguments); try { p.then(function () { vdSelaraskan(); }); } catch (e) {} return p; };
 
   (function pulihkan() {
     var h = null;

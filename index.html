@@ -2,13 +2,13 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI Asisten Teknisi Karanganyar</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.5.3">
+<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.5.4">
 <link rel="icon" type="image/png" sizes="32x32" href="ikon/ikon-32.png">
 <link rel="apple-touch-icon" href="ikon/ikon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Teknisi KRA">
 <script src="config.js"></script>
-<script src="kra-api.js?v=153"></script>
+<script src="kra-api.js?v=154"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -2753,6 +2753,18 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
 :root[data-theme="dark"] .kk-ring.kk-max, :root[data-theme="dark"] .kk-ring.kk-mid, :root[data-theme="dark"] .kk-ring.kk-low { background: conic-gradient(var(--kc) calc(var(--p) * 1%), rgba(255,255,255,.1) 0); }
 :root[data-theme="dark"] .kk-ring.kk-max span, :root[data-theme="dark"] .kk-ring.kk-mid span, :root[data-theme="dark"] .kk-ring.kk-low span { color: var(--kc); text-shadow: 0 0 10px var(--kg); }
 @media (prefers-reduced-motion: reduce) { .kk-ring::after { animation: none !important; display: none; } }
+/* v1.5.4 kode nota di centang "Kirim juga ke SID" & keterangan formulir: huruf biasa tebal, lebih mudah dibaca */
+.pu-ikut .mono, .lp-ket .mono, #uxHasil .mono { font-family: inherit; font-size: inherit; font-weight: 800; letter-spacing: .02em; font-variant-numeric: tabular-nums lining-nums; color: #0b2547; }
+:root[data-theme="dark"] .pu-ikut .mono, :root[data-theme="dark"] .lp-ket .mono, :root[data-theme="dark"] #uxHasil .mono { color: #e7eef8; }
+
+/* ====== v1.5.4 (9): avatar 3D teknisi ====== */
+.av3-utuh { flex: none; align-self: center; width: 120px; height: 160px; margin: -12px 0 -22px 10px; pointer-events: none; }
+@media (min-width: 1200px) { .av3-utuh { width: 135px; height: 180px; margin: -18px 0 -30px 12px; } }
+@media (max-width: 860px) { .av3-utuh { display: none; } }
+.hdr-ava.ada-3d, #ava.ada-3d, #atAva.ada-3d { overflow: hidden; color: transparent !important; background-image: none !important; }
+#ava.ada-3d, #atAva.ada-3d { position: relative; }
+@media (min-width: 861px) { .hdr-ava.ada-3d { position: relative; } }
+.ada-3d > canvas.av3-b { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; display: block; }
 </style>
 </head><body>
 
@@ -10172,8 +10184,9 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
   try { $('cariQ').setAttribute('placeholder', 'Cari nama + seri, atau no faktur (SRV-051226007)'); } catch (e) {}
 
   /* ============ KRA standalone v1.4 (9 Des 2026): tampilan baru ============ */
-  var KRA_VERSI = 'v1.5.3';
+  var KRA_VERSI = 'v1.5.4';
   var KRA_LOG = [
+    { v: 'v1.5.4', tgl: '18 Des 2026', isi: ['Ubah retur › Selesai berbayar: pilihan jasa sama seperti Edit SID (cari item, harga tersimpan, beberapa jasa sekaligus)', 'Ubah lempar › Selesai → Service Jadi: isi Srv. jadi (jasa) SID langsung di formulir; jasa + status selesai terkirim ke SID, Cancel ikut membatalkan nota', 'Perbaikan: Enter di pilihan jasa tidak lagi langsung menyimpan formulir', 'Kode nota di centang Kirim juga ke SID memakai huruf tebal yang lebih mudah dibaca', 'Avatar 3D bergerak per teknisi bertopi KRA: Gilang menyolder, Fuad membawa printer, Ryan memotret mobil; badan utuh di samping sapaan (desktop), versi bulat jadi foto profil default (Ganti foto tetap bisa)'] },
     { v: 'v1.5.3', tgl: '18 Des 2026', isi: ['Lempar service: tombol Ubah / status — ubah vendor, biaya, analisa sekaligus pilih Kembali ke toko, Selesai atau Cancel dalam satu formulir, sekali simpan', 'Biaya vendor yang diisi saat Selesai / Kembali / Cancel ikut tercatat di tab LEMPAR', 'Biaya vendor otomatis tertulis juga di sheet vendor (Tomy, Hitech, Anim, dll.) kolom BIAYA; Selesai mengisi TGL AMBIL dan STATUS JADI', 'Kelola Sheet: riwayat lempar hanya menampilkan unit yang masih di vendor', 'FU Teknisi & Stok PL Inter: tombol Muat ulang dan Tab baru pindah ke bilah di dalam kotak', 'Kalender ceklis: lingkaran persen hijau stabilo (100%), kuning (85–99%), merah (di bawah 85%) dengan kilau', 'Retur On Process: cukup 2 tombol, Ubah (progress, status selesai gratis → Daftar Retur atau berbayar → Service Jadi, jasa & status ikut dikirim ke SID) dan Cancel (kategori & alasan, nota RTR ikut dibatalkan di SID); skrip SID KRA v6.1: nota RTR berbiaya otomatis ke Service Jadi'] },
     { v: 'v1.5.2', tgl: '15 Des 2026', isi: ['Agenda Shift (Awal) & (Pulang): nama, seri dan keluhan unit ditulis Title Case (Budi Acer A314 | Mati Total), singkatan seperti HP, SSD, SC dan kode seri tetap kapital', 'Nama seri ditulis seperti resminya: IdeaPad, ThinkPad, VivoBook, ZenBook, ROG, TUF, ProBook, EliteBook, OptiPlex, XPS, MacBook, EcoTank, PIXMA, dll. (juga di Rekap Harian)'] },
     { v: 'v1.5.1', tgl: '15 Des 2026', isi: ['Rekap Harian: jam masuk & jam pulang selalu format 24 jam HH:MM (08:51, bukan 8:51), cukup ketik 851 atau 0851', 'Rekap Harian: jam tidak lagi hilang / perlu diisi ulang (sheet SID tidak lagi mengubah 08:51 jadi 8:51) dan tersimpan otomatis saat diketik'] },
@@ -11917,8 +11930,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
       '<div class="sq-stsub" data-rtx="gratis" hidden><p class="save-st lp-ket">Sheet: keluar dari Retur On Process, tgl done ditulis di <b>Daftar Retur</b>.' + (x ? ' SID: nota <b class="mono">' + esc(x.kode) + '</b> jadi <b>selesai di servis</b> tanpa biaya.' : '') + '</p></div>' +
       '<div class="sq-stsub" data-rtx="bayar" hidden><label class="lebar"><span>Seri / tindakan di Service Jadi</span><input type="text" data-rtg="seri" value="' + esc(o.seri || '') + '" autocomplete="off"></label>' +
         (x ? (bayar ? '<p class="save-st lp-ket">Nota <b class="mono">' + esc(x.kode) + '</b> sudah berbiaya ' + sqRp(x.jumlah || x.jasa) + '. Tambah jasa di bawah hanya bila ada biaya lain.</p>' : '') +
-          '<label><span>Jasa (item SID)</span><input type="text" list="rtJasaL" data-rtg="jnama" autocomplete="off" placeholder="ketik lalu pilih, mis. ganti fan"><datalist id="rtJasaL">' + rtrJasaOpsi() + '</datalist></label>' +
-          '<label><span>Nominal jasa (Rp)</span><input type="text" inputmode="numeric" data-rtg="jnom" autocomplete="off" placeholder="mis. 150000"></label>' +
+          uxJasaHtml() +
           '<p class="save-st lp-ket">Sheet: pindah ke <b>Daftar Service Jadi</b>. SID: jasa ditambahkan ke nota <b class="mono">' + esc(x.kode) + '</b>, lalu status <b>selesai di servis</b>.</p>'
         : '<p class="save-st lp-ket">Nota RTR di SID tidak ditemukan: sheet saja yang dipindah ke Daftar Service Jadi, biaya dicatat manual di SID.</p>') + '</div>');
   }).observe($('uxForm'), { childList: true });
@@ -11928,11 +11940,6 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
     var st = rtStNilai();
     Array.prototype.forEach.call($('uxForm').querySelectorAll('[data-rtx]'), function (d) { var k = d.getAttribute('data-rtx'); d.hidden = !(k === st || (k === 'selesai' && st)); });
     var b = $('uxCek'); if (b) b.textContent = st === 'bayar' ? 'Simpan & pindah ke Service Jadi' : st === 'gratis' ? 'Simpan & pindah ke Daftar Retur' : 'Simpan';
-  });
-  document.addEventListener('change', function (ev) {   // nominal jasa terisi dari daftar item SID
-    if (!ev.target || ev.target.getAttribute('data-rtg') !== 'jnama') return;
-    var j = (SQ.jasa || []).filter(function (q) { return String(q[1]).toUpperCase() === String(ev.target.value).trim().toUpperCase(); })[0], n = $('uxForm').querySelector('[data-rtg="jnom"]');
-    if (j && n && !n.value && +j[2]) n.value = String(+j[2]);
   });
   var _uxAmbilForm153c = uxAmbilForm;
   uxAmbilForm = function () {
@@ -11954,7 +11961,8 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
       if (!st) return _uxRencana153c.call(this, 'ubahRB', w, rows, tab, hari);
       if (st === 'bayar') {   // jasa wajib bila nota SID belum berbiaya
         var x = ux.sidKode ? sqNota(ux.sidKode) : null, ikut = !!($('uxIkutSid') && $('uxIkutSid').checked);
-        if (x && ikut && !rtrBayar(x) && !(v.rt_jnama && sqAngka(v.rt_jnom) > 0)) return { error: 'Retur berbayar: isi jasa (item dari daftar SID) dan nominalnya, atau hilangkan centang kirim ke SID.' };
+        var cekJ = uxJasaCek(v.jbrs); if (cekJ) return { error: cekJ };
+        if (x && ikut && !rtrBayar(x) && !(v.jbrs || []).some(function (r) { return r.item && r.nom > 0; })) return { error: 'Retur berbayar: pilih jasa dari daftar SID dan isi nominalnya, atau hilangkan centang kirim ke SID.' };
       }
       return uxRencana('selesaiRB', { k: v.k, done: v.rt_done, rjenis: st === 'bayar' ? 'bayar' : '', seri: v.rt_seri }, rows, tab, hari);
     }
@@ -11995,12 +12003,8 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
     else {
       jalan = Promise.resolve();
       var rSel = /SEDANG/i.test(x.status) ? sqRencana(x, 'SELESAI', {}) : null;   // dihitung sebelum kirim (seperti Edit SID)
-      if (v.rst === 'bayar' && v.rt_jnama && sqAngka(v.rt_jnom) > 0) {
-        var j = (SQ.jasa || []).filter(function (q) { return String(q[1]).toUpperCase() === String(v.rt_jnama).toUpperCase(); })[0];
-        if (!j) return Promise.resolve('<div class="atur-st warn">Sheet tersimpan. SID tidak diubah: jasa "' + esc(v.rt_jnama) + '" tidak ada di daftar item SID. Kirim lewat Edit SID.</div>');
-        var rJ = sqRencana(x, 'JASA', { baris: [{ no: 1, item: j[0], nama: j[1], nom: sqAngka(v.rt_jnom) }], diskon: String(sqDiskon(x) || 0) });
-        jalan = jalan.then(function () { return kirim('JASA', rJ, 'jasa ' + esc(j[1]) + ' ' + sqRp(sqAngka(v.rt_jnom))).then(function (k) { ket.push(k); }); });
-      }
+      var rJ = v.rst === 'bayar' ? uxJasaRencana(x, v.jbrs) : null;
+      if (rJ) jalan = jalan.then(function () { return kirim('JASA', rJ.R, rJ.ket).then(function (k) { ket.push(k); }); });
       if (rSel) jalan = jalan.then(function () { return kirim('SELESAI', rSel, 'status selesai di servis').then(function (k) { ket.push(k); }); });
     }
     return jalan.then(function () { return ket.length ? '<div class="atur-st ok">SID: ' + ket.join(' · ') + ' dikirim ke PC toko (±15–30 detik).</div>' : ''; },
@@ -12098,6 +12102,357 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
   }
   var _lpSinkron154 = lpSinkron;
   lpSinkron = function () { var p = _lpSinkron154.apply(this, arguments); try { p.then(function () { vdSelaraskan(); }); } catch (e) {} return p; };
+
+  /* ---------- v1.5.3 (8) pemilih jasa SID (sama seperti Edit SID) di formulir retur & lempar; Selesai lempar ikut kirim jasa + status ke SID ---------- */
+  SQ.akar = null;   // formulir tempat pemilih jasa sedang dipakai: Edit SID (#sqForm) atau formulir sheet (#uxForm)
+  sqBrsSemua = function () { return Array.prototype.slice.call((SQ.akar || $('sqForm')).querySelectorAll('.sq-brs')); };
+  document.addEventListener('focusin', function (ev) { var t = ev.target; if (!t || !t.closest) return; if (t.closest('#uxForm')) SQ.akar = $('uxForm'); else if (t.closest('#sqForm')) SQ.akar = $('sqForm'); }, true);
+  document.addEventListener('mousedown', function (ev) { var t = ev.target; if (!t || !t.closest) return; if (t.closest('#uxForm')) SQ.akar = $('uxForm'); else if (t.closest('#sqForm')) SQ.akar = $('sqForm'); }, true);
+  var _sqPratinjau158 = sqPratinjau; sqPratinjau = function () { if (SQ.akar && SQ.akar.id === 'uxForm') return; return _sqPratinjau158.apply(this, arguments); };
+  sqOpsiPasang($('uxForm'));
+  function uxJasaHtml(judul) {
+    return '<div class="lebar sq-jl ux-jl"><span class="sq-lbl">' + (judul || 'Jasa SID') + ' <small>satu baris per jasa, bisa beberapa sekaligus</small></span><div id="uxBrs">' + sqBrsHtml() + '</div>' +
+      '<button type="button" class="sq-plus" id="uxTambahBrs">+ Tambah jasa</button></div>';
+  }
+  $('uxForm').addEventListener('click', function (ev) {
+    if (!ev.target || ev.target.id !== 'uxTambahBrs') return;
+    SQ.akar = $('uxForm'); var b = $('uxBrs'); if (!b) return;
+    if (b.querySelectorAll('.sq-brs').length >= SQ_MAKS_BRS) { toast('Paling banyak ' + SQ_MAKS_BRS + ' jasa sekali kirim'); return; }
+    b.insertAdjacentHTML('beforeend', sqBrsHtml()); var l = b.querySelectorAll('.sq-q'); try { l[l.length - 1].focus(); } catch (e) {}
+  });
+  function uxJasaNilai() {   // baris jasa di formulir sheet yang terlihat
+    var b = $('uxBrs'); if (!b || b.closest('[hidden]')) return [];
+    return Array.prototype.slice.call(b.querySelectorAll('.sq-brs')).map(function (r, i) {
+      var q = r.querySelector('.sq-q'), it = r.querySelector('.sq-item');
+      return { no: i + 1, item: it.value, nama: q.classList.contains('dipilih') ? (it.getAttribute('data-nama') || q.value.split(' · ')[0]) : '', ketik: String(q.value || '').trim(), nom: sqAngka(r.querySelector('.sq-nom').value) || 0 };
+    }).filter(function (r) { return r.item || r.ketik || r.nom; });
+  }
+  function uxJasaCek(l) {
+    var salah = (l || []).filter(function (r) { return !r.item; })[0]; if (salah) return 'Jasa "' + (salah.ketik || 'baris ' + salah.no) + '" belum dipilih dari daftar SID. Ketik lalu pilih salah satu opsi.';
+    var nol = (l || []).filter(function (r) { return r.item && !(r.nom > 0); })[0]; if (nol) return 'Isi nominal untuk jasa ' + nol.nama + '.';
+    return '';
+  }
+  function uxJasaRencana(x, l) {
+    l = (l || []).filter(function (r) { return r.item && r.nom > 0; }); if (!l.length) return null;
+    var R = sqRencana(x, 'JASA', { baris: l.map(function (r, i) { return { no: i + 1, item: r.item, nama: r.nama, nom: r.nom }; }), diskon: String(sqDiskon(x) || 0) });
+    return { R: R, ket: 'jasa ' + l.map(function (r) { return r.nama + ' ' + sqRp(r.nom); }).join(' + ') };
+  }
+  var _uxAmbilForm158 = uxAmbilForm;
+  uxAmbilForm = function () { var v = _uxAmbilForm158.apply(this, arguments); if (ux.aksi && (ux.aksi.aksi === 'ubahRB' || ux.aksi.aksi === 'ubahL')) v.jbrs = uxJasaNilai(); return v; };
+  /* lempar: nota SID unit ini (SRV) → jasa + status selesai ikut dikirim saat "Selesai → Service Jadi" */
+  function lpNota(t, u) {
+    var l = (state.sid || []).filter(function (x) { return x.tab === t && x.diToko; });
+    return l.filter(function (x) { return pdCocok(u, x); })[0] || l.filter(function (x) { return pdCocokLonggar(u, x); })[0] || null;
+  }
+  var _uxBuka158 = uxBuka;
+  uxBuka = function (aksi, o) {
+    if (aksi === 'ubahL') { var x = o && lpNota(state.tab, o); ux.sidKode = x && sqBolehNota(x) ? x.kode : ''; }
+    return _uxBuka158.apply(this, arguments);
+  };
+  new MutationObserver(function () {   // blok jasa di bagian "Selesai → Service Jadi"
+    var f = $('uxForm'), a = ux.aksi; if (!f || !a || a.aksi !== 'ubahL') return;
+    var sub = f.querySelector('[data-lps="selesai"]'); if (!sub || sub.querySelector('.ux-jl, .lp-tanpa')) return;
+    var x = ux.sidKode ? sqNota(ux.sidKode) : null;
+    sub.insertAdjacentHTML('beforeend', x ? uxJasaHtml('Srv. jadi (jasa) di SID') + '<p class="save-st lp-ket">SID: jasa ditambahkan ke nota <b class="mono">' + esc(x.kode) + '</b>' + (x.jasa > 0 ? ' (sudah ada jasa ' + sqRp(x.jasa) + ')' : '') + ', lalu status <b>selesai di servis</b>. Kosongkan jasa bila hanya ingin menyelesaikan status.</p>'
+      : '<p class="save-st lp-ket lp-tanpa">Nota SID unit ini tidak ditemukan: jasa dicatat manual di SID.</p>');
+  }).observe($('uxForm'), { childList: true, subtree: true });
+  var _uxRencana158 = uxRencana;
+  uxRencana = function (aksi, v, rows, tab, hari) {
+    if (aksi === 'ubahL' && v && v.lst === 'selesai') { var e = uxJasaCek(v.jbrs); if (e) return { error: e }; }
+    return _uxRencana158.apply(this, arguments);
+  };
+  var _puIkutSidHtml158 = puIkutSidHtml;
+  puIkutSidHtml = function () {
+    var a = ux.aksi && ux.aksi.aksi, x = ux.sidKode && sqNota(ux.sidKode);
+    if (a === 'ubahL' && x && x.diToko && sqBolehNota(x))
+      return '<label class="lebar sq-cek pu-ikut"><input type="checkbox" id="uxIkutSid" checked> <span>Kirim juga ke SID (nota <b class="mono">' + esc(x.kode) + '</b>): Selesai = jasa + status selesai, Cancel = nota dibatalkan</span></label>';
+    return _puIkutSidHtml158.apply(this, arguments);
+  };
+  var _puIkutSid158 = puIkutSid;
+  puIkutSid = function (aksi, v, kode) {
+    if (aksi !== 'ubahL') return _puIkutSid158.apply(this, arguments);
+    var x = sqNota(kode); if (!x || (v.lst !== 'selesai' && v.lst !== 'cancel')) return Promise.resolve('');
+    var ket = [], jalan = Promise.resolve();
+    var kirim = function (ak, R, k) { if (R.error) return Promise.reject(new Error(R.error)); return sqKirim(ak, x, R.data).then(function () { ket.push(k); }); };
+    if (v.lst === 'cancel') { var rB = sqRencana(x, 'BATAL', { yakin: true }); jalan = kirim('BATAL', rB, 'nota dibatalkan'); }
+    else {
+      var rJ = uxJasaRencana(x, v.jbrs), rS = /SEDANG/i.test(x.status) ? sqRencana(x, 'SELESAI', {}) : null;
+      if (rJ) jalan = jalan.then(function () { return kirim('JASA', rJ.R, rJ.ket); });
+      if (rS) jalan = jalan.then(function () { return kirim('SELESAI', rS, 'status selesai di servis'); });
+    }
+    return jalan.then(function () { return ket.length ? '<div class="atur-st ok">SID: ' + esc(ket.join(' · ')) + ' dikirim ke PC toko (±15–30 detik).</div>' : ''; },
+      function (e) { return '<div class="atur-st bad">Sheet sudah tersimpan' + (ket.length ? ', SID: ' + esc(ket.join(' · ')) + ' terkirim' : '') + ', tetapi perintah ke SID gagal: ' + esc(pesanError(e)) + '. Kirim lewat Edit SID.</div>'; });
+  };
+  new MutationObserver(function () {   // centang kirim ke SID paling bawah juga di formulir lempar
+    var f = $('uxForm'), c = f && f.querySelector('.pu-ikut'); if (!c || !f.querySelector('.lpst') || f.lastElementChild === c) return;
+    f.appendChild(c);
+  }).observe($('uxForm'), { childList: true });
+  var _sqIsiModal158 = sqIsiModal; sqIsiModal = function () { SQ.akar = $('sqForm'); return _sqIsiModal158.apply(this, arguments); };   // Edit SID selalu memakai formulirnya sendiri
+  var _uxBuka158b = uxBuka; uxBuka = function () { SQ.akar = $('uxForm'); return _uxBuka158b.apply(this, arguments); };
+  document.addEventListener('keydown', function (ev) {   // Enter di pemilih jasa formulir sheet = pilih opsi, bukan simpan formulir
+    var t = ev.target; if (ev.key !== 'Enter' || !t || !t.closest || !t.closest('#uxForm .sq-brs')) return;
+    ev.preventDefault(); ev.stopPropagation();
+    if (t.classList.contains('sq-q')) { var b = t.closest('.sq-brs'), L = b.querySelector('.sq-opsi'), n = SQ.opsiEl === b ? (SQ.opsi || []).length : 0; SQ.akar = $('uxForm'); if (!L.hidden && n && SQ.opsiI >= 0) sqOpsiPilih(SQ.opsiI); }
+  }, true);
+
+  /* ====== v1.5.4 (9): avatar 3D teknisi (WebGL three.js r128) — G4 Gilang, F2 Fuad, R1 Ryan ====== */
+  var AV3 = { kode: { GILANG: 'G4', FUAD: 'F2', RYAN: 'R1' }, ket: { G4: 'sedang menyolder mainboard', F2: 'berjalan membawa printer', R1: 'memotret mobil yang lewat' }, mesin: null, status: '', id: '', jalan: false, statis: false };
+  function av3Siap(cb) {
+    if (window.THREE) { cb(); return; }
+    if (AV3.status === 'muat') { (AV3.tunggu = AV3.tunggu || []).push(cb); return; }
+    if (AV3.status === 'gagal') return;
+    AV3.status = 'muat'; AV3.tunggu = [cb];
+    var s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'; s.async = true;
+    s.onload = function () { AV3.status = window.THREE ? 'ok' : 'gagal'; var l = AV3.tunggu || []; AV3.tunggu = []; if (window.THREE) l.forEach(function (f) { f(); }); };
+    s.onerror = function () { AV3.status = 'gagal'; };
+    document.head.appendChild(s);
+  }
+  function av3Mesin() {
+    const T = THREE, PI = Math.PI, SIN = Math.sin, COS = Math.cos, UY = new T.Vector3(0, 1, 0);
+    /* ---------- bahan & bentuk ---------- */
+    const MC = {};
+    const mat = (c, o) => { const baru = () => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.55, metalness: 0.05 }, o || {})); if (o && o.map) return baru(); const k = c + JSON.stringify(o || {}); return MC[k] || (MC[k] = baru()); };
+    const GC = {};
+    const geo = (k, f) => GC[k] || (GC[k] = f());
+    const mesh = (g, m) => { const x = new T.Mesh(g, m); x.castShadow = true; return x; };
+    const bola = (r, m, seg) => mesh(geo('s' + r + '|' + (seg || 28), () => new T.SphereGeometry(r, seg || 28, Math.round((seg || 28) * 0.7))), m);
+    const tabung = (r1, r2, h, m, seg) => mesh(geo('c' + [r1, r2, h, seg || 20], () => new T.CylinderGeometry(r1, r2, h, seg || 20)), m);
+    const kotak = (x, y, z, m) => mesh(geo('b' + [x, y, z], () => new T.BoxGeometry(x, y, z)), m);
+    const tekstur = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const ctx = c.getContext('2d'); f(ctx, w, h); const t = new T.CanvasTexture(c); t.anisotropy = 4; t.__c = c; t.__ctx = ctx; return t; };
+    const rr = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+    const TEKS_LOGO = tekstur(256, 128, (c, w, h) => { c.fillStyle = '#fff'; rr(c, 4, 4, w - 8, h - 8, 26); c.fill(); c.fillStyle = '#13286b'; c.font = '800 84px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('KRA', w / 2, h / 2 + 6); });
+    const TEKS_ASAP = tekstur(64, 64, (c) => { const g = c.createRadialGradient(32, 32, 2, 32, 32, 30); g.addColorStop(0, 'rgba(240,245,255,.9)'); g.addColorStop(1, 'rgba(240,245,255,0)'); c.fillStyle = g; c.fillRect(0, 0, 64, 64); });
+    const TEKS_KILAU = tekstur(64, 64, (c) => { const g = c.createRadialGradient(32, 32, 1, 32, 32, 30); g.addColorStop(0, 'rgba(255,250,210,1)'); g.addColorStop(0.3, 'rgba(255,230,120,.8)'); g.addColorStop(1, 'rgba(255,200,60,0)'); c.fillStyle = g; c.fillRect(0, 0, 64, 64); });
+    const TEKS_BOLA = tekstur(512, 256, (c, w, h) => { c.fillStyle = '#f7f7f7'; c.fillRect(0, 0, w, h); c.fillStyle = '#16161c';
+      [[64, 64], [192, 64], [320, 64], [448, 64], [0, 160], [128, 160], [256, 160], [384, 160], [512, 160], [128, 250], [384, 250], [256, 6]].forEach(([x, y]) => { c.beginPath(); for (let i = 0; i < 5; i++) { const a = i / 5 * PI * 2 - PI / 2; c[i ? 'lineTo' : 'moveTo'](x + COS(a) * 26, y + SIN(a) * 22); } c.fill(); }); });
+    const PERSONA = {
+      G: { kulit: '#f2c59c', baju: '#1f5fe0', celana: '#24304f', sepatu: '#1b1d24', kacamata: true, sabuk: true },
+      F: { kulit: '#d39a6f', baju: '#1f9d4c', celana: '#f4f6fa', sepatu: '#121212', kaus: '#1f9d4c', nomor: '10' },
+      R: { kulit: '#e6b088', baju: '#ff7a1a', celana: '#3a4152', sepatu: '#f4f6fa', ritsleting: true, sabuk: true }
+    };
+    const dadaTex = {};
+    function teksDada(s, O) {
+      return dadaTex[s] || (dadaTex[s] = tekstur(256, 256, (c, w, h) => {
+        c.fillStyle = O.baju; c.fillRect(0, 0, w, h);
+        if (O.nomor) { c.fillStyle = '#ffffff'; c.fillRect(0, 0, 34, h); c.fillRect(w - 34, 0, 34, h); c.font = '800 92px sans-serif'; c.textAlign = 'center'; c.fillText(O.nomor, 92, 186); }
+        if (O.ritsleting) { c.strokeStyle = '#2b2f3a'; c.lineWidth = 5; c.beginPath(); c.moveTo(128, 40); c.lineTo(128, 226); c.stroke(); c.fillStyle = '#c9ced8'; c.fillRect(122, 60, 12, 18); }
+        c.strokeStyle = '#ffffff'; c.lineWidth = 12; c.lineJoin = 'round'; c.beginPath(); c.moveTo(82, 0); c.lineTo(128, 48); c.lineTo(174, 0); c.stroke();
+        c.strokeStyle = '#ffc53d'; c.lineWidth = 5; c.beginPath(); c.moveTo(92, 0); c.lineTo(176, 96); c.lineTo(196, 0); c.stroke();
+        c.fillStyle = '#fff'; rr(c, 158, 92, 40, 54, 5); c.fill(); c.fillStyle = '#1546e0'; c.fillRect(164, 100, 28, 10); c.fillStyle = '#0b1f4b'; c.font = '800 13px sans-serif'; c.textAlign = 'center'; c.fillText('KRA', 178, 132);
+        if (O.sabuk) { c.fillStyle = '#1b1d24'; c.fillRect(0, 226, w, 30); c.fillStyle = '#c9ced8'; c.fillRect(112, 226, 32, 30); }
+      }));
+    }
+
+    /* ---------- karakter ---------- */
+    function karakter(s) {
+      const O = PERSONA[s], M = { kulit: mat(O.kulit, { roughness: 0.7 }), baju: mat(O.baju), celana: mat(O.celana), sepatu: mat(O.sepatu), hitam: mat('#15151c', { roughness: 0.3 }), putih: mat('#ffffff'), rambut: mat('#1d1a22'), topi: mat('#13286b') };
+      const akar = new T.Group(), pinggul = new T.Group(); akar.add(pinggul);
+      const kaki = {}, lengan = {};
+      [['L', -1], ['R', 1]].forEach(([n, sd]) => {
+        const hip = new T.Group(); hip.position.set(sd * 7, 0, 0); pinggul.add(hip); hip.add(bola(5.6, M.celana));
+        const paha = tabung(5.6, 5, 14.5, M.celana); paha.position.y = -7.25; hip.add(paha);
+        const lutut = new T.Group(); lutut.position.y = -14.5; hip.add(lutut);
+        if (s === 'F') { lutut.add(bola(4.6, M.kulit)); const b1 = tabung(4.6, 4.4, 6, M.kulit); b1.position.y = -3; lutut.add(b1); const b2 = tabung(4.7, 4.5, 7.5, mat(O.kaus)); b2.position.y = -9.75; lutut.add(b2); }
+        else { lutut.add(bola(5, M.celana)); const b = tabung(5, 4.4, 13.5, M.celana); b.position.y = -6.75; lutut.add(b); }
+        const tumit = new T.Group(); tumit.position.y = -13.5; lutut.add(tumit);
+        const sp = kotak(9, 5.5, 14, M.sepatu); sp.position.set(0, 1.4, 3.2); tumit.add(sp);
+        const uj = bola(4.5, M.sepatu); uj.scale.set(1, 0.6, 1); uj.position.set(0, 1.3, 9.5); tumit.add(uj);
+        kaki[n] = { hip, lutut, tumit };
+      });
+      const badan = new T.Group(); pinggul.add(badan);
+      const torso = kotak(30, 30, 19, [M.baju, M.baju, M.baju, M.baju, mat('#ffffff', { map: teksDada(s, O) }), M.baju]); torso.position.y = 15; badan.add(torso);
+      const bahu = bola(9.5, M.baju); bahu.scale.set(1.6, 0.7, 1); bahu.position.y = 29; badan.add(bahu);
+      [['L', -1], ['R', 1]].forEach(([n, sd]) => {
+        const sh = new T.Group(); sh.position.set(sd * 16, 25, 0); badan.add(sh); sh.add(bola(5.6, M.baju));
+        const a = tabung(4.8, 4.4, 12.5, M.baju); a.position.y = -6.25; sh.add(a);
+        const siku = new T.Group(); siku.position.y = -12.5; sh.add(siku); siku.add(bola(4.4, M.baju));
+        const b = tabung(4, 3.8, 11.5, M.kulit); b.position.y = -5.75; siku.add(b);
+        const tangan = new T.Group(); tangan.position.y = -11.5; siku.add(tangan); tangan.add(bola(4.6, M.kulit));
+        lengan[n] = { sh, siku, tangan, sd };
+      });
+      const leher = tabung(4.5, 4.5, 6, M.kulit); leher.position.y = 32; badan.add(leher);
+      const kepala = new T.Group(); kepala.position.y = 48; badan.add(kepala);
+      kepala.add(bola(19, M.kulit, 40));
+      [-1, 1].forEach((sd) => { const t = bola(4, M.kulit); t.position.set(sd * 18.5, -1, 0); kepala.add(t); });
+      const hd = bola(2.4, M.kulit); hd.position.set(0, -3, 18.4); kepala.add(hd);
+      const mata = [];
+      [-1, 1].forEach((sd) => {
+        const m = bola(2.5, M.hitam, 16); m.scale.set(1, 1.25, 0.6); m.position.set(sd * 6.6, 1.5, 17.4); kepala.add(m);
+        const k = bola(0.75, M.putih, 10); k.position.set(sd * 6.6 + 0.8, 2.6, 18.6); kepala.add(k);
+        mata.push({ m, k, x: sd * 6.6 });
+        const al = tabung(0.55, 0.55, 6, M.rambut, 8); al.rotation.z = PI / 2 + sd * 0.12; al.position.set(sd * 6.6, 7.6, 17); kepala.add(al);
+        const pp = new T.Mesh(geo('pipi', () => new T.CircleGeometry(2.8, 20)), mat('#f07878', { transparent: true, opacity: 0.35 })); pp.position.set(sd * 10.5, -4, 16.2); pp.rotation.y = sd * 0.55; kepala.add(pp);
+        if (O.kacamata) {
+          const bk = mesh(geo('bingkai', () => new T.TorusGeometry(4.4, 0.55, 10, 32)), M.hitam); bk.scale.set(1.05, 0.82, 1); bk.position.set(sd * 6.6, 1.8, 19.2); kepala.add(bk);
+          const ln = new T.Mesh(geo('lensa', () => new T.CircleGeometry(4.2, 28)), mat('#bfe3ff', { transparent: true, opacity: 0.22, roughness: 0.05, metalness: 0.4 })); ln.scale.set(1.05, 0.82, 1); ln.position.set(sd * 6.6, 1.8, 19.3); kepala.add(ln);
+          const gg = tabung(0.45, 0.45, 14, M.hitam, 8); gg.rotation.x = PI / 2; gg.position.set(sd * 11.2, 2.2, 12.5); kepala.add(gg);
+        }
+      });
+      if (O.kacamata) { const jb = tabung(0.45, 0.45, 3.6, M.hitam, 8); jb.rotation.z = PI / 2; jb.position.set(0, 2.2, 19.4); kepala.add(jb); }
+      const mulut = mesh(geo('mulut', () => new T.TorusGeometry(3.4, 0.55, 8, 20, PI)), mat('#7a3b2e')); mulut.rotation.set(-0.35, 0, PI); mulut.position.set(0, -7.2, 17.2); kepala.add(mulut);
+      const ngaga = new T.Mesh(geo('ngaga', () => new T.CircleGeometry(3.3, 20, PI, PI)), mat('#5a2218')); ngaga.position.set(0, -7.3, 17.6); ngaga.rotation.x = -0.35; kepala.add(ngaga);
+      const rb = bola(16.5, M.rambut); rb.position.set(0, -1, -7); kepala.add(rb);
+      const kubah = mesh(geo('kubah', () => new T.SphereGeometry(19.8, 40, 20, 0, PI * 2, 0, PI * 0.52)), M.topi); kubah.position.set(0, 4.5, -1); kepala.add(kubah);
+      const kc = bola(1.7, mat('#0b1844'), 10); kc.position.set(0, 24.3, -1); kepala.add(kc);
+      const lidah = mesh(geo('lidah', () => new T.CylinderGeometry(13, 13, 1.6, 36, 1, false, -PI / 2, PI)), mat('#0f2058')); lidah.scale.set(1, 1, 1.1); lidah.position.set(0, 5.8, 12); lidah.rotation.x = 0.18; kepala.add(lidah);
+      const logo = new T.Mesh(geo('logo', () => new T.PlaneGeometry(13, 6.6)), mat('#ffffff', { map: TEKS_LOGO, transparent: true })); logo.position.set(0, 14.6, 16.2); logo.rotation.x = -0.6; kepala.add(logo);
+      return { akar, pinggul, kaki, badan, lengan, kepala, mata, mulut, ngaga, M };
+    }
+    function dasar(t, kec) {
+      const w = SIN(t * PI * 2 / (kec || 2.4)), kp = (t % 4.2) - 4.02, kd = kp > 0 ? SIN(Math.min(1, kp / 0.18) * PI) : 0;
+      return { bob: Math.abs(w) * 0.8, kedip: kd, h: { y: 0, p: 0, r: 0 }, lean: 0, twist: 0, lirik: 0, lirikY: 0, mulut: 0,
+        kL: { p: 0.06 * w, k: 0.08 }, kR: { p: -0.06 * w, k: 0.08 }, aL: { p: -0.08 * w, r: 0.2, e: 0.2 }, aR: { p: 0.08 * w, r: 0.2, e: 0.2 } };
+    }
+    function terapkan(C, P, yaw) {
+      C.akar.rotation.y = yaw; C.pinggul.position.y = 29 + P.bob;
+      ['L', 'R'].forEach((n) => { const K = P['k' + n], k = C.kaki[n], sd = n === 'L' ? -1 : 1;
+        k.hip.rotation.set(-K.p, 0, sd * (K.r || 0)); k.lutut.rotation.set(K.k, 0, 0); k.tumit.rotation.set(K.p - K.k + (K.jinjit || 0), 0, 0); });
+      C.badan.rotation.set(P.lean, P.twist, 0);
+      ['L', 'R'].forEach((n) => { const A = P['a' + n], l = C.lengan[n], sd = l.sd, r2 = A.r2 == null ? A.r * 0.5 : A.r2;
+        l.sh.rotation.set(-A.p, A.y || 0, sd * A.r); l.siku.rotation.set(-A.e, 0, sd * (r2 - A.r)); });
+      C.kepala.rotation.set(P.h.p, P.h.y, P.h.r);
+      C.mata.forEach((e) => { e.m.scale.y = 1.25 * (1 - P.kedip * 0.9); e.m.position.set(e.x + P.lirik * 0.45, 1.5 + P.lirikY * 0.4, 17.4); e.k.visible = P.kedip < 0.5; e.k.position.set(e.x + 0.8 + P.lirik * 0.45, 2.6 + P.lirikY * 0.4, 18.6); });
+      C.ngaga.visible = P.mulut > 0.3; C.ngaga.scale.setScalar(0.6 + P.mulut * 0.5); C.mulut.visible = P.mulut <= 0.3;
+    }
+
+    /* ---------- adegan + alat tiap avatar ---------- */
+    function adegan() {
+      const sc = new T.Scene();
+      sc.add(new T.HemisphereLight('#dfe9ff', '#3a3f5a', 0.75));
+      const sun = new T.DirectionalLight('#ffffff', 0.9); sun.position.set(-60, 140, 120); sun.castShadow = true; sun.shadow.mapSize.set(512, 512);
+      Object.assign(sun.shadow.camera, { left: -80, right: 80, top: 150, bottom: -10, near: 1, far: 400 }); sc.add(sun);
+      const fill = new T.DirectionalLight('#9fc0ff', 0.35); fill.position.set(80, 40, 60); sc.add(fill);
+      const lantai = new T.Mesh(new T.PlaneGeometry(240, 240), new T.ShadowMaterial({ opacity: 0.3 })); lantai.rotation.x = -PI / 2; lantai.receiveShadow = true; sc.add(lantai);
+      sc.userData.lantai = lantai; return sc;
+    }
+    const v1 = new T.Vector3(), v2 = new T.Vector3();
+    const sprite = (tex, sc) => { const s = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthWrite: false })); sc.add(s); return s; };
+    function solderAlat() {
+      const g = new T.Group();
+      [[0.35, 0.6, 4, '#dfe4ec', 2], [1.1, 1.1, 9, '#c9ced8', 8.5], [2.4, 2.6, 16, '#e1262d', 21], [0.8, 0.8, 8, '#15151c', 33]].forEach(([a, b, h, c, z], i) => { const m = tabung(a, b, h, mat(c, i < 2 ? { metalness: 0.8, roughness: 0.2 } : {})); m.rotation.x = PI / 2; m.position.z = z; g.add(m); });
+      return g;
+    }
+    function multiAlat(skala) {
+      const tA = tekstur(128, 192, (c) => gambarMeter(c, '19.5V')), tB = tekstur(128, 192, (c) => gambarMeter(c, '3.3V'));
+      const g = new T.Group(), kk = kotak(11, 16, 3, [mat('#ffc53d'), mat('#ffc53d'), mat('#ffc53d'), mat('#ffc53d'), mat('#ffffff', { map: tA }), mat('#ffc53d')]);
+      g.add(kk); g.scale.setScalar(skala || 1); g.userData = { muka: kk.material[4], tA, tB }; return g;
+    }
+    function gambarMeter(c, angka) {
+      c.fillStyle = '#ffc53d'; c.fillRect(0, 0, 128, 192); c.fillStyle = '#1b2a1b'; c.fillRect(14, 14, 100, 52);
+      c.fillStyle = '#7dff8a'; c.font = '800 34px sans-serif'; c.textAlign = 'center'; c.fillText(angka, 64, 54);
+      c.fillStyle = '#2b2f3a'; c.beginPath(); c.arc(64, 112, 28, 0, 7); c.fill(); c.strokeStyle = '#ffc53d'; c.lineWidth = 6; c.beginPath(); c.moveTo(64, 112); c.lineTo(84, 92); c.stroke();
+      c.fillStyle = '#e1262d'; c.beginPath(); c.arc(36, 168, 9, 0, 7); c.fill(); c.fillStyle = '#111'; c.beginPath(); c.arc(92, 168, 9, 0, 7); c.fill();
+    }
+    function laptopAlat() {
+      const g = new T.Group(), alas = kotak(28, 2, 18, mat('#aab6c9')); g.add(alas);
+      const tutup = kotak(28, 19, 1.4, [mat('#c9d3e3'), mat('#c9d3e3'), mat('#c9d3e3'), mat('#c9d3e3'), mat('#ffffff', { map: tekstur(256, 176, (c, w, h) => { c.fillStyle = '#c9d3e3'; c.fillRect(0, 0, w, h); c.fillStyle = '#1546e0'; c.font = '800 54px sans-serif'; c.textAlign = 'center'; c.fillText('KRA', w / 2, h / 2 + 18); c.fillStyle = '#57f0c8'; c.beginPath(); c.arc(w / 2, 34, 7, 0, 7); c.fill(); }) }), mat('#10264f')]);
+      tutup.position.set(0, 10, 8.5); tutup.rotation.x = -0.28; g.add(tutup); return g;
+    }
+    function mobilAlat(warna) {
+      const g = new T.Group(), m = mat(warna, { metalness: 0.35, roughness: 0.35 });
+      const b = kotak(40, 9, 18, m); b.position.y = 6.5; g.add(b);
+      const kb = kotak(22, 7, 16, [mat('#bfe3ff', { metalness: 0.5, roughness: 0.1 }), mat('#bfe3ff', { metalness: 0.5, roughness: 0.1 }), m, m, mat('#bfe3ff', { metalness: 0.5, roughness: 0.1 }), mat('#bfe3ff', { metalness: 0.5, roughness: 0.1 })]); kb.position.set(-2, 14, 0); g.add(kb);
+      [[-12, 9], [12, 9], [-12, -9], [12, -9]].forEach(([x, z]) => { const r = tabung(3.8, 3.8, 3, mat('#16161c'), 16); r.rotation.x = PI / 2; r.position.set(x, 3.8, z); g.add(r); });
+      [6, -6].forEach((z) => { const l = new T.Mesh(geo('lampuMobil', () => new T.SphereGeometry(1.4, 10, 8)), new T.MeshBasicMaterial({ color: '#ffe36b' })); l.position.set(20.3, 8, z); g.add(l); });
+      return g;
+    }
+    function bolaSepak(r) { return mesh(geo('bola' + r, () => new T.SphereGeometry(r, 28, 20)), mat('#ffffff', { map: TEKS_BOLA, roughness: 0.45 })); }
+
+
+    var VAR = {
+      G4: { s: 'G', bg: ['#2a63f0', '#0b2db8'], siap(sc, C) {
+          const pcb = kotak(24, 1.4, 15, mat('#1f7a4a', { map: tekstur(256, 160, (c, w, h) => { c.fillStyle = '#1f7a4a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#d9b54a'; c.lineWidth = 4; c.beginPath(); c.moveTo(20, 40); c.lineTo(120, 40); c.lineTo(120, 110); c.lineTo(230, 110); c.moveTo(40, 130); c.lineTo(90, 80); c.stroke(); c.fillStyle = '#14161c'; c.fillRect(140, 30, 50, 40); c.fillRect(40, 70, 30, 30); }) }));
+          sc.add(pcb); const so = solderAlat(); sc.add(so);
+          const ny = new T.Mesh(new T.SphereGeometry(1.4, 12, 10), new T.MeshBasicMaterial({ color: '#ffb020' })); sc.add(ny);
+          const lp = new T.PointLight('#ffb020', 0.8, 40); sc.add(lp);
+          return { pcb, so, ny, lp, asap: [0, 1, 2, 3].map(() => sprite(TEKS_ASAP, sc)) };
+        },
+        pose(t) { const P = dasar(t, 2); P.h = { y: 0.1 * SIN(t * 1.3), p: 0.3, r: 0.05 * SIN(t * 2) }; P.lean = 0.08; P.twist = 0.1 * SIN(t * 1.3);
+          P.aL = { p: 0.95, r: 0.05, e: 0.55, r2: -0.2 }; P.aR = { p: 0.85 + 0.08 * SIN(t * 5), r: 0.25, e: 0.9, r2: -0.3 }; return P; },
+        gerak(t, C, A, yaw) {
+          C.lengan.L.tangan.getWorldPosition(v1); A.pcb.position.copy(v1).add(v2.set(8, 3, 4).applyAxisAngle(UY, yaw)); A.pcb.rotation.set(0, yaw + 0.08, 0.05);
+          const tip = A.pcb.position.clone().add(v2.set(3 + SIN(t * 5), 1.3, 1).applyAxisAngle(UY, yaw));
+          C.lengan.R.tangan.getWorldPosition(v1); A.so.position.copy(tip); A.so.lookAt(v1);
+          A.ny.position.copy(tip); A.ny.scale.setScalar(1 + 0.4 * SIN(t * 9)); A.lp.position.copy(tip); A.lp.intensity = 0.6 + 0.4 * SIN(t * 9);
+          A.asap.forEach((s, i) => { const u = (t * 0.5 + i / 4) % 1; s.position.set(tip.x + SIN(u * 9 + i) * 2, tip.y + 3 + u * 22, tip.z); s.scale.setScalar(3 + u * 7); s.material.opacity = (1 - u) * 0.7; }); } },
+      F2: { s: 'F', bg: ['#16a34a', '#0c4a6e'], siap(sc, C) {
+          const g = new T.Group(); C.badan.add(g); g.position.set(0, 10, 17);
+          const pr = kotak(34, 14, 20, [mat('#e8edf5'), mat('#e8edf5'), mat('#cfd7e4'), mat('#e8edf5'), mat('#ffffff', { map: tekstur(256, 104, (c, w, h) => { c.fillStyle = '#e8edf5'; c.fillRect(0, 0, w, h); c.fillStyle = '#cfd7e4'; rr(c, 20, 44, 150, 28, 8); c.fill(); c.fillStyle = '#5b6780'; c.fillRect(30, 10, 196, 10); }) }), mat('#e8edf5')]); g.add(pr);
+          const led = new T.Mesh(new T.SphereGeometry(1.3, 10, 8), new T.MeshBasicMaterial({ color: '#57f0c8' })); led.position.set(12, -1, 10.2); g.add(led);
+          const kertas = new T.Mesh(new T.PlaneGeometry(16, 14), new T.MeshStandardMaterial({ map: tekstur(128, 112, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.fillStyle = '#2fb55f'; c.fillRect(8, 8, w - 16, h - 16); c.strokeStyle = '#fff'; c.lineWidth = 3; c.strokeRect(8, 8, w - 16, h - 16); c.beginPath(); c.moveTo(8, h / 2); c.lineTo(w - 8, h / 2); c.stroke(); c.beginPath(); c.arc(w / 2, h / 2, 14, 0, 7); c.stroke(); }), side: T.DoubleSide, transparent: true }));
+          g.add(kertas); return { led, kertas };
+        },
+        pose(t) { const P = dasar(t, 1.1); const w = SIN(t * PI * 2 / 1.1);
+          P.kL = { p: 0.35 * w, k: 0.3 + 0.3 * Math.max(0, w) }; P.kR = { p: -0.35 * w, k: 0.3 + 0.3 * Math.max(0, -w) }; P.bob = 1.4 * Math.abs(w);
+          P.aL = { p: 0.8, r: 0.38, e: 0.5, r2: -0.55 }; P.aR = { p: 0.8, r: 0.38, e: 0.5, r2: -0.55 }; P.h = { y: 0.2 * SIN(t * 0.8), p: -0.05, r: 0.06 * w }; P.mulut = 0.2; return P; },
+        gerak(t, C, A) { const u = (t % 3) / 3, naik = Math.min(1, u * 1.6); A.kertas.position.set(0, 7 + naik * 7 - 7 * (1 - naik), -2); A.kertas.scale.y = 0.05 + naik * 0.95; A.kertas.position.y = 7 + 7 * naik; A.kertas.material.opacity = u > 0.85 ? (1 - u) / 0.15 : 1; A.led.material.color.set((t % 1) < 0.5 ? '#57f0c8' : '#ffd400'); } },
+      R1: { s: 'R', bg: ['#3c4458', '#11131a'], siap(sc, C) {
+          const mb = mobilAlat('#e1262d'); sc.add(mb);
+          const cam = new T.Group(); C.kepala.add(cam); cam.position.set(0, -1, 24);
+          cam.add(kotak(18, 11, 9, mat('#1b1d24'))); const ln = tabung(4.6, 4.6, 7, mat('#2c3140'), 24); ln.rotation.x = PI / 2; ln.position.z = 7; cam.add(ln);
+          const kc = new T.Mesh(new T.CircleGeometry(3.4, 24), mat('#0d1b3a', { metalness: 0.6, roughness: 0.15 })); kc.position.z = 10.6; cam.add(kc);
+          const bl = kotak(4, 2.5, 2, mat('#ffc53d')); bl.position.set(-6, 6.5, 2); cam.add(bl);
+          const fl = new T.PointLight('#ffffff', 0, 120); fl.position.set(0, 0, 14); cam.add(fl);
+          return { mb, fl };
+        },
+        pose(t) { const P = dasar(t, 2); const u = (t % 3.6) / 3.6, x = -1 + 2 * u; P.twist = -0.55 * x; P.h = { y: -0.1 * x, p: 0.05, r: 0 };
+          P.aL = { p: 1.55, r: 0.35, e: 1.45, r2: -0.95 }; P.aR = { p: 1.55, r: 0.35, e: 1.45, r2: -0.95 }; P.kL = { p: 0.1, k: 0.25 }; P.kR = { p: -0.15, k: 0.1 }; return P; },
+        gerak(t, C, A) { const u = (t % 3.6) / 3.6; A.mb.position.set(-130 + 260 * u, 0, -48); A.fl.intensity = u > 0.48 && u < 0.53 ? 3 : 0; A.flash = u > 0.48 && u < 0.53; } }
+    };
+    var buat = function (w, h) { var r = new T.WebGLRenderer({ alpha: true, antialias: true }); r.setPixelRatio(1); r.setSize(w, h, false); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.setClearColor(0x000000, 0); return r; };
+    var rU = buat(240, 320), rB = buat(128, 128);
+    var kamU = new T.PerspectiveCamera(27, 240 / 320, 1, 1000); kamU.position.set(0, 64, 262); kamU.lookAt(0, 60, 0);
+    var kamB = new T.PerspectiveCamera(26, 1, 1, 1000); kamB.position.set(0, 86, 150); kamB.lookAt(0, 76, 0);
+    var siap = {};
+    function varian(id) { var V = siap[id]; if (V) return V; V = VAR[id]; V.sc = adegan(); V.C = karakter(V.s); V.sc.add(V.C.akar); V.A = V.siap(V.sc, V.C) || {}; V.t = -1; siap[id] = V; return V; }
+    function pose(V, t) { if (V.t === t) return; V.t = t; var yaw = 0.3 * SIN(t * 0.55); terapkan(V.C, V.pose(t), yaw); V.C.akar.updateMatrixWorld(true); if (V.gerak) V.gerak(t, V.C, V.A, yaw); }
+    return {
+      utuh: function (id, t, cv) { var V = varian(id); pose(V, t); V.sc.userData.lantai.visible = true; rU.render(V.sc, kamU); var c = cv.getContext('2d'); c.clearRect(0, 0, cv.width, cv.height); c.drawImage(rU.domElement, 0, 0, cv.width, cv.height); if (V.A.flash) { c.globalCompositeOperation = 'source-atop'; c.fillStyle = 'rgba(255,255,255,.45)'; c.fillRect(0, 0, cv.width, cv.height); c.globalCompositeOperation = 'source-over'; } },
+      bulat: function (id, t, cvs) { var V = varian(id); pose(V, t); V.sc.userData.lantai.visible = false; rB.render(V.sc, kamB);
+        cvs.forEach(function (cv) { var c = cv.getContext('2d'), W = cv.width, H = cv.height, g = c.createRadialGradient(W * 0.45, H * 0.3, W * 0.05, W / 2, H / 2, W * 0.7); g.addColorStop(0, V.bg[0]); g.addColorStop(1, V.bg[1]); c.fillStyle = g; c.fillRect(0, 0, W, H); c.drawImage(rB.domElement, 0, 0, W, H); if (V.A.flash) { c.fillStyle = 'rgba(255,255,255,.45)'; c.fillRect(0, 0, W, H); } }); }
+    };
+  }
+  function av3Tempat() {
+    var id = AV3.id, sp = $('sapa'), kiri = sp && sp.parentNode, row = kiri && kiri.parentNode;
+    var cu = $('av3Utuh');
+    if (id && row && !cu) { row.insertAdjacentHTML('beforeend', '<canvas class="av3-utuh" id="av3Utuh" width="240" height="320" role="img"></canvas>'); cu = $('av3Utuh'); }
+    if (cu) { if (!id) cu.remove(); else cu.setAttribute('aria-label', 'Avatar 3D ' + namaSapa() + ', ' + AV3.ket[id]); }
+    ['hdrAva', 'ava', 'atAva'].forEach(function (k) {
+      var el = $(k); if (!el) return; var cv = el.querySelector('canvas.av3-b'), mau = !!id && !profilFoto;
+      if (mau && !cv) { el.insertAdjacentHTML('beforeend', '<canvas class="av3-b" width="128" height="128" aria-hidden="true"></canvas>'); AV3.segar = true; }
+      if (!mau && cv) cv.remove();
+      el.classList.toggle('ada-3d', mau);
+    });
+    var hp = $('atFotoHapus'); if (hp && id) hp.textContent = profilFoto ? 'Hapus foto, pakai avatar' : 'Pakai avatar';
+  }
+  function av3Gambar(t) {
+    if (!AV3.mesin || !AV3.id) return;
+    var cu = $('av3Utuh'); if (cu && cu.offsetParent && cu.getClientRects().length) AV3.mesin.utuh(AV3.id, t, cu);
+    var b = Array.prototype.filter.call(document.querySelectorAll('canvas.av3-b'), function (cv) { return cv.offsetParent; });
+    if (b.length) AV3.mesin.bulat(AV3.id, t, b);
+  }
+  function av3Putar() {
+    if (AV3.jalan) return; AV3.jalan = true; var lalu = 0, cek = 0;
+    var langkah = function (ms) {
+      if (!AV3.id || !AV3.mesin) { AV3.jalan = false; return; }
+      if (ms - cek > 600) { cek = ms; av3Tempat(); AV3.statis = document.body.classList.contains('perf-ringan') || matchMedia('(prefers-reduced-motion: reduce)').matches; }
+      if (AV3.statis) { if (AV3.segar) { AV3.segar = false; av3Gambar(2.3); } }
+      else if (ms - lalu > 15) { lalu = ms; av3Gambar(ms / 1000); }
+      requestAnimationFrame(langkah);
+    };
+    requestAnimationFrame(langkah);
+  }
+  function av3Segarkan() {
+    var id = AV3.kode[state.role] || '';
+    if (!id) { AV3.id = ''; av3Tempat(); return; }
+    av3Siap(function () {
+      if (!AV3.mesin) { try { AV3.mesin = av3Mesin(); } catch (e) { AV3.status = 'gagal'; AV3.mesin = null; console.warn('Avatar 3D tidak jalan:', e && e.message); return; } }
+      AV3.id = AV3.kode[state.role] || ''; AV3.segar = true; av3Tempat(); av3Putar();
+    });
+  }
+  var _avaPakai154 = avaPakai;
+  avaPakai = function () { _avaPakai154(); if (AV3.mesin || AV3.kode[state.role]) av3Segarkan(); };
+  avaPakai();
 
   (function pulihkan() {
     var h = null;

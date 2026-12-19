@@ -2767,13 +2767,15 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
 .ada-3d > canvas.av3-b { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; display: block; }
 
 /* ====== v1.5.5: kartu jasa per baris ====== */
-.sq-jk-wrap { display: grid; gap: 8px; }
+.sq-jk-wrap { grid-column: 1 / -1; display: grid; gap: 8px; min-width: 0; }
 .sq-jk-list { display: grid; gap: 8px; }
-.sq-jk { display: grid; grid-template-columns: minmax(0, 1fr) 150px auto; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--line, #d9e2f1); border-radius: 12px; background: var(--card, #fff); }
+.sq-jk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(120px, 160px) auto; gap: 12px; align-items: center; padding: 10px 12px 10px 14px; border: 1px solid var(--line, #d9e2f1); border-radius: 12px; background: var(--card, #fff); }
 .sq-jk-nm { display: grid; gap: 2px; min-width: 0; }
-.sq-jk-nm b { font-weight: 700; overflow-wrap: anywhere; }
+.sq-jk-nm b { font-weight: 700; line-height: 1.3; overflow-wrap: break-word; word-break: normal; }
 .sq-jk-nm small { color: var(--muted, #5b6b88); font-size: 12px; }
+.sq-jk-rp { display: block; min-width: 0; }
 .sq-jk-rp input { width: 100%; text-align: right; font-variant-numeric: tabular-nums; }
+.sq-jk-del { white-space: nowrap; }
 .sq-jk-del { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #f0b8bf; background: transparent; color: #b4232f; font: inherit; font-weight: 600; cursor: pointer; }
 .sq-jk-del:hover, .sq-jk-del:focus-visible { background: #fdecee; }
 .sq-jk-del[aria-pressed="true"] { border-color: var(--line, #d9e2f1); color: inherit; }
@@ -2784,6 +2786,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
 [data-theme="dark"] .sq-jk-del:hover, [data-theme="dark"] .sq-jk-del:focus-visible { background: rgba(255, 143, 153, .12); }
 [data-theme="dark"] .sq-jk.dihapus .sq-jk-nm b { color: #ff8f99; }
 @media (max-width: 560px) { .sq-jk { grid-template-columns: minmax(0, 1fr) auto; } .sq-jk-nm { grid-column: 1 / -1; } }
+.sq-jk.sq-jk-baca { grid-template-columns: minmax(0, 1fr); }
 .sq-jk.sq-jk-baca { grid-template-columns: minmax(0, 1fr); padding: 8px 12px; }
 .sq-jk-ket { margin: 0; }
 </style>
@@ -10207,7 +10210,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
   /* ============ KRA standalone v1.4 (9 Des 2026): tampilan baru ============ */
   var KRA_VERSI = 'v1.5.5';
   var KRA_LOG = [
-    { v: 'v1.5.5', tgl: '19 Des 2026', isi: ['Edit SID › Srv. jadi (jasa): tiap jasa di nota tampil sebagai kartu; nominalnya bisa diubah atau jasanya dihapus (butuh program PC toko KRA-3.0)', 'Edit SID › bagian baru No. HP: ganti nomor telepon pelanggan yang salah tulis di nota SID', 'Pelanggan dengan nama sama dan beberapa unit: kartu sheet dan nota SID dipasangkan menurut seri dan keluhan, bukan urutan; Edit SID membuka nota yang benar', 'Seri di sheet hanya diganti otomatis bila tepat satu baris cocok', 'Cari: Esc atau tombol × langsung mengosongkan pencarian tanpa membuka jendela cari lagi'] },
+    { v: 'v1.5.5', tgl: '19 Des 2026', isi: ['Edit SID › Srv. jadi (jasa): tiap jasa di nota tampil sebagai kartu; nominalnya bisa diubah atau jasanya dihapus (butuh program PC toko KRA-3.0)', 'Edit SID › bagian baru No. HP: ganti nomor telepon pelanggan yang salah tulis di nota SID', 'Pelanggan dengan nama sama dan beberapa unit: kartu sheet dan nota SID dipasangkan menurut seri dan keluhan, bukan urutan; Edit SID membuka nota yang benar', 'Seri di sheet hanya diganti otomatis bila tepat satu baris cocok', 'Cari: Esc atau tombol × langsung mengosongkan pencarian tanpa membuka jendela cari lagi', 'Kartu jasa dirapikan: nama jasa lebar penuh, nominal dan tombol Hapus sejajar di kanan (di HP pindah ke baris bawah)'] },
     { v: 'v1.5.4', tgl: '18 Des 2026', isi: ['Ubah retur › Selesai berbayar: pilihan jasa sama seperti Edit SID (cari item, harga tersimpan, beberapa jasa sekaligus)', 'Ubah lempar › Selesai → Service Jadi: isi Srv. jadi (jasa) SID langsung di formulir; jasa + status selesai terkirim ke SID, Cancel ikut membatalkan nota', 'Perbaikan: Enter di pilihan jasa tidak lagi langsung menyimpan formulir', 'Kode nota di centang Kirim juga ke SID memakai huruf tebal yang lebih mudah dibaca', 'Avatar 3D bergerak per teknisi bertopi KRA: Gilang menyolder, Fuad membawa printer, Ryan memotret mobil; badan utuh di samping sapaan (desktop), versi bulat jadi foto profil default (Ganti foto tetap bisa)'] },
     { v: 'v1.5.3', tgl: '18 Des 2026', isi: ['Lempar service: tombol Ubah / status — ubah vendor, biaya, analisa sekaligus pilih Kembali ke toko, Selesai atau Cancel dalam satu formulir, sekali simpan', 'Biaya vendor yang diisi saat Selesai / Kembali / Cancel ikut tercatat di tab LEMPAR', 'Biaya vendor otomatis tertulis juga di sheet vendor (Tomy, Hitech, Anim, dll.) kolom BIAYA; Selesai mengisi TGL AMBIL dan STATUS JADI', 'Kelola Sheet: riwayat lempar hanya menampilkan unit yang masih di vendor', 'FU Teknisi & Stok PL Inter: tombol Muat ulang dan Tab baru pindah ke bilah di dalam kotak', 'Kalender ceklis: lingkaran persen hijau stabilo (100%), kuning (85–99%), merah (di bawah 85%) dengan kilau', 'Retur On Process: cukup 2 tombol, Ubah (progress, status selesai gratis → Daftar Retur atau berbayar → Service Jadi, jasa & status ikut dikirim ke SID) dan Cancel (kategori & alasan, nota RTR ikut dibatalkan di SID); skrip SID KRA v6.1: nota RTR berbiaya otomatis ke Service Jadi'] },
     { v: 'v1.5.2', tgl: '15 Des 2026', isi: ['Agenda Shift (Awal) & (Pulang): nama, seri dan keluhan unit ditulis Title Case (Budi Acer A314 | Mati Total), singkatan seperti HP, SSD, SC dan kode seri tetap kapital', 'Nama seri ditulis seperti resminya: IdeaPad, ThinkPad, VivoBook, ZenBook, ROG, TUF, ProBook, EliteBook, OptiPlex, XPS, MacBook, EcoTank, PIXMA, dll. (juga di Rekap Harian)'] },

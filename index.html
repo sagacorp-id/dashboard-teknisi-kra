@@ -2,13 +2,13 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI Asisten Teknisi Karanganyar</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.5.4">
+<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.5.5">
 <link rel="icon" type="image/png" sizes="32x32" href="ikon/ikon-32.png">
 <link rel="apple-touch-icon" href="ikon/ikon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Teknisi KRA">
 <script src="config.js"></script>
-<script src="kra-api.js?v=154"></script>
+<script src="kra-api.js?v=155"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -2765,6 +2765,27 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
 #ava.ada-3d, #atAva.ada-3d { position: relative; }
 @media (min-width: 861px) { .hdr-ava.ada-3d { position: relative; } }
 .ada-3d > canvas.av3-b { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; display: block; }
+
+/* ====== v1.5.5: kartu jasa per baris ====== */
+.sq-jk-wrap { display: grid; gap: 8px; }
+.sq-jk-list { display: grid; gap: 8px; }
+.sq-jk { display: grid; grid-template-columns: minmax(0, 1fr) 150px auto; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--line, #d9e2f1); border-radius: 12px; background: var(--card, #fff); }
+.sq-jk-nm { display: grid; gap: 2px; min-width: 0; }
+.sq-jk-nm b { font-weight: 700; overflow-wrap: anywhere; }
+.sq-jk-nm small { color: var(--muted, #5b6b88); font-size: 12px; }
+.sq-jk-rp input { width: 100%; text-align: right; font-variant-numeric: tabular-nums; }
+.sq-jk-del { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #f0b8bf; background: transparent; color: #b4232f; font: inherit; font-weight: 600; cursor: pointer; }
+.sq-jk-del:hover, .sq-jk-del:focus-visible { background: #fdecee; }
+.sq-jk-del[aria-pressed="true"] { border-color: var(--line, #d9e2f1); color: inherit; }
+.sq-jk.dihapus { background: repeating-linear-gradient(135deg, transparent 0 8px, rgba(180, 35, 47, .05) 8px 16px); border-style: dashed; }
+.sq-jk.dihapus .sq-jk-nm b { text-decoration: line-through; color: #b4232f; }
+.sq-jk.dihapus input { opacity: .5; }
+[data-theme="dark"] .sq-jk-del { color: #ff8f99; border-color: #6a2a33; }
+[data-theme="dark"] .sq-jk-del:hover, [data-theme="dark"] .sq-jk-del:focus-visible { background: rgba(255, 143, 153, .12); }
+[data-theme="dark"] .sq-jk.dihapus .sq-jk-nm b { color: #ff8f99; }
+@media (max-width: 560px) { .sq-jk { grid-template-columns: minmax(0, 1fr) auto; } .sq-jk-nm { grid-column: 1 / -1; } }
+.sq-jk.sq-jk-baca { grid-template-columns: minmax(0, 1fr); padding: 8px 12px; }
+.sq-jk-ket { margin: 0; }
 </style>
 </head><body>
 
@@ -8085,7 +8106,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
         uxDaftar(rows, P, sek).filter(cocok).forEach(function (o) { if (String(o.seri).replace(/\s+/g, ' ').trim().toUpperCase() !== baru) L.push(uxLangkah(ux.tab, rows, o.r, UXS[sek].c0 + 1, [[uxTulisNilai(baru, false)]], UXS[sek].judul + ': seri ' + o.nama + ' "' + o.seri + '" → "' + baru + '"')); });
       });
       if (!L.length) { tandai(); return null; }
-      if (L.length > 2) { tandai(); toast('Seri di sheet tidak diganti otomatis: ' + L.length + ' baris cocok dengan nota ' + c.kode + '. Ganti lewat Ubah.'); return null; }
+      if (L.length > 1) { tandai(); toast('Seri di sheet tidak diganti otomatis: ' + L.length + ' baris cocok dengan nota ' + c.kode + '. Ganti lewat Ubah.'); return null; }
       return uxJalankan({ langkah: L, log: ['SERI', c.kode + ' | ' + lama + ' -> ' + baru] }, 'Seri mengikuti SID').then(function () { tandai(); toast('Seri ' + (x.nama || c.kode) + ' di sheet ikut diganti: ' + baru); });
     }).then(function () { SQ.unitJalan = false; }, function () { SQ.unitJalan = false; });
   }
@@ -8376,7 +8397,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
   }
   function sqLi(c) {
     var kelas = c.status === 'SELESAI' ? 'ok' : c.status === 'GAGAL' || c.status === 'DITOLAK' ? 'bad' : 'warn';
-    var isi = c.aksi === 'TEKNISI' ? ' → ' + nmTek(String(c.data.tek || '')) : c.aksi === 'JASA' ? (c.data.tambah ? ' +' + c.data.tambah.length + ' jasa, total ' + sqRp(c.data.total) : ' ' + sqRp(c.data.jasa)) + (c.data.diskon ? ' (diskon ' + v2Rp(c.data.diskon) + ')' : '') : c.aksi === 'AMBIL' ? ' ' + sqRp(c.data.jumlah) : '';
+    var isi = c.aksi === 'TEKNISI' ? ' → ' + nmTek(String(c.data.tek || '')) : c.aksi === 'JASA' ? (c.data.tambah ? ((c.data.baris || []).length ? ' ubah/hapus ' + c.data.baris.length + (c.data.tambah.length ? ' +' + c.data.tambah.length : '') : ' +' + c.data.tambah.length) + ' jasa, total ' + sqRp(c.data.total) : ' ' + sqRp(c.data.jasa)) + (c.data.diskon ? ' (diskon ' + v2Rp(c.data.diskon) + ')' : '') : c.aksi === 'AMBIL' ? ' ' + sqRp(c.data.jumlah) : c.aksi === 'TELP' ? ' → ' + String(c.data.telp || '') : c.aksi === 'UNIT' ? ' → ' + String(c.data.unit || '') : '';
     return '<li><span class="chip ' + kelas + '">' + esc(SQ.ST[c.status] || c.status) + '</span> <b>' + esc(SQ.AKSI[c.aksi] || c.aksi) + esc(isi) + '</b> · <span class="mono">' + esc(c.kode) + '</span> · ' + esc(c.oleh) + ' ' + esc(c.waktu.slice(0, 16)) + (c.hasil ? '<br><span class="save-st">' + esc(c.hasil) + '</span>' : '') + '</li>';
   }
   function sqPanel() {   // antrean edit SID di halaman Kelola Sheet
@@ -8435,10 +8456,10 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
     var s0 = state.started; _mulai52();
     if (s0 || !state.started) return;
     watch('perintah', "'_PERINTAH'!A2:I800", function (rows, err) { if (rows) { SQ.rows = sqParse(rows); SQ.err = null; if (SQ.rows.some(function (c) { return c.status === 'ANTRI' && Date.now() - sqTglWaktu(c.waktu) < 10 * 60000; })) sqCepatMulai(); } else SQ.err = err; sqSegarkan(); });
-    watch('sidjasa', "'_SID_JASA'!A2:D330", function (rows) {   // baris "NOTA:<kode>" (PC v2.8) = nama jasa per nota, selain itu daftar item jasa
-      if (!rows) return; var peta = {}, ada = false;
-      SQ.jasa = rows.filter(function (r) { if (!r || !r[0] || !r[1]) return false; var m = String(r[0]).match(/^NOTA:(.+)$/i); if (m) { peta[m[1].trim().toUpperCase()] = String(r[1]).trim(); ada = true; return false; } return true; }).slice(0, 200);
-      SQ.notaJasa = ada ? peta : null; try { rhSegar(); } catch (e) {}
+    watch('sidjasa', "'_SID_JASA'!A2:D660", function (rows) {   // baris "NOTA:<kode>" (PC v2.8) = nama jasa per nota, selain itu daftar item jasa
+      if (!rows) return; var peta = {}, ada = false, rinci = {};
+      SQ.jasa = rows.filter(function (r) { if (!r || !r[0] || !r[1]) return false; var m = String(r[0]).match(/^NOTA:(.+)$/i); if (m) { var kd = m[1].trim().toUpperCase(); peta[kd] = String(r[1]).trim(); ada = true; var rc = String(r[3] || '').match(/^R1:(.*)$/); if (rc) rinci[kd] = rc[1].split('|').map(function (b) { var f = b.split('~'); return { item: String(f[0] || '').trim(), qty: +f[1] || 0, nom: +f[2] || 0, nama: String(f.slice(3).join('~') || f[0] || '').trim() }; }).filter(function (b) { return b.item; }); return false; } return true; }).slice(0, 200);
+      SQ.notaJasa = ada ? peta : null; SQ.notaRinci = rinci;   // v1.5.5: rincian baris jasa per nota (program PC toko KRA-3.0) try { rhSegar(); } catch (e) {}
     });
     setTimeout(aturOto, 9000);
   };
@@ -10184,8 +10205,9 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
   try { $('cariQ').setAttribute('placeholder', 'Cari nama + seri, atau no faktur (SRV-051226007)'); } catch (e) {}
 
   /* ============ KRA standalone v1.4 (9 Des 2026): tampilan baru ============ */
-  var KRA_VERSI = 'v1.5.4';
+  var KRA_VERSI = 'v1.5.5';
   var KRA_LOG = [
+    { v: 'v1.5.5', tgl: '19 Des 2026', isi: ['Edit SID › Srv. jadi (jasa): tiap jasa di nota tampil sebagai kartu; nominalnya bisa diubah atau jasanya dihapus (butuh program PC toko KRA-3.0)', 'Edit SID › bagian baru No. HP: ganti nomor telepon pelanggan yang salah tulis di nota SID', 'Pelanggan dengan nama sama dan beberapa unit: kartu sheet dan nota SID dipasangkan menurut seri dan keluhan, bukan urutan; Edit SID membuka nota yang benar', 'Seri di sheet hanya diganti otomatis bila tepat satu baris cocok', 'Cari: Esc atau tombol × langsung mengosongkan pencarian tanpa membuka jendela cari lagi'] },
     { v: 'v1.5.4', tgl: '18 Des 2026', isi: ['Ubah retur › Selesai berbayar: pilihan jasa sama seperti Edit SID (cari item, harga tersimpan, beberapa jasa sekaligus)', 'Ubah lempar › Selesai → Service Jadi: isi Srv. jadi (jasa) SID langsung di formulir; jasa + status selesai terkirim ke SID, Cancel ikut membatalkan nota', 'Perbaikan: Enter di pilihan jasa tidak lagi langsung menyimpan formulir', 'Kode nota di centang Kirim juga ke SID memakai huruf tebal yang lebih mudah dibaca', 'Avatar 3D bergerak per teknisi bertopi KRA: Gilang menyolder, Fuad membawa printer, Ryan memotret mobil; badan utuh di samping sapaan (desktop), versi bulat jadi foto profil default (Ganti foto tetap bisa)'] },
     { v: 'v1.5.3', tgl: '18 Des 2026', isi: ['Lempar service: tombol Ubah / status — ubah vendor, biaya, analisa sekaligus pilih Kembali ke toko, Selesai atau Cancel dalam satu formulir, sekali simpan', 'Biaya vendor yang diisi saat Selesai / Kembali / Cancel ikut tercatat di tab LEMPAR', 'Biaya vendor otomatis tertulis juga di sheet vendor (Tomy, Hitech, Anim, dll.) kolom BIAYA; Selesai mengisi TGL AMBIL dan STATUS JADI', 'Kelola Sheet: riwayat lempar hanya menampilkan unit yang masih di vendor', 'FU Teknisi & Stok PL Inter: tombol Muat ulang dan Tab baru pindah ke bilah di dalam kotak', 'Kalender ceklis: lingkaran persen hijau stabilo (100%), kuning (85–99%), merah (di bawah 85%) dengan kilau', 'Retur On Process: cukup 2 tombol, Ubah (progress, status selesai gratis → Daftar Retur atau berbayar → Service Jadi, jasa & status ikut dikirim ke SID) dan Cancel (kategori & alasan, nota RTR ikut dibatalkan di SID); skrip SID KRA v6.1: nota RTR berbiaya otomatis ke Service Jadi'] },
     { v: 'v1.5.2', tgl: '15 Des 2026', isi: ['Agenda Shift (Awal) & (Pulang): nama, seri dan keluhan unit ditulis Title Case (Budi Acer A314 | Mati Total), singkatan seperti HP, SSD, SC dan kode seri tetap kapital', 'Nama seri ditulis seperti resminya: IdeaPad, ThinkPad, VivoBook, ZenBook, ROG, TUF, ProBook, EliteBook, OptiPlex, XPS, MacBook, EcoTank, PIXMA, dll. (juga di Rekap Harian)'] },
@@ -11402,7 +11424,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
       if (pre === 'SELESAI' || pre === 'BUKA' || pre === 'AMBIL' || pre === 'BATAL') { var rd = $('sqForm').querySelector('input[name="sqSt"][value="' + pre + '"]'); if (rd && !rd.disabled) rd.checked = true; }
       if (o.selesai) { var rs = $('sqForm').querySelector('input[name="sqSt"][value="SELESAI"]'); if (rs && !rs.disabled) rs.checked = true; }
     }
-    var sek = o.aksi === 'TEKNISI' || o.aksi === 'UNIT' || o.aksi === 'JASA' || o.aksi === 'STATUS' ? o.aksi : 'STATUS';
+    var sek = o.aksi === 'TEKNISI' || o.aksi === 'UNIT' || o.aksi === 'TELP' || o.aksi === 'JASA' || o.aksi === 'STATUS' ? o.aksi : 'STATUS';
     if (o.aksi === 'TEKNISI' && !o.pernah) sek = 'TEKNISI';
     o.sek = sek; o.pernah = true;
     Array.prototype.forEach.call($('sqForm').querySelectorAll('.sq-sek'), function (el) { el.hidden = el.getAttribute('data-sek') !== sek; });
@@ -11437,7 +11459,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
   sqKirimForm = function () {
     var o = SQ.buka; if (!o) return; var x = sqNota(o.kode); if (!x) return;
     var U = sqUbahan(x); if (!U.L.length || U.L.some(function (c) { return c.R.error; })) { sqPratinjau(); return; }
-    var urut = { UNIT: 0, TEKNISI: 1, JASA: 2, STATUS: 3 }; U.L.sort(function (a, b) { return urut[a.sek] - urut[b.sek]; });
+    var urut = { UNIT: 0, TELP: 1, TEKNISI: 2, JASA: 3, STATUS: 4 }; U.L.sort(function (a, b) { return urut[a.sek] - urut[b.sek]; });
     var b = $('sqKirim'); b.disabled = true; b.setAttribute('data-kirim', '1'); b.textContent = 'Mengirim…';
     var jalan = Promise.resolve(), ok = [];
     U.L.forEach(function (c) { jalan = jalan.then(function () { return sqKirim(c.a, x, c.R.data).then(function () { ok.push(c); }); }); });
@@ -12453,6 +12475,180 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
   var _avaPakai154 = avaPakai;
   avaPakai = function () { _avaPakai154(); if (AV3.mesin || AV3.kode[state.role]) av3Segarkan(); };
   avaPakai();
+
+
+  /* =====================================================================
+     v1.5.5: kartu jasa per baris · No. HP · pencocokan nama sama banyak unit · cari Esc/×
+     ===================================================================== */
+  /* ---------- (1) cari: Esc dan × langsung mengosongkan, jendela cari tidak terbuka lagi ---------- */
+  function cariKosongkan() {
+    var q = $('cariQ'), k = $('ckQ'); if (q) q.value = ''; if (k) k.value = ''; state.cari.q = '';
+    try { cariRender(); } catch (e) {} if ($('ckAwal')) $('ckAwal').hidden = false;
+  }
+  (function () {
+    var box = $('ckBox');
+    if (box) {
+      box.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') cariKosongkan(); }, true);
+      box.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('[data-ck-tutup]')) cariKosongkan(); }, true);
+    }
+    var x = $('cariX');
+    if (x) x.addEventListener('click', function (ev) { ev.stopImmediatePropagation(); ev.preventDefault(); cariKosongkan(); try { x.blur(); } catch (e) {} }, true);
+  })();
+
+  /* ---------- (2) pasangan sheet ↔ SID: nama sama dengan beberapa unit dipilih menurut skor seri + keluhan ---------- */
+  function jdKata(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ' ').split(' ').filter(function (w) { return w.length >= 2; }); }
+  function jdSeri(seri, unit) {   // sama dengan skrip sheet SID v6.2 (v62SeriSkor_)
+    var a = String(seri || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), b = String(unit || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (!a || !b) return 0;
+    if (a === b) return 100;
+    var s = a.length >= 3 && b.length >= 3 && (a.indexOf(b) >= 0 || b.indexOf(a) >= 0) ? 60 : 0, tb = jdKata(unit);
+    jdKata(seri).forEach(function (w) { if (tb.indexOf(w) >= 0) s += 10; else if (w.length >= 4 && tb.some(function (v) { return v.length >= 4 && (v.indexOf(w) === 0 || w.indexOf(v) === 0); })) s += 6; });
+    return s;
+  }
+  function jdKeluh(a, b) { var tb = jdKata(b).filter(function (w) { return w.length >= 3; }), n = 0, dp = {}; jdKata(a).forEach(function (w) { if (w.length >= 3 && !dp[w] && tb.indexOf(w) >= 0) { dp[w] = 1; n += 2; } }); return Math.min(10, n); }
+  function jdLayak(u, x) { if (!v2Sama(v2Kunci(u.nama), v2Kunci(x.nama))) return false; var iu = v2Iso(u.tgl); return !iu || iu === x.tgl || jdSeri(u.seri, x.unit) >= 60; }
+  function jdSkor(u, x) { var iu = v2Iso(u.tgl); return (iu && iu === x.tgl ? 1000 : 0) + jdSeri(u.seri, x.unit) + jdKeluh(u.keluhan, x.keluhan) + (x.diToko ? 3 : 0); }
+  var JD = { sid: null, memo: {} };
+  function jdKunciU(u, tab) { return [tab || '', u.nama, u.seri, u.tgl, u.keluhan].join('\u0001'); }
+  function jdTerbaik(u, tab) {   // nota SID terbaik untuk baris sheet u
+    if (JD.sid !== state.sid) { JD.sid = state.sid; JD.memo = {}; }
+    var k = 'n' + jdKunciU(u, tab); if (k in JD.memo) return JD.memo[k];
+    var best = null, bs = -1;
+    (state.sid || []).forEach(function (y) { if (tab && y.tab !== tab) return; if (!jdLayak(u, y)) return; var s = jdSkor(u, y); if (s > bs) { bs = s; best = y; } });
+    return (JD.memo[k] = best);
+  }
+  function jdBarisTerbaik(x, list) {   // baris sheet terbaik untuk nota x di antara list
+    var best = null, bs = -1; (list || []).forEach(function (u) { if (!u || !jdLayak(u, x)) return; var s = jdSkor(u, x); if (s > bs) { bs = s; best = u; } }); return best;
+  }
+  function jdSamaBaris(a, b) { return !!a && !!b && a.nama === b.nama && a.seri === b.seri && a.tgl === b.tgl; }
+  function jdPasti(u, x) {   // u dan x saling memilih: nota terbaik untuk u adalah x, dan (di pendingan) baris terbaik untuk x adalah u
+    if (!state.sid || !x || !x.kode) return true;
+    var b = jdTerbaik(u, x.tab); if (b && b.kode !== x.kode) return false;
+    var d = state.data && state.data[x.tab], l = d && !d.error ? (d.pend || []) : [];
+    if (l.some(function (r) { return jdSamaBaris(r, u); })) { var r0 = jdBarisTerbaik(x, l); if (r0 && !jdSamaBaris(r0, u)) return false; }
+    return true;
+  }
+  var _pdCocok155 = pdCocok, _pdLonggar155 = pdCocokLonggar;
+  pdCocok = function (u, x) { return _pdCocok155(u, x) && jdPasti(u, x); };
+  pdCocokLonggar = function (u, x) { return _pdLonggar155(u, x) && jdPasti(u, x); };
+
+  /* ---------- (3) kartu jasa per baris + (4) No. HP di Edit SID ---------- */
+  SQ.AKSI.TELP = 'Ganti no. HP';
+  SQ_SEK.splice(2, 0, ['TELP', 'No. HP']);
+  var _sqParse155 = sqParse;
+  sqParse = function (rows) { return _sqParse155(rows).map(function (c) { if (c.aksi === 'TEKNISI' && c.data && c.data.telp != null) c.aksi = 'TELP'; return c; }); };
+  var _sqKirim155 = sqKirim;
+  sqKirim = function (aksi, x, data) { return _sqKirim155.call(this, aksi === 'TELP' ? 'TEKNISI' : aksi, x, data); };
+  function jkRinci(x) {   // baris jasa nota x dari PC toko (KRA-3.0); null bila tidak ada / tidak cocok dengan total jasa
+    var l = SQ.notaRinci && SQ.notaRinci[x.kode]; if (!l || !l.length) return null;
+    var t = l.reduce(function (a, b) { return a + (b.nom || 0); }, 0); return t === (x.jasa || 0) ? l : null;
+  }
+  function telpRapi(s) { var t = String(s || '').replace(/[^\d+]/g, ''); return t.charAt(0) === '+' ? '+' + t.slice(1).replace(/\+/g, '') : t.replace(/\+/g, ''); }
+  var _sqBangun155 = sqBangun;
+  sqBangun = function (x) {
+    var h = _sqBangun155(x), L = jkRinci(x);
+    if (L) {
+      var kartu = '<div class="lebar sq-jk-wrap"><span class="sq-lbl">Jasa di nota SID <small>ubah nominal atau hapus per jasa</small></span><div class="sq-jk-list">' + L.map(function (b) {
+        return '<div class="sq-jk" data-jk="' + esc(b.item) + '" data-lama="' + b.nom + '" data-nama="' + esc(b.nama) + '"><div class="sq-jk-nm"><b>' + esc(b.nama) + '</b><small>' + esc(b.item) + (b.qty !== 1 ? ' · qty ' + b.qty : '') + '</small></div>' +
+          '<label class="sq-jk-rp"><span class="vh">Nominal ' + esc(b.nama) + '</span><input type="text" inputmode="numeric" autocomplete="off" data-jkn value="' + sqTitik(b.nom) + '"' + (b.qty !== 1 ? ' disabled title="qty bukan 1: ubah lewat SID"' : '') + '></label>' +
+          '<button type="button" class="sq-jk-del" aria-pressed="false">Hapus</button></div>';
+      }).join('') + '</div></div>';
+      h = h.replace(/<label class="lebar"><span>Jasa yang sudah ada di SID \(Rp\)[\s\S]*?<\/label>/, kartu);
+    } else if (x.jasa > 0) {
+      var nmJ = SQ.notaJasa && SQ.notaJasa[x.kode] ? String(SQ.notaJasa[x.kode]).split(/\s*;\s*/).filter(Boolean) : [], pcBaru = sqPcVersi() >= 300;
+      var ket = pcBaru ? 'Rincian nominal per jasa belum terkirim dari PC toko untuk nota ini (nota lebih dari 45 hari, atau tunggu sinkron ±1 menit lalu buka lagi).'
+        : 'Ubah nominal / hapus per jasa muncul di kartu ini setelah program PC toko <b>KRA-3.0</b> dipasang (sekarang ' + esc(sqPcVersiTeks()) + '). Sampai saat itu nominal di bawah hanya bisa diubah bila nota punya satu jasa.';
+      var daftar = '<div class="lebar sq-jk-wrap"><span class="sq-lbl">Jasa di nota SID' + (nmJ.length ? ' <small>' + nmJ.length + ' jasa</small>' : '') + '</span>' +
+        (nmJ.length ? '<div class="sq-jk-list">' + nmJ.map(function (n) { return '<div class="sq-jk sq-jk-baca"><div class="sq-jk-nm"><b>' + esc(n) + '</b><small>nominal belum terbaca</small></div></div>'; }).join('') + '</div>' : '') +
+        '<p class="save-st sq-jk-ket">' + ket + '</p></div>';
+      h = h.replace(/(<label class="lebar"><span>Jasa yang sudah ada di SID \(Rp\))/, daftar + '$1');
+      if (nmJ.length > 1) h = h.replace('<small>ubah angkanya hanya bila nota punya satu baris jasa</small>', '<small>total ' + nmJ.length + ' jasa; tidak bisa diubah dari sini sebelum PC toko KRA-3.0</small>');
+    }
+    var telp = '<div class="sq-sek" data-sek="TELP" hidden><label class="lebar"><span>Nomor HP pelanggan (seperti di nota SID)</span><input type="tel" inputmode="tel" data-sqf="telp" maxlength="20" autocomplete="off" spellcheck="false" value="' + esc(x.telp || '') + '" placeholder="mis. 081234567890"></label>' +
+      '<p class="save-st">Untuk nomor yang salah tulis di nota. Hanya kolom telepon nota ini yang diganti; nama dan data pelanggan lain tetap. Sheet dashboard tidak menyimpan nomor HP, kartu unit mengikuti SID.</p>' +
+      (x.diToko ? '' : '<p class="save-st">Nota sudah diambil / dibatalkan: nomor tidak bisa diganti dari sini.</p>') + '</div>';
+    return h.replace('<div class="sq-sek" data-sek="JASA"', telp + '<div class="sq-sek" data-sek="JASA"');
+  };
+  function jkNilai() {
+    return Array.prototype.map.call($('sqForm').querySelectorAll('.sq-jk'), function (el) {
+      var inp = el.querySelector('[data-jkn]'), hapus = el.querySelector('.sq-jk-del').getAttribute('aria-pressed') === 'true';
+      return { item: el.getAttribute('data-jk'), nama: el.getAttribute('data-nama'), lama: +el.getAttribute('data-lama') || 0, baru: sqAngka(inp.value), hapus: hapus };
+    });
+  }
+  var _sqAmbil155 = sqAmbil;
+  sqAmbil = function () { var v = _sqAmbil155(); try { if ($('sqForm').querySelector('.sq-jk')) v.jk = jkNilai(); } catch (e) {} return v; };
+  var _sqUbahan155 = sqUbahan;
+  sqUbahan = function (x) {
+    var U = _sqUbahan155(x), v = U.v;
+    if (v.jk && !U.L.some(function (c) { return c.sek === 'JASA'; }) && v.jk.some(function (b) { return b.hapus || b.baru !== b.lama; })) { var cj = { sek: 'JASA', a: 'JASA' }; cj.R = sqRencana(x, 'JASA', v); U.L.push(cj); }
+    if (v.telp != null && telpRapi(v.telp) && telpRapi(v.telp).replace(/\D/g, '') !== String(x.telp || '').replace(/\D/g, '')) { var ct = { sek: 'TELP', a: 'TELP' }; ct.R = sqRencana(x, 'TELP', v); U.L.push(ct); }
+    var urutS = { UNIT: 0, TELP: 1, TEKNISI: 2, JASA: 3, STATUS: 4 }; U.L.sort(function (a, b) { return urutS[a.sek] - urutS[b.sek]; });
+    return U;
+  };
+  var _sqRencana155 = sqRencana;
+  sqRencana = function (x, a, v) {
+    v = v || {};
+    if (a === 'TELP') {
+      if (sqTunggu(x.kode).length) return _sqRencana155(x, 'TEKNISI', {});
+      if (!x.diToko) return { error: 'Nota sudah diambil / dibatalkan: nomor tidak bisa diganti dari dashboard.' };
+      if (sqPcVersi() < 300) return { error: 'Ganti nomor HP butuh program PC toko KRA-3.0 (sekarang ' + sqPcVersiTeks() + '). Timpa sid_sync.ps1 di PC toko dulu.' };
+      var t = telpRapi(v.telp), lm = String(x.telp || '');
+      if (!/^\+?\d{8,16}$/.test(t)) return { error: 'Tulis nomor HP 8 sampai 16 angka (spasi dan tanda - boleh, dibuang otomatis).' };
+      if (t.replace(/\D/g, '') === lm.replace(/\D/g, '')) return { error: 'Belum ada perubahan. Nomornya masih sama dengan di SID.' };
+      return { data: { telp: t, lama: lm }, baris: ['nomor HP: ' + esc(lm || '(kosong)') + ' → <b>' + esc(t) + '</b>', 'nama, alamat, dan data pelanggan lain tidak diubah', 'histori SID +1 baris', 'kartu unit di dashboard ikut berubah setelah sinkron berikutnya'] };
+    }
+    if (a !== 'JASA' || !v.jk) return _sqRencana155.apply(this, arguments);
+    var ub = v.jk.filter(function (b) { return b.hapus || b.baru !== b.lama; });
+    if (!ub.length) return _sqRencana155(x, 'JASA', v);   // hanya tambah jasa / diskon: jalur lama
+    if (sqTunggu(x.kode).length) return _sqRencana155(x, 'JASA', v);   // pesan "sedang dikirim"
+    for (var i = 0; i < ub.length; i++) {
+      var b = ub[i];
+      if (!b.hapus && (b.baru == null || b.baru <= 0)) return { error: 'Jasa ' + b.nama + ': isi nominalnya, atau tekan Hapus untuk membuang jasa ini.' };
+      if (!b.hapus && b.baru > 20000000) return { error: 'Jasa ' + b.nama + ': nominal terlalu besar. Cek lagi angkanya.' };
+    }
+    var brs = v.baris || [], pakai = {}, ada = {};
+    v.jk.forEach(function (q) { if (!q.hapus) ada[String(q.item).toUpperCase()] = q.nama; });
+    for (var bi = 0; bi < brs.length; bi++) {
+      var r = brs[bi];
+      if (!r.item) return { error: 'Baris jasa ' + r.no + ': pilih item jasa dari daftar' + (r.ketik ? ' (ketikan "' + r.ketik.slice(0, 20) + '" belum dipilih).' : '.') };
+      if (r.nom == null || r.nom <= 0) return { error: 'Baris jasa ' + r.no + ' (' + r.nama + '): isi nominalnya.' };
+      if (r.nom > 20000000) return { error: 'Baris jasa ' + r.no + ': nominal terlalu besar. Cek lagi angkanya.' };
+      if (pakai[r.item]) return { error: 'Item jasa ' + r.nama + ' dipilih dua kali.' };
+      if (ada[String(r.item).toUpperCase()]) return { error: 'Item jasa ' + r.nama + ' sudah ada di nota ini. Ubah nominal di kartunya saja.' };
+      pakai[r.item] = 1;
+    }
+    var lama = x.jasa || 0, dk = sqAngka(v.diskon) || 0, js = lama, L2 = [];
+    ub.forEach(function (b) { if (b.hapus) { js -= b.lama; L2.push('hapus jasa <b>' + esc(b.nama) + '</b> ' + sqRp(b.lama)); } else { js += b.baru - b.lama; L2.push('jasa ' + esc(b.nama) + ': ' + sqRp(b.lama) + ' → <b>' + sqRp(b.baru) + '</b>'); } });
+    brs.forEach(function (r) { js += r.nom; L2.push('+ baris jasa baru: <b>' + esc(r.nama) + '</b> ' + sqRp(r.nom)); });
+    var jml = js + (x.part || 0) - dk;
+    if (js > 20000000) return { error: 'Total jasa terlalu besar. Cek lagi angkanya.' };
+    if (jml < 0) return { error: 'Diskon lebih besar dari jasa + part.' };
+    var sisa = v.jk.filter(function (q) { return !q.hapus; }).length + brs.length;
+    L2.push('total jasa: ' + sqRp(lama) + ' → <b>' + sqRp(js) + '</b>' + (sisa ? '' : ' (nota tanpa jasa)'), 'diskon: ' + sqRp(sqDiskon(x)) + ' → ' + sqRp(dk), 'total nota: ' + sqRp(x.jumlah) + ' → <b>' + sqRp(jml) + '</b>', 'histori SID +1 baris');
+    var pcV = sqPcVersi(), data;
+    if (pcV >= 300) {
+      data = { dasar: lama, baris: ub.map(function (b) { return b.hapus ? { item: b.item, lama: b.lama, hapus: true } : { item: b.item, lama: b.lama, baru: b.baru }; }), tambah: brs.map(function (r) { return { item: r.item, jasa: r.nom, nama: r.nama }; }), diskon: dk, total: js };
+    } else if (v.jk.length === 1 && ub.length === 1 && !ub[0].hapus) {   // program PC lama: hanya nota satu baris jasa
+      if (!brs.length) data = { jasa: ub[0].baru, diskon: dk, item: '' };
+      else if (pcV < 205) return { error: 'Menambah beberapa jasa butuh program PC toko v2.5 (sekarang ' + sqPcVersiTeks() + ').' };
+      else data = { dasar: lama, ubah: ub[0].baru, tambah: brs.map(function (r) { return { item: r.item, jasa: r.nom, nama: r.nama }; }), diskon: dk, total: js };
+    } else return { error: 'Ubah / hapus jasa per baris butuh program PC toko KRA-3.0 (sekarang ' + sqPcVersiTeks() + '). Timpa sid_sync.ps1 di PC toko dulu.' };
+    return { data: data, baris: L2, totalJasa: js };
+  };
+  document.addEventListener('input', function (ev) { var t = ev.target; if (t && t.hasAttribute && t.hasAttribute('data-jkn')) { sqFormatInput(t); } }, true);
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('.sq-jk-del'); if (!b) return;
+    var on = b.getAttribute('aria-pressed') !== 'true', k = b.closest('.sq-jk'), inp = k.querySelector('[data-jkn]');
+    b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Batal hapus' : 'Hapus'; k.classList.toggle('dihapus', on);
+    if (inp && !inp.hasAttribute('title')) inp.disabled = on;
+    try { sqPratinjau(); } catch (e) {}
+  });
+  /* nomor HP di kartu sheet: dari nota SID pasangannya (nama sama dengan beberapa unit tidak lagi kosong) */
+  var _telpPend155 = telpPend;
+  telpPend = function (t, u) {
+    var x = state.sid && jdTerbaik(u, t);
+    if (x && x.telp && (pdCocok(u, x) || pdCocokLonggar(u, x))) return '<span class="ms-kecil">' + sidWa(x.telp) + '</span>';
+    return _telpPend155(t, u);
+  };
 
   (function pulihkan() {
     var h = null;

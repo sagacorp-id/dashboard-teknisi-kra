@@ -2,13 +2,13 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI Asisten Teknisi Karanganyar</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.5.5">
+<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.5.7">
 <link rel="icon" type="image/png" sizes="32x32" href="ikon/ikon-32.png">
 <link rel="apple-touch-icon" href="ikon/ikon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Teknisi KRA">
 <script src="config.js"></script>
-<script src="kra-api.js?v=155"></script>
+<script src="kra-api.js?v=157"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -2789,6 +2789,28 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
 .sq-jk.sq-jk-baca { grid-template-columns: minmax(0, 1fr); }
 .sq-jk.sq-jk-baca { grid-template-columns: minmax(0, 1fr); padding: 8px 12px; }
 .sq-jk-ket { margin: 0; }
+
+/* ====== v1.5.6: kroscek harian & slip fee ====== */
+.ks-kotak, .slip-kotak { display: grid; gap: 10px; }
+.ks-kotak > *, .slip-kotak > * { max-width: 820px; width: 100%; }
+.ks-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ks-h h3 { margin: 0; font-size: 16px; }
+.ks-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ks-l li { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid #f1c96b; border-radius: 10px; background: rgba(255, 197, 61, .08); }
+.ks-l li.aneh { border-color: #f0b8bf; background: rgba(225, 38, 45, .05); }
+.ks-l li span { font-size: 13px; color: var(--muted, #5b6b88); }
+.ks-ok { margin: 0; font-weight: 600; color: #15803d; }
+[data-theme="dark"] .ks-ok { color: #6ee7a0; }
+.ks-aksi { display: flex; gap: 8px; flex-wrap: wrap; }
+.slip-m { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.slip-m div { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; background: var(--chip, rgba(21, 70, 224, .06)); }
+.slip-m span { font-size: 12px; color: var(--muted, #5b6b88); }
+.slip-m b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.slip-t { width: 100%; border-collapse: collapse; font-size: 14px; }
+.slip-t td { padding: 6px 0; border-bottom: 1px solid var(--line, #e3e9f4); }
+.slip-t td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 12px; }
+.slip-t tr.tot td { font-weight: 800; border-bottom: 0; border-top: 2px solid var(--line, #d9e2f1); }
+@media print { body.cetak-slip * { visibility: hidden !important; } body.cetak-slip #slipKotak, body.cetak-slip #slipKotak * { visibility: visible !important; } body.cetak-slip #slipKotak { position: absolute; left: 0; top: 0; width: 100%; max-width: 640px; border: 0; } body.cetak-slip #slipKotak .ks-aksi { display: none; } }
 </style>
 </head><body>
 
@@ -5963,7 +5985,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
     var opsi = ''; for (var m = skr; m >= 0; m--) opsi += '<option value="' + m + '"' + (m === state.rb.bln ? ' selected' : '') + '>' + BLN_NAMA[m].charAt(0) + BLN_NAMA[m].slice(1).toLowerCase() + '</option>';
     $('rbBln').innerHTML = opsi;
     if (state.mcp) {
-      watch('lap', "'_LAP_SERVIS'!A2:R120", function (rows, err) { if (rows) state.lap = rows.filter(function (r) { return r && r[0]; }); else if (!state.lap && err && !transient[err.code]) state.lap = null; rbRender(); });
+      watch('lap', "'_LAP_SERVIS'!A2:S120", function (rows, err) { if (rows) state.lap = rows.filter(function (r) { return r && r[0]; }); else if (!state.lap && err && !transient[err.code]) state.lap = null; rbRender(); });
       watch('lap-jual', "'_LAP_JUAL'!A2:F900", function (rows, err) { if (rows) state.lapJual = rows.filter(function (r) { return r && r[0]; }); else if (!state.lapJual) state.lapJual = null; rbRender(); });
     }
     rbMuat();
@@ -10208,8 +10230,10 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
   try { $('cariQ').setAttribute('placeholder', 'Cari nama + seri, atau no faktur (SRV-051226007)'); } catch (e) {}
 
   /* ============ KRA standalone v1.4 (9 Des 2026): tampilan baru ============ */
-  var KRA_VERSI = 'v1.5.5';
+  var KRA_VERSI = 'v1.5.7';
   var KRA_LOG = [
+    { v: 'v1.5.7', tgl: '20 Des 2026', isi: ['Salin slip memakai format WhatsApp: judul tebal, periode miring, rincian berbutir, total fee tebal-miring'] },
+    { v: 'v1.5.6', tgl: '20 Des 2026', isi: ['Rekap Bulanan: tanggal tab bulan lalu di file LAP SERVIS (mis. "30 NOV" di file Desember) kembali ikut periode, jadi unit yang diambil di tanggal itu terhitung (rusak sejak v1.5.3)', 'Rekap Bulanan: setiap tab dibuka dan tombol Refresh ditekan, dashboard meminta LAP SERVIS dibaca ulang; skrip sheet v6.3 juga membaca otomatis ±1–3 menit setelah admin menyimpan file (dulu bisa sampai 75 menit)', 'Kroscek menampilkan kapan file LAP SERVIS terakhir disimpan admin dan kapan dibaca', 'Rekap Harian: kotak Kroscek SID ↔ LAP SERVIS per tanggal (nota beda status, belum diinput, tanggal tidak wajar) + tombol salin teks untuk admin', 'Rekap Bulanan: Slip fee (unit dibayar, jasa, admin, fee part, total) dengan tombol salin dan cetak / simpan PDF'] },
     { v: 'v1.5.5', tgl: '19 Des 2026', isi: ['Edit SID › Srv. jadi (jasa): tiap jasa di nota tampil sebagai kartu; nominalnya bisa diubah atau jasanya dihapus (butuh program PC toko KRA-3.0)', 'Edit SID › bagian baru No. HP: ganti nomor telepon pelanggan yang salah tulis di nota SID', 'Pelanggan dengan nama sama dan beberapa unit: kartu sheet dan nota SID dipasangkan menurut seri dan keluhan, bukan urutan; Edit SID membuka nota yang benar', 'Seri di sheet hanya diganti otomatis bila tepat satu baris cocok', 'Cari: Esc atau tombol × langsung mengosongkan pencarian tanpa membuka jendela cari lagi', 'Kartu jasa dirapikan: nama jasa lebar penuh, nominal dan tombol Hapus sejajar di kanan (di HP pindah ke baris bawah)'] },
     { v: 'v1.5.4', tgl: '18 Des 2026', isi: ['Ubah retur › Selesai berbayar: pilihan jasa sama seperti Edit SID (cari item, harga tersimpan, beberapa jasa sekaligus)', 'Ubah lempar › Selesai → Service Jadi: isi Srv. jadi (jasa) SID langsung di formulir; jasa + status selesai terkirim ke SID, Cancel ikut membatalkan nota', 'Perbaikan: Enter di pilihan jasa tidak lagi langsung menyimpan formulir', 'Kode nota di centang Kirim juga ke SID memakai huruf tebal yang lebih mudah dibaca', 'Avatar 3D bergerak per teknisi bertopi KRA: Gilang menyolder, Fuad membawa printer, Ryan memotret mobil; badan utuh di samping sapaan (desktop), versi bulat jadi foto profil default (Ganti foto tetap bisa)'] },
     { v: 'v1.5.3', tgl: '18 Des 2026', isi: ['Lempar service: tombol Ubah / status — ubah vendor, biaya, analisa sekaligus pilih Kembali ke toko, Selesai atau Cancel dalam satu formulir, sekali simpan', 'Biaya vendor yang diisi saat Selesai / Kembali / Cancel ikut tercatat di tab LEMPAR', 'Biaya vendor otomatis tertulis juga di sheet vendor (Tomy, Hitech, Anim, dll.) kolom BIAYA; Selesai mengisi TGL AMBIL dan STATUS JADI', 'Kelola Sheet: riwayat lempar hanya menampilkan unit yang masih di vendor', 'FU Teknisi & Stok PL Inter: tombol Muat ulang dan Tab baru pindah ke bilah di dalam kotak', 'Kalender ceklis: lingkaran persen hijau stabilo (100%), kuning (85–99%), merah (di bawah 85%) dengan kilau', 'Retur On Process: cukup 2 tombol, Ubah (progress, status selesai gratis → Daftar Retur atau berbayar → Service Jadi, jasa & status ikut dikirim ke SID) dan Cancel (kategori & alasan, nota RTR ikut dibatalkan di SID); skrip SID KRA v6.1: nota RTR berbiaya otomatis ke Service Jadi'] },
@@ -12042,15 +12066,15 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
 
   /* ---------- v1.5.3 (7) biaya vendor ikut ditulis ke sheet vendor (Tomy, Hitech, …): kolom BIAYA; Selesai → TGL AMBIL & STATUS JADI ---------- */
   var VD = { tab: {}, cek: {}, jalan: null };
-  var BLN3 = ['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'];
+  var VD_BLN3 = ['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'];
   function vdFile(ke) { var n = vNorm(ke); if (!n) return null; var v = VENDOR.filter(function (x) { var a = vNorm(x[0]), b = vNorm(x[1]); return n === a || n === b || n.indexOf(a) === 0; })[0]; return v || null; }
   function vdNorm(s) { var k = String(s || '').toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim().split(' '); while (k.length > 1 && RH_GELAR[k[0]]) k.shift(); return k.join(''); }
   function vdAngka(s) { var n = Number(String(s == null ? '' : s).replace(/[^\d]/g, '')); return isFinite(n) ? n : 0; }
   function vdTabs(fid) {   // tab bulan file vendor, terbaru dulu (DES_26, JAN_27, …)
     if (VD.tab[fid]) return Promise.resolve(VD.tab[fid]);
     return panggil('get_spreadsheet', { spreadsheetId: fid, fields: ['sheets.properties.title'] }).then(function (r) {
-      var p = r && r.payload, l = ((p && p.sheets) || (p && p.content && p.content.sheets) || []).map(function (s) { return s.properties && s.properties.title; }).filter(function (t) { return /^[A-Z]{3}_\d{2}$/.test(t || '') && BLN3.indexOf(t.slice(0, 3)) >= 0; });
-      l.sort(function (a, b) { return (+b.slice(4) * 12 + BLN3.indexOf(b.slice(0, 3))) - (+a.slice(4) * 12 + BLN3.indexOf(a.slice(0, 3))); });
+      var p = r && r.payload, l = ((p && p.sheets) || (p && p.content && p.content.sheets) || []).map(function (s) { return s.properties && s.properties.title; }).filter(function (t) { return /^[A-Z]{3}_\d{2}$/.test(t || '') && VD_BLN3.indexOf(t.slice(0, 3)) >= 0; });
+      l.sort(function (a, b) { return (+b.slice(4) * 12 + VD_BLN3.indexOf(b.slice(0, 3))) - (+a.slice(4) * 12 + VD_BLN3.indexOf(a.slice(0, 3))); });
       return (VD.tab[fid] = l);
     });
   }
@@ -12652,6 +12676,132 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
     if (x && x.telp && (pdCocok(u, x) || pdCocokLonggar(u, x))) return '<span class="ms-kecil">' + sidWa(x.telp) + '</span>';
     return _telpPend155(t, u);
   };
+
+  /* =====================================================================
+     v1.5.6: LAP SERVIS dibaca ulang saat Rekap Bulanan dibuka / Refresh; jam simpan file admin
+     ===================================================================== */
+  function lapWaktu(s) { var m = String(s || '').match(/^(\d{2})\/(\d{2})\/(\d{4})\s+(\d{1,2}):(\d{2})/); return m ? { iso: m[3] + '-' + m[2] + '-' + m[1], jam: lapPad(+m[4]) + ':' + m[5], ms: new Date(+m[3], +m[2] - 1, +m[1], +m[4], +m[5]).getTime() } : null; }
+  rbLapBaca = function (bln) {
+    var r = (state.lap || []).filter(function (x) { return String(x[0]).trim() === bln && x[9]; })[0];
+    var b = r && lapWaktu(r[9]); if (!b) return null;
+    var f = lapWaktu(r[18]); if (f) b.file = f;
+    return b;
+  };
+  var LAPM = { minta: 0, kunci: '' };
+  function lapMinta(sebab) {
+    if (!state.mcp || !state.role) return;
+    var kini = Date.now(), lalu = 0; try { lalu = +localStorage.getItem('kraLapMinta') || 0; } catch (e) {}
+    if (kini - Math.max(lalu, LAPM.minta) < 3 * 60000) { try { state.mcp.invalidate(SERVER, 'get_values'); } catch (e) {} return; }
+    var b = rbLapBaca(rbBlnIso());
+    if (b && kini - b.ms < 2 * 60000) return;   // baru saja dibaca
+    LAPM.minta = kini; try { localStorage.setItem('kraLapMinta', String(kini)); } catch (e) {}
+    panggil('update_values', { spreadsheetId: SHEET_ID, range: "'_LAP_MINTA'!A1:B1", values: [[new Date(kini).toISOString(), String(state.role) + ' · ' + sebab]] }).then(function () {
+      LAPM.tunggu = kini; LAPM.kunci = b ? b.iso + b.jam : '';
+      toast('Meminta LAP SERVIS dibaca ulang. Angka terbaru masuk sekitar 1–3 menit; halaman ini ikut berubah sendiri.');
+    }, function () { /* skrip sheet lama (belum ada tab _LAP_MINTA): tetap pakai pembacaan rutin */ });
+  }
+  var _rbBuka156 = rbBuka;
+  rbBuka = function () { _rbBuka156.apply(this, arguments); try { lapMinta('Rekap Bulanan dibuka'); } catch (e) {} };
+  $('rfBtn').addEventListener('click', function () { var v = document.querySelector('.view[data-view="bulanan"]'); if (v && !v.hidden) { LAPM.minta = 0; try { localStorage.removeItem('kraLapMinta'); } catch (e) {} try { lapMinta('Refresh'); } catch (e) {} } });
+  var _rbRender156 = rbRender;
+  rbRender = function () {
+    var r = _rbRender156.apply(this, arguments);
+    try {
+      if (LAPM.tunggu) {
+        var b = rbLapBaca(rbBlnIso()), k = b ? b.iso + b.jam : '';
+        if (k && k !== LAPM.kunci && b.ms >= LAPM.tunggu - 60000) { LAPM.tunggu = 0; toast('LAP SERVIS terbaru sudah terbaca (dibaca ' + b.jam + (b.file ? ', file disimpan admin ' + sidTgl(b.file.iso) + ' ' + b.file.jam : '') + ').'); }
+        else if (Date.now() - LAPM.tunggu > 6 * 60000) LAPM.tunggu = 0;
+      }
+    } catch (e) {}
+    return r;
+  };
+  rbLapJam = function (bln) {
+    var b = rbLapBaca(bln); if (!b) return '';
+    return ' LAP SERVIS ' + (b.file ? 'terakhir disimpan admin <b>' + sidTgl(b.file.iso) + ' ' + b.file.jam + '</b>, ' : '') + 'dibaca dashboard <b>' + sidTgl(b.iso) + ' ' + b.jam + '</b>. Simpanan admin berikutnya terbaca otomatis ±1–3 menit (skrip sheet v6.3); buka ulang tab ini atau tekan Refresh untuk meminta baca sekarang.';
+  };
+
+  /* =====================================================================
+     v1.5.6: (A) Kroscek harian SID ↔ LAP SERVIS di Rekap Harian · (B) Slip fee di Rekap Bulanan
+     ===================================================================== */
+  function ksSalin(btn, teks) {
+    var ok = function () { var l = btn.textContent; btn.textContent = 'Tersalin'; setTimeout(function () { btn.textContent = l; }, 1500); };
+    try { navigator.clipboard.writeText(teks).then(ok, function () { window.prompt('Salin teks ini:', teks); }); } catch (e) { window.prompt('Salin teks ini:', teks); }
+  }
+  function ksTabIso(bln, tab) {   // nama tab harian LAP SERVIS → tanggal
+    var m = String(tab || '').trim().toUpperCase().match(/^(\d{1,2})(?: ([A-Z]{3}))?/); if (!m) return '';
+    var th = +bln.slice(0, 4), bl = +bln.slice(5, 7) - 1, d;
+    if (m[2] && BLN3[m[2]] != null) { var b2 = BLN3[m[2]]; d = new Date(b2 > bl ? th - 1 : th, b2, +m[1]); } else d = new Date(th, bl, +m[1]);
+    return msIso(d);
+  }
+  function ksHitung(t, iso) {
+    if (!state.lapRinci || !state.sid) return null;
+    var dig = kodeKunci, lap = state.lapRinci.filter(function (r) { return String(r[1]).trim() === 'UNIT' && String(r[7]).trim().toUpperCase() === t && v2Num(r[8]) > 0 && ksTabIso(String(r[0]).trim(), r[2]) === iso; });
+    var sid = state.sid.filter(function (x) { return x.tab === t && x.diambil && x.tglK === iso && (x.jasa > 0 || x.jumlah > 0); }).map(function (x) { return { kode: x.kode, nama: x.nama, unit: x.unit }; });
+    (state.jual || []).forEach(function (x) { if (x.tab === t && x.tgl === iso && x.jumlah > 0 && !rbDp(x) && adaJasa(x.item) && !rbToko(x.item)) sid.push({ kode: x.kode, nama: 'Ditunggu', unit: x.item }); });
+    var pL = {}, pS = {}; lap.forEach(function (r) { pL[dig(r[3])] = r; }); sid.forEach(function (s) { pS[dig(s.kode)] = s; });
+    var masalah = [];
+    lap.forEach(function (r) {
+      if (pS[dig(r[3])]) return;
+      var s = state.sid.filter(function (y) { return dig(y.kode) === dig(r[3]); })[0];
+      masalah.push({ kode: r[3], nama: r[4], ket: s ? (s.tab !== t ? 'di LAP atas nama ' + t + ', di SID teknisinya ' + s.tab : s.diambil ? 'di SID diambil ' + sidTgl(s.tglK) + ', di LAP tab ' + r[2] : 'di LAP sudah dibayar, di SID masih ' + s.status.toLowerCase()) : /^PJT/i.test(String(r[3])) ? 'nota jual belum bertanda T:' + t + ' di SID' : 'nomor nota tidak ada di data SID (cek salah ketik)' });
+    });
+    sid.forEach(function (s) {
+      if (pL[dig(s.kode)]) return;
+      var lain = state.lapRinci.filter(function (r) { return String(r[1]).trim() === 'UNIT' && dig(r[3]) === dig(s.kode); })[0];
+      masalah.push({ kode: s.kode, nama: s.nama, ket: lain ? 'diambil di SID ' + sidTgl(iso) + ', di LAP tab ' + lain[2] + ' atas nama ' + String(lain[7] || '-') : 'diambil di SID ' + sidTgl(iso) + ', belum diinput di LAP SERVIS' });
+    });
+    var besok = new Date(); besok.setDate(besok.getDate() + 1); var bs = msIso(besok);
+    state.sid.forEach(function (x) { if (x.tab === t && ((x.tglK && x.tglK > bs) || x.tgl > bs)) masalah.push({ kode: x.kode, nama: x.nama, ket: 'tanggal tidak wajar di SID (' + (x.tglK > bs ? 'kembali ' + x.tglK : 'masuk ' + x.tgl) + ')', aneh: true }); });
+    return { lap: lap, sid: sid, masalah: masalah, bln: iso.slice(0, 7) };
+  }
+  function ksRender() {
+    var tk = $('rhTeks'); if (!tk) return;
+    var box = $('ksKotak');
+    if (!box) { var induk = tk.closest('section.panel') || tk.parentNode; box = document.createElement('section'); box.id = 'ksKotak'; box.className = 'panel ks-kotak'; box.setAttribute('aria-labelledby', 'ksJudul'); induk.insertAdjacentElement('afterend', box); }
+    var t = RH.tek, iso = RH.iso; if (!t || !iso) { box.hidden = true; return; }
+    box.hidden = false;
+    var K = ksHitung(t, iso), b = rbLapBaca(iso.slice(0, 7));
+    var judul = '<div class="ks-h"><h3 id="ksJudul">Kroscek ' + esc(sidTgl(iso)) + ' · SID ↔ LAP SERVIS</h3>';
+    if (!K) { box.innerHTML = judul + '</div><p class="save-st">Menunggu data SID dan rincian LAP SERVIS…</p>'; return; }
+    var n = K.masalah.length, cocok = K.lap.length - K.masalah.filter(function (m) { return /di SID masih|teknisinya|tidak ada|T:/.test(m.ket); }).length;
+    judul += '<span class="chip ' + (n ? 'warn' : 'ok') + '">' + (n ? n + ' perlu dicek' : 'semua cocok') + '</span></div>';
+    var info = '<p class="save-st">' + K.sid.length + ' unit diambil di SID · ' + K.lap.length + ' baris di LAP SERVIS' + (b ? ' · LAP dibaca ' + sidTgl(b.iso) + ' ' + b.jam : '') + '. Selisih nominal part tidak dihitung (part seperti SSD/RAM dicetak dari aplikasi lain).</p>';
+    if (!K.lap.length && iso === tglLokal()) info += '<p class="save-st">Tab ' + (+iso.slice(8)) + ' di LAP SERVIS belum ada isinya atau belum terbaca.</p>';
+    var daftar = n ? '<ul class="ks-l">' + K.masalah.map(function (m) { return '<li class="' + (m.aneh ? 'aneh' : '') + '"><b><span class="mono">' + esc(m.kode) + '</span> ' + esc(m.nama) + '</b><span>' + esc(m.ket) + '</span></li>'; }).join('') + '</ul>' : '<p class="ks-ok">Nota diambil hari ini di SID dan LAP SERVIS sama.</p>';
+    var teks = 'Kroscek ' + nmTek(t) + ' ' + rhTglPanjang(iso) + ' (SID ↔ LAP SERVIS):\n' + K.masalah.map(function (m, i) { return (i + 1) + '. ' + m.kode + ' ' + m.nama + ': ' + m.ket; }).join('\n') + '\nMohon dicek ya, terima kasih.';
+    box.innerHTML = judul + info + daftar + (n ? '<div class="ks-aksi"><button type="button" class="btn" id="ksSalin">Salin teks untuk admin</button></div>' : '');
+    if (n) $('ksSalin').addEventListener('click', function () { ksSalin(this, teks); });
+  }
+  var _rhRender156 = rhRender;
+  rhRender = function () { var r = _rhRender156.apply(this, arguments); try { ksRender(); } catch (e) { console.error(e); } return r; };
+  var _rbRender156b = rbRender;
+  rbRender = function () {
+    var r = _rbRender156b.apply(this, arguments);
+    try { slipRender(); } catch (e) { console.error(e); }
+    try { if (RH.tek && RH.iso && $('ksKotak') && !$('ksKotak').hidden) ksRender(); } catch (e) {}
+    return r;
+  };
+  function slipRender() {
+    var anc = $('rbBeda'); if (!anc) return;
+    var box = $('slipKotak');
+    if (!box) { var induk = anc.closest('section.panel') || anc.parentNode; box = document.createElement('section'); box.id = 'slipKotak'; box.className = 'panel slip-kotak'; box.setAttribute('aria-labelledby', 'slipJudul'); induk.insertAdjacentElement('afterend', box); }
+    var rk = rbData(), t = state.rb.tek, bln = rbBlnIso();
+    if (!rk || rk.error || !t) { box.hidden = true; return; }
+    box.hidden = false;
+    var R = rbRingkas(t, rk, bln), H = R.H, P = rbPer(t, bln), u = H.unitBayar != null ? H.unitBayar : H.unit, f = function (x) { return 'Rp' + v2Rp(x); };
+    var cocok = R.lap && R.lap.tek ? (R.nSelisih ? '<span class="chip warn">' + R.nSelisih + ' butir beda dengan LAP</span>' : '<span class="chip ok">cocok LAP SERVIS</span>') : '<span class="chip">LAP belum terbaca</span>';
+    var per = P ? sidTgl(P.awal) + '/' + P.awal.slice(2, 4) + ' – ' + sidTgl(P.akhir) + '/' + P.akhir.slice(2, 4) : BLN_NAMA[state.rb.bln].toLowerCase();
+    var nmB = BLN_NAMA[state.rb.bln].charAt(0) + BLN_NAMA[state.rb.bln].slice(1).toLowerCase() + ' ' + bln.slice(0, 4);
+    var baris = [['Jasa ' + f(H.jasa) + ' × ' + FEE_JASA[t] + '%', f(H.hasil)], ['Admin ' + u + ' unit × ' + f(ADMIN_UNIT), '−' + f(H.admin)], ['Fee part ' + String(FEE_PART).replace('.', ',') + '% × ' + f(H.part), f(H.feePart)]];
+    box.innerHTML = '<div class="ks-h"><h3 id="slipJudul">Slip fee · ' + esc(nmB) + '</h3>' + cocok + '</div><p class="save-st">' + esc(nmTek(t)) + ' · periode ' + esc(per) + '</p>' +
+      '<div class="slip-m"><div><span>Unit dibayar</span><b>' + u + '</b></div><div><span>Retur</span><b>' + rk.retur.length + '</b></div><div><span>Cancel</span><b>' + (rk.cancelUser.length + rk.cancelTek.length) + '</b></div></div>' +
+      '<table class="slip-t">' + baris.map(function (x) { return '<tr><td>' + esc(x[0]) + '</td><td>' + esc(x[1]) + '</td></tr>'; }).join('') + '<tr class="tot"><td>Total fee</td><td>' + f(H.total) + '</td></tr></table>' +
+      (R.nSelisih ? '<p class="save-st">Angka slip memakai data dashboard; lihat Kroscek di atas untuk butir yang belum sama dengan LAP SERVIS.</p>' : '') +
+      '<div class="ks-aksi"><button type="button" class="btn" id="slipSalin">Salin slip</button><button type="button" class="btn" id="slipCetak">Cetak / simpan PDF</button></div>';
+    var teks = '*SLIP FEE ' + nmTek(t).toUpperCase() + ' · ' + nmB + '*\n_Periode ' + per + '_\n\n- Unit dibayar: ' + u + ' · Retur: ' + rk.retur.length + ' · Cancel: ' + (rk.cancelUser.length + rk.cancelTek.length) + '\n' + baris.map(function (x) { return '- ' + x[0] + ': ' + x[1]; }).join('\n') + '\n\nTotal Fee Yang Diperoleh : *_' + (H.total < 0 ? '−' : '') + 'Rp ' + v2Rp(Math.abs(H.total)) + '_*';
+    $('slipSalin').addEventListener('click', function () { ksSalin(this, teks); });
+    $('slipCetak').addEventListener('click', function () { document.body.classList.add('cetak-slip'); var lepas = function () { document.body.classList.remove('cetak-slip'); window.removeEventListener('afterprint', lepas); }; window.addEventListener('afterprint', lepas); try { window.print(); } catch (e) {} setTimeout(lepas, 4000); });
+  }
 
   (function pulihkan() {
     var h = null;

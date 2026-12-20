@@ -2,13 +2,13 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI Asisten Teknisi Karanganyar</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.5.7">
+<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.5.8">
 <link rel="icon" type="image/png" sizes="32x32" href="ikon/ikon-32.png">
 <link rel="apple-touch-icon" href="ikon/ikon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Teknisi KRA">
 <script src="config.js"></script>
-<script src="kra-api.js?v=157"></script>
+<script src="kra-api.js?v=158"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -2810,7 +2810,132 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
 .slip-t td { padding: 6px 0; border-bottom: 1px solid var(--line, #e3e9f4); }
 .slip-t td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 12px; }
 .slip-t tr.tot td { font-weight: 800; border-bottom: 0; border-top: 2px solid var(--line, #d9e2f1); }
-@media print { body.cetak-slip * { visibility: hidden !important; } body.cetak-slip #slipKotak, body.cetak-slip #slipKotak * { visibility: visible !important; } body.cetak-slip #slipKotak { position: absolute; left: 0; top: 0; width: 100%; max-width: 640px; border: 0; } body.cetak-slip #slipKotak .ks-aksi { display: none; } }
+
+
+/* Kroscek SID ↔ LAP: tata letak kotak isian */
+:is(#ksKotak, #slipKotak) { display: block; padding: 0; margin-top: 16px; }
+:is(#ksKotak, #slipKotak) > * { max-width: none; }
+:is(#ksKotak, #slipKotak) .ks-kepala h3 { margin: 2px 0 0; font-size: 16px; }
+:is(#ksKotak, #slipKotak) .ks-isi { display: grid; gap: 12px; padding: 14px 18px 18px; }
+:is(#ksKotak, #slipKotak) .ks-stat { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+:is(#ksKotak, #slipKotak) .ks-f { display: grid; gap: 4px; min-width: 0; align-content: start; }
+:is(#ksKotak, #slipKotak) .ks-lbl { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+:is(#ksKotak, #slipKotak) .ks-box { border: 1px solid rgba(11,37,71,.18); background: rgba(255,255,255,.7); border-radius: 10px; padding: 9px 11px; font: 500 14px var(--f-body); color: var(--ink); min-height: 40px; display: flex; align-items: center; overflow-wrap: anywhere; line-height: 1.35; }
+:is(#ksKotak, #slipKotak) .ks-stat .ks-box { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+:is(#ksKotak, #slipKotak) .ks-stat .ks-f:last-child .ks-box { font-size: 14px; font-weight: 600; }
+:is(#ksKotak, #slipKotak) .ks-f.warn .ks-box { border-color: #f1c96b; background: #fdf3dc; color: #633806; }
+:is(#ksKotak, #slipKotak) .ks-f.ok .ks-box { border-color: #a7dcbd; background: #e3f5ea; color: #085041; }
+:is(#ksKotak, #slipKotak) .ks-cat { margin: -2px 0 0; }
+:is(#ksKotak, #slipKotak) .ks-tabel { display: grid; gap: 8px; }
+:is(#ksKotak, #slipKotak) .ks-baris { display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1.6fr); gap: 8px; padding: 8px; border: 1px solid #f1c96b; border-radius: 12px; background: rgba(255,197,61,.07); }
+:is(#ksKotak, #slipKotak) .ks-baris.aneh { border-color: #f0b8bf; background: rgba(225,38,45,.05); }
+:is(#ksKotak, #slipKotak) .ks-baris .ks-lbl { display: none; }
+:is(#ksKotak, #slipKotak) .ks-baris.ks-judul { border: 0; background: none; padding: 0 9px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+:is(#ksKotak, #slipKotak) .ks-f.kode .ks-box { font-weight: 700; }
+:is(#ksKotak, #slipKotak) .ks-f.kode .mono { white-space: normal; overflow-wrap: anywhere; font-size: 13px; }
+:is(#ksKotak, #slipKotak) .ks-f.ket .ks-box { font-size: 13px; color: #44566f; }
+:is(#ksKotak, #slipKotak) .ks-ok { font-weight: 600; color: #15803d; border-color: #a7dcbd; background: #e3f5ea; }
+:is(#ksKotak, #slipKotak) textarea { width: 100%; box-sizing: border-box; border: 1px solid rgba(11,37,71,.18); border-radius: 10px; padding: 10px 12px; font: 500 13px/1.5 var(--f-mono, ui-monospace, monospace); color: var(--ink); resize: vertical; }
+:is(#ksKotak, #slipKotak) .ks-aksi { margin-top: 6px; }
+:is(#ksKotak, #slipKotak) textarea { border-color: rgba(11,37,71,.18) !important; background: rgba(255,255,255,.7) !important; }
+:root[data-theme="dark"] :is(#ksKotak, #slipKotak) .ks-box, :root[data-theme="dark"] :is(#ksKotak, #slipKotak) textarea { background: rgba(255,255,255,.06) !important; border-color: rgba(255,255,255,.16) !important; color: inherit; }
+:root[data-theme="dark"] :is(#ksKotak, #slipKotak) .ks-f.ket .ks-box { color: #b9c7dc; }
+:root[data-theme="dark"] :is(#ksKotak, #slipKotak) .ks-f.warn .ks-box { background: rgba(255,197,61,.14) !important; color: #ffd98a; }
+:root[data-theme="dark"] :is(#ksKotak, #slipKotak) .ks-f.ok .ks-box, :root[data-theme="dark"] :is(#ksKotak, #slipKotak) .ks-ok { background: rgba(34,197,94,.12) !important; color: #6ee7a0; }
+@media (max-width: 760px) {
+  :is(#ksKotak, #slipKotak) .ks-isi { padding: 12px; }
+  :is(#ksKotak, #slipKotak) .ks-stat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :is(#ksKotak, #slipKotak) .ks-baris { grid-template-columns: minmax(0, 1fr); }
+  :is(#ksKotak, #slipKotak) .ks-baris .ks-lbl { display: block; }
+  :is(#ksKotak, #slipKotak) .ks-baris.ks-judul { display: none; }
+}
+/* Slip fee: model struk sederhana + interaktif */
+#slipKotak .slip-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 13.5px; color: var(--muted); }
+#slipKotak .slip-sub b { color: var(--ink); font-weight: 700; }
+#slipKotak .slip-pill { display: inline-flex; align-items: baseline; gap: 5px; padding: 4px 10px; border-radius: 999px; background: var(--chip); font-size: 12.5px; color: var(--muted); }
+#slipKotak .slip-pill b { font-size: 14px; font-variant-numeric: tabular-nums; }
+#slipKotak .slip-struk { border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.55); overflow: hidden; }
+#slipKotak .slip-r { border-bottom: 1px dashed rgba(11,37,71,.16); }
+#slipKotak .slip-r > summary { list-style: none; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 12px 16px; cursor: pointer; transition: background .15s; }
+#slipKotak .slip-r > summary::-webkit-details-marker { display: none; }
+#slipKotak .slip-r > summary:hover { background: rgba(21,87,176,.06); }
+#slipKotak .slip-r > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+#slipKotak .slip-ic { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; line-height: 1; background: #dbe9fb; color: #0c447c; }
+#slipKotak .slip-r.min .slip-ic { background: #fbdcd9; color: #9b1c1c; }
+#slipKotak .slip-nm { display: grid; gap: 1px; min-width: 0; }
+#slipKotak .slip-nm b { font-size: 14.5px; }
+#slipKotak .slip-nm small { font-size: 12px; color: var(--muted); }
+#slipKotak .slip-nm small::after { content: ' · lihat cara hitung'; color: var(--accent); }
+#slipKotak .slip-r[open] .slip-nm small::after { content: ' · tutup'; }
+#slipKotak .slip-amt { font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#slipKotak .slip-r.min .slip-amt { color: #9b1c1c; }
+#slipKotak .slip-why { margin: 0 16px 12px 48px; padding: 8px 12px; border-left: 3px solid var(--accent); background: rgba(21,87,176,.05); border-radius: 0 8px 8px 0; font-size: 13px; color: var(--muted); animation: slipBuka .2s ease; }
+@keyframes slipBuka { from { opacity: 0; transform: translateY(-4px); } }
+#slipKotak .slip-tot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; background: #e3f5ea; }
+#slipKotak .slip-tot span { font-weight: 800; color: #085041; }
+#slipKotak .slip-tot b { font-size: 22px; font-weight: 800; color: #085041; font-variant-numeric: tabular-nums; }
+#slipKotak .slip-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; transition: transform .12s ease, box-shadow .2s; }
+#slipKotak .slip-btn svg { width: 17px; height: 17px; flex: none; transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+#slipKotak .slip-btn:hover svg { transform: translateY(-1px) scale(1.08); }
+#slipKotak .slip-btn:active { transform: scale(.95); }
+#slipKotak .slip-btn .ic-ok { display: none; }
+#slipKotak .slip-btn.done .ic-main { display: none; }
+#slipKotak .slip-btn.done .ic-ok { display: block; animation: slipCek .45s cubic-bezier(.3,1.6,.5,1); }
+#slipKotak .slip-btn.done { background: #15803d !important; border-color: #15803d !important; color: #fff !important; }
+#slipKotak .slip-btn.goyang svg { animation: slipPrint .5s ease; }
+@keyframes slipCek { from { transform: scale(0) rotate(-30deg); } }
+@keyframes slipPrint { 30% { transform: translateY(3px); } 60% { transform: translateY(-3px); } }
+#slipKotak .slip-ripple { position: absolute; border-radius: 50%; background: currentColor; opacity: .25; transform: scale(0); animation: slipRip .55s ease-out forwards; pointer-events: none; }
+@keyframes slipRip { to { transform: scale(4); opacity: 0; } }
+:root[data-theme="dark"] #slipKotak .slip-struk { background: rgba(255,255,255,.04); }
+:root[data-theme="dark"] #slipKotak .slip-tot { background: rgba(34,197,94,.12); }
+:root[data-theme="dark"] #slipKotak .slip-tot span, :root[data-theme="dark"] #slipKotak .slip-tot b { color: #6ee7a0; }
+:root[data-theme="dark"] #slipKotak .slip-r.min .slip-amt { color: #ffb4b4; }
+:root[data-theme="dark"] #slipKotak .slip-ic { background: rgba(106,174,255,.18); color: #9cc6ff; }
+:root[data-theme="dark"] #slipKotak .slip-r.min .slip-ic { background: rgba(255,120,120,.16); color: #ffb4b4; }
+@media (prefers-reduced-motion: reduce) { #slipKotak * { animation: none !important; transition: none !important; } }
+@media (max-width: 560px) { #slipKotak .slip-r > summary { padding: 12px; } #slipKotak .slip-why { margin-left: 12px; margin-right: 12px; } #slipKotak .slip-tot b { font-size: 19px; } }
+
+
+/* ====== v1.5.7: slip fee cetak A4 berwarna ====== */
+#slipA4 { display: none; }
+@media print {
+  @page { size: A4 portrait; margin: 14mm 16mm; }
+  body.cetak-slip { background: #fff !important; margin: 0 !important; }
+  body.cetak-slip > *:not(#slipA4) { display: none !important; }
+  body.cetak-slip::before, body.cetak-slip::after, html:has(body.cetak-slip)::before, html:has(body.cetak-slip)::after { display: none !important; content: none !important; }
+  html:has(body.cetak-slip) { background: #fff !important; }
+  body.cetak-slip #slipA4 { display: block !important; }
+  #slipA4, #slipA4 * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; box-sizing: border-box; }
+  #slipA4 { width: 100%; color: #0b1f4b; font: 400 11pt/1.45 "Red Hat Text", Arial, sans-serif; }
+  #slipA4 .a4-kop { display: flex; justify-content: space-between; align-items: flex-start; gap: 12mm; padding: 6mm 7mm; border-radius: 4mm; background: #1546e0 !important; color: #fff; }
+  #slipA4 .a4-toko { font-size: 8.5pt; letter-spacing: .08em; font-weight: 700; opacity: .9; }
+  #slipA4 h1 { margin: 1.5mm 0 0; font: 800 20pt/1.1 "Red Hat Display", Arial, sans-serif; color: #fff; }
+  #slipA4 .a4-bln { font-size: 12pt; font-weight: 600; color: #ffd76a; margin-top: 1mm; }
+  #slipA4 .a4-badge { flex: none; padding: 1.6mm 3.5mm; border-radius: 99px; font-size: 9pt; font-weight: 700; background: #fff3d6 !important; color: #7a4a00; }
+  #slipA4 .a4-badge.ok { background: #dcf7e6 !important; color: #0b5a33; }
+  #slipA4 .a4-info { width: 100%; margin: 6mm 0 4mm; border-collapse: collapse; font-size: 10.5pt; }
+  #slipA4 .a4-info td { padding: 1.6mm 0; border-bottom: .3mm solid #dde5f2; }
+  #slipA4 .a4-info td:nth-child(odd) { color: #4a5d80; width: 18%; }
+  #slipA4 .a4-stat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-bottom: 6mm; }
+  #slipA4 .a4-stat div { padding: 3.5mm 4mm; border-radius: 3mm; background: #eef3fd !important; border: .3mm solid #cfdcf6; }
+  #slipA4 .a4-stat span { display: block; font-size: 9pt; color: #4a5d80; }
+  #slipA4 .a4-stat b { font-size: 18pt; font-weight: 800; }
+  #slipA4 .a4-rinci { width: 100%; border-collapse: collapse; font-size: 10.5pt; }
+  #slipA4 .a4-rinci th { text-align: left; padding: 2.5mm 3mm; background: #0b1f4b !important; color: #fff; font-size: 9pt; letter-spacing: .04em; }
+  #slipA4 .a4-rinci th:last-child, #slipA4 .a4-rinci td:last-child { text-align: right; white-space: nowrap; }
+  #slipA4 .a4-rinci td { padding: 3mm; border-bottom: .3mm solid #dde5f2; vertical-align: top; }
+  #slipA4 .a4-rinci td small { display: block; color: #5b6b88; font-size: 8.5pt; margin-top: .6mm; }
+  #slipA4 .a4-rinci td:last-child { font-weight: 700; }
+  #slipA4 .a4-rinci tr.min td:last-child { color: #b4232f; }
+  #slipA4 .a4-tot { display: flex; justify-content: space-between; align-items: center; margin-top: 4mm; padding: 4.5mm 5mm; border-radius: 3mm; background: #e3f5ea !important; border: .4mm solid #8fd3ab; color: #085041; }
+  #slipA4 .a4-tot span { font-weight: 800; font-size: 12pt; }
+  #slipA4 .a4-tot b { font-size: 20pt; font-weight: 800; }
+  #slipA4 .a4-cat { margin: 4mm 0 0; font-size: 8.5pt; color: #5b6b88; }
+  #slipA4 .a4-ttd { display: grid; grid-template-columns: 1fr 1fr; gap: 20mm; margin-top: 16mm; text-align: center; font-size: 10pt; break-inside: avoid; }
+  #slipA4 .a4-ttd span { display: block; color: #4a5d80; }
+  #slipA4 .a4-ttd i { display: block; height: 18mm; border-bottom: .3mm solid #0b1f4b; margin: 0 8mm 2mm; }
+}
 </style>
 </head><body>
 
@@ -10230,8 +10355,9 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
   try { $('cariQ').setAttribute('placeholder', 'Cari nama + seri, atau no faktur (SRV-051226007)'); } catch (e) {}
 
   /* ============ KRA standalone v1.4 (9 Des 2026): tampilan baru ============ */
-  var KRA_VERSI = 'v1.5.7';
+  var KRA_VERSI = 'v1.5.8';
   var KRA_LOG = [
+    { v: 'v1.5.8', tgl: '20 Des 2026', isi: ['Kotak Kroscek harian dan Slip fee memakai tampilan baru (kotak angka, tabel nota, struk fee yang bisa dibuka untuk cara hitung)', 'Cetak / simpan PDF slip fee: satu lembar A4 berwarna yang rapi (kop, info teknisi & periode, rincian, total, kolom tanda tangan)'] },
     { v: 'v1.5.7', tgl: '20 Des 2026', isi: ['Salin slip memakai format WhatsApp: judul tebal, periode miring, rincian berbutir, total fee tebal-miring'] },
     { v: 'v1.5.6', tgl: '20 Des 2026', isi: ['Rekap Bulanan: tanggal tab bulan lalu di file LAP SERVIS (mis. "30 NOV" di file Desember) kembali ikut periode, jadi unit yang diambil di tanggal itu terhitung (rusak sejak v1.5.3)', 'Rekap Bulanan: setiap tab dibuka dan tombol Refresh ditekan, dashboard meminta LAP SERVIS dibaca ulang; skrip sheet v6.3 juga membaca otomatis ±1–3 menit setelah admin menyimpan file (dulu bisa sampai 75 menit)', 'Kroscek menampilkan kapan file LAP SERVIS terakhir disimpan admin dan kapan dibaca', 'Rekap Harian: kotak Kroscek SID ↔ LAP SERVIS per tanggal (nota beda status, belum diinput, tanggal tidak wajar) + tombol salin teks untuk admin', 'Rekap Bulanan: Slip fee (unit dibayar, jasa, admin, fee part, total) dengan tombol salin dan cetak / simpan PDF'] },
     { v: 'v1.5.5', tgl: '19 Des 2026', isi: ['Edit SID › Srv. jadi (jasa): tiap jasa di nota tampil sebagai kartu; nominalnya bisa diubah atau jasanya dihapus (butuh program PC toko KRA-3.0)', 'Edit SID › bagian baru No. HP: ganti nomor telepon pelanggan yang salah tulis di nota SID', 'Pelanggan dengan nama sama dan beberapa unit: kartu sheet dan nota SID dipasangkan menurut seri dan keluhan, bukan urutan; Edit SID membuka nota yang benar', 'Seri di sheet hanya diganti otomatis bila tepat satu baris cocok', 'Cari: Esc atau tombol × langsung mengosongkan pencarian tanpa membuka jendela cari lagi', 'Kartu jasa dirapikan: nama jasa lebar penuh, nominal dan tombol Hapus sejajar di kanan (di HP pindah ke baris bawah)'] },
@@ -12761,16 +12887,20 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
     var t = RH.tek, iso = RH.iso; if (!t || !iso) { box.hidden = true; return; }
     box.hidden = false;
     var K = ksHitung(t, iso), b = rbLapBaca(iso.slice(0, 7));
-    var judul = '<div class="ks-h"><h3 id="ksJudul">Kroscek ' + esc(sidTgl(iso)) + ' · SID ↔ LAP SERVIS</h3>';
-    if (!K) { box.innerHTML = judul + '</div><p class="save-st">Menunggu data SID dan rincian LAP SERVIS…</p>'; return; }
-    var n = K.masalah.length, cocok = K.lap.length - K.masalah.filter(function (m) { return /di SID masih|teknisinya|tidak ada|T:/.test(m.ket); }).length;
-    judul += '<span class="chip ' + (n ? 'warn' : 'ok') + '">' + (n ? n + ' perlu dicek' : 'semua cocok') + '</span></div>';
-    var info = '<p class="save-st">' + K.sid.length + ' unit diambil di SID · ' + K.lap.length + ' baris di LAP SERVIS' + (b ? ' · LAP dibaca ' + sidTgl(b.iso) + ' ' + b.jam : '') + '. Selisih nominal part tidak dihitung (part seperti SSD/RAM dicetak dari aplikasi lain).</p>';
-    if (!K.lap.length && iso === tglLokal()) info += '<p class="save-st">Tab ' + (+iso.slice(8)) + ' di LAP SERVIS belum ada isinya atau belum terbaca.</p>';
-    var daftar = n ? '<ul class="ks-l">' + K.masalah.map(function (m) { return '<li class="' + (m.aneh ? 'aneh' : '') + '"><b><span class="mono">' + esc(m.kode) + '</span> ' + esc(m.nama) + '</b><span>' + esc(m.ket) + '</span></li>'; }).join('') + '</ul>' : '<p class="ks-ok">Nota diambil hari ini di SID dan LAP SERVIS sama.</p>';
+    var kepala = function (chip) { return '<div class="panel-h ks-kepala"><div><div class="eyebrow">Nota diambil hari itu · dicocokkan per nomor nota</div><h3 id="ksJudul">Kroscek ' + esc(sidTgl(iso)) + ' · SID ↔ LAP SERVIS</h3></div>' + (chip || '') + '</div>'; };
+    if (!K) { box.innerHTML = kepala('') + '<div class="ks-isi"><p class="save-st">Menunggu data SID dan rincian LAP SERVIS…</p></div>'; return; }
+    var n = K.masalah.length;
+    var chip = '<span class="chip ' + (n ? 'warn' : 'ok') + '">' + (n ? n + ' perlu dicek' : 'semua cocok') + '</span>';
+    var kotak = function (lbl, nilai, kelas) { return '<div class="ks-f' + (kelas ? ' ' + kelas : '') + '"><span class="ks-lbl">' + lbl + '</span><div class="ks-box">' + nilai + '</div></div>'; };
+    var stat = '<div class="ks-stat">' + kotak('Unit diambil di SID', K.sid.length) + kotak('Baris di LAP SERVIS', K.lap.length) + kotak('Perlu dicek', n, n ? 'warn' : 'ok') + kotak('LAP dibaca', b ? esc(sidTgl(b.iso)) + ' ' + esc(b.jam) : '–') + '</div>';
+    var info = '<p class="save-st ks-cat">Selisih nominal part tidak dihitung (part seperti SSD/RAM dicetak dari aplikasi lain).' + (!K.lap.length && iso === tglLokal() ? ' Tab ' + (+iso.slice(8)) + ' di LAP SERVIS belum ada isinya atau belum terbaca.' : '') + '</p>';
+    var daftar = n ? '<div class="ks-tabel" role="list"><div class="ks-baris ks-judul" aria-hidden="true"><span>No. nota</span><span>Nama / unit</span><span>Keterangan</span></div>' + K.masalah.map(function (m, i) {
+      return '<div class="ks-baris' + (m.aneh ? ' aneh' : '') + '" role="listitem">' + kotak('No. nota', '<span class="mono">' + esc(m.kode) + '</span>', 'kode') + kotak('Nama / unit', esc(m.nama || '-'), 'nama') + kotak('Keterangan', esc(m.ket), 'ket') + '</div>';
+    }).join('') + '</div>' : '<div class="ks-box ks-ok">Nota diambil hari ini di SID dan LAP SERVIS sama.</div>';
     var teks = 'Kroscek ' + nmTek(t) + ' ' + rhTglPanjang(iso) + ' (SID ↔ LAP SERVIS):\n' + K.masalah.map(function (m, i) { return (i + 1) + '. ' + m.kode + ' ' + m.nama + ': ' + m.ket; }).join('\n') + '\nMohon dicek ya, terima kasih.';
-    box.innerHTML = judul + info + daftar + (n ? '<div class="ks-aksi"><button type="button" class="btn" id="ksSalin">Salin teks untuk admin</button></div>' : '');
-    if (n) $('ksSalin').addEventListener('click', function () { ksSalin(this, teks); });
+    var salin = n ? '<div class="ks-f ks-pesan"><span class="ks-lbl">Teks untuk admin</span><textarea id="ksTeks" rows="' + Math.min(10, n + 3) + '" readonly spellcheck="false" aria-label="Teks kroscek untuk admin"></textarea><div class="ks-aksi"><button type="button" class="btn primary" id="ksSalin">Salin teks untuk admin</button></div></div>' : '';
+    box.innerHTML = kepala(chip) + '<div class="ks-isi">' + stat + info + daftar + salin + '</div>';
+    if (n) { $('ksTeks').value = teks; $('ksSalin').addEventListener('click', function () { ksSalin(this, teks); }); }
   }
   var _rhRender156 = rhRender;
   rhRender = function () { var r = _rhRender156.apply(this, arguments); try { ksRender(); } catch (e) { console.error(e); } return r; };
@@ -12793,14 +12923,50 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
     var per = P ? sidTgl(P.awal) + '/' + P.awal.slice(2, 4) + ' – ' + sidTgl(P.akhir) + '/' + P.akhir.slice(2, 4) : BLN_NAMA[state.rb.bln].toLowerCase();
     var nmB = BLN_NAMA[state.rb.bln].charAt(0) + BLN_NAMA[state.rb.bln].slice(1).toLowerCase() + ' ' + bln.slice(0, 4);
     var baris = [['Jasa ' + f(H.jasa) + ' × ' + FEE_JASA[t] + '%', f(H.hasil)], ['Admin ' + u + ' unit × ' + f(ADMIN_UNIT), '−' + f(H.admin)], ['Fee part ' + String(FEE_PART).replace('.', ',') + '% × ' + f(H.part), f(H.feePart)]];
-    box.innerHTML = '<div class="ks-h"><h3 id="slipJudul">Slip fee · ' + esc(nmB) + '</h3>' + cocok + '</div><p class="save-st">' + esc(nmTek(t)) + ' · periode ' + esc(per) + '</p>' +
-      '<div class="slip-m"><div><span>Unit dibayar</span><b>' + u + '</b></div><div><span>Retur</span><b>' + rk.retur.length + '</b></div><div><span>Cancel</span><b>' + (rk.cancelUser.length + rk.cancelTek.length) + '</b></div></div>' +
-      '<table class="slip-t">' + baris.map(function (x) { return '<tr><td>' + esc(x[0]) + '</td><td>' + esc(x[1]) + '</td></tr>'; }).join('') + '<tr class="tot"><td>Total fee</td><td>' + f(H.total) + '</td></tr></table>' +
-      (R.nSelisih ? '<p class="save-st">Angka slip memakai data dashboard; lihat Kroscek di atas untuk butir yang belum sama dengan LAP SERVIS.</p>' : '') +
-      '<div class="ks-aksi"><button type="button" class="btn" id="slipSalin">Salin slip</button><button type="button" class="btn" id="slipCetak">Cetak / simpan PDF</button></div>';
-    var teks = '*SLIP FEE ' + nmTek(t).toUpperCase() + ' · ' + nmB + '*\n_Periode ' + per + '_\n\n- Unit dibayar: ' + u + ' · Retur: ' + rk.retur.length + ' · Cancel: ' + (rk.cancelUser.length + rk.cancelTek.length) + '\n' + baris.map(function (x) { return '- ' + x[0] + ': ' + x[1]; }).join('\n') + '\n\nTotal Fee Yang Diperoleh : *_' + (H.total < 0 ? '−' : '') + 'Rp ' + v2Rp(Math.abs(H.total)) + '_*';
-    $('slipSalin').addEventListener('click', function () { ksSalin(this, teks); });
-    $('slipCetak').addEventListener('click', function () { document.body.classList.add('cetak-slip'); var lepas = function () { document.body.classList.remove('cetak-slip'); window.removeEventListener('afterprint', lepas); }; window.addEventListener('afterprint', lepas); try { window.print(); } catch (e) {} setTimeout(lepas, 4000); });
+    var nCancel = rk.cancelUser.length + rk.cancelTek.length;
+    var rinci = [
+      ['+', 'Fee jasa', f(H.jasa) + ' × ' + FEE_JASA[t] + '%', f(H.hasil), '', 'Total jasa servis periode ini ' + f(H.jasa) + ', diambil ' + FEE_JASA[t] + '% sebagai fee teknisi.'],
+      ['−', 'Potongan admin', u + ' unit × ' + f(ADMIN_UNIT), '−' + f(H.admin), 'min', 'Setiap unit yang dibayar dipotong biaya admin ' + f(ADMIN_UNIT) + '. ' + u + ' unit × ' + f(ADMIN_UNIT) + ' = ' + f(H.admin) + '.'],
+      ['+', 'Fee part', String(FEE_PART).replace('.', ',') + '% × ' + f(H.part), f(H.feePart), '', 'Bonus ' + String(FEE_PART).replace('.', ',') + '% dari total nilai part ' + f(H.part) + '.']
+    ];
+    var IC = {
+      salin: '<svg class="ic-main" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+      cetak: '<svg class="ic-main" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><rect x="2" y="9" width="20" height="9" rx="2"/><path d="M6 14h12v8H6z"/></svg>',
+      ok: '<svg class="ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+    };
+    box.innerHTML = '<div class="panel-h ks-kepala"><div><div class="eyebrow">Rincian fee teknisi · dari data dashboard</div><h3 id="slipJudul">Slip fee · ' + esc(nmB) + '</h3></div>' + cocok + '</div>' +
+      '<div class="ks-isi">' +
+      '<div class="slip-sub"><span>Teknisi <b>' + esc(nmTek(t)) + '</b></span><span>Periode <b>' + esc(per) + '</b></span></div>' +
+      '<div class="slip-sub"><span class="slip-pill"><b>' + u + '</b> unit dibayar</span><span class="slip-pill"><b>' + rk.retur.length + '</b> retur</span><span class="slip-pill"><b>' + nCancel + '</b> cancel</span></div>' +
+      '<div class="slip-struk">' + rinci.map(function (x) {
+        return '<details class="slip-r ' + x[4] + '"><summary><span class="slip-ic" aria-hidden="true">' + x[0] + '</span><span class="slip-nm"><b>' + esc(x[1]) + '</b><small>' + esc(x[2]) + '</small></span><span class="slip-amt">' + esc(x[3]) + '</span></summary><p class="slip-why">' + esc(x[5]) + '</p></details>';
+      }).join('') +
+      '<div class="slip-tot"><span>Total fee diterima</span><b id="slipTotal">' + esc(f(H.total)) + '</b></div></div>' +
+      (R.nSelisih ? '<p class="save-st ks-cat">Angka slip memakai data dashboard; lihat Kroscek untuk butir yang belum sama dengan LAP SERVIS.</p>' : '') +
+      '<div class="ks-aksi"><button type="button" class="btn primary slip-btn" id="slipSalin">' + IC.salin + IC.ok + '<span>Salin slip</span></button><button type="button" class="btn slip-btn" id="slipCetak">' + IC.cetak + '<span>Cetak / simpan PDF</span></button></div></div>';
+    var teks = '*SLIP FEE ' + nmTek(t).toUpperCase() + ' · ' + nmB + '*\n_Periode ' + per + '_\n\n- Unit dibayar: ' + u + ' · Retur: ' + rk.retur.length + ' · Cancel: ' + nCancel + '\n' + baris.map(function (x) { return '- ' + x[0] + ': ' + x[1]; }).join('\n') + '\n\nTotal Fee Yang Diperoleh : *_' + (H.total < 0 ? '−' : '') + 'Rp ' + v2Rp(Math.abs(H.total)) + '_*';
+    var riak = function (btn, ev) { var r = btn.getBoundingClientRect(), d = Math.max(r.width, r.height), sp = document.createElement('span'); sp.className = 'slip-ripple'; sp.style.width = sp.style.height = d + 'px'; sp.style.left = ((ev && ev.clientX ? ev.clientX - r.left : r.width / 2) - d / 2) + 'px'; sp.style.top = ((ev && ev.clientY ? ev.clientY - r.top : r.height / 2) - d / 2) + 'px'; btn.appendChild(sp); setTimeout(function () { sp.remove(); }, 600); };
+    $('slipSalin').addEventListener('click', function (ev) {
+      var btn = this, lbl = btn.querySelector('span'); riak(btn, ev);
+      var ok = function () { btn.classList.add('done'); lbl.textContent = 'Tersalin'; toast('Slip fee tersalin'); clearTimeout(btn._t); btn._t = setTimeout(function () { btn.classList.remove('done'); lbl.textContent = 'Salin slip'; }, 1800); };
+      try { navigator.clipboard.writeText(teks).then(ok, function () { window.prompt('Salin teks ini:', teks); }); } catch (e) { window.prompt('Salin teks ini:', teks); }
+    });
+    $('slipCetak').addEventListener('click', function (ev) {
+      var btn = this; riak(btn, ev); btn.classList.remove('goyang'); void btn.offsetWidth; btn.classList.add('goyang');
+      setTimeout(function () {
+        var a4 = $('slipA4'); if (!a4) { a4 = document.createElement('div'); a4.id = 'slipA4'; a4.setAttribute('aria-hidden', 'true'); document.body.appendChild(a4); }
+        var kini = new Date(), jamC = sidTgl(msIso(kini)) + '/' + String(kini.getFullYear()) + ' ' + lapPad(kini.getHours()) + ':' + lapPad(kini.getMinutes());
+        var stLap = R.lap && R.lap.tek ? (R.nSelisih ? R.nSelisih + ' butir belum sama dengan LAP SERVIS' : 'Cocok dengan LAP SERVIS') : 'LAP SERVIS belum terbaca';
+        a4.innerHTML = '<div class="a4-kop"><div><div class="a4-toko">INTERNASIONAL KOMPUTER · KARANGANYAR</div><h1>Slip Fee Teknisi</h1><div class="a4-bln">' + esc(nmB) + '</div></div><div class="a4-badge ' + (R.lap && R.lap.tek && !R.nSelisih ? 'ok' : 'warn') + '">' + esc(stLap) + '</div></div>' +
+          '<table class="a4-info"><tr><td>Teknisi</td><td><b>' + esc(nmTek(t)) + '</b></td><td>Periode</td><td><b>' + esc(per) + '</b></td></tr><tr><td>Fee jasa</td><td><b>' + FEE_JASA[t] + '%</b></td><td>Dicetak</td><td><b>' + esc(jamC) + '</b></td></tr></table>' +
+          '<div class="a4-stat"><div><span>Unit dibayar</span><b>' + u + '</b></div><div><span>Retur</span><b>' + rk.retur.length + '</b></div><div><span>Cancel</span><b>' + nCancel + '</b></div></div>' +
+          '<table class="a4-rinci"><thead><tr><th>Rincian</th><th>Cara hitung</th><th>Jumlah</th></tr></thead><tbody>' + rinci.map(function (x) { return '<tr class="' + x[4] + '"><td><b>' + esc(x[1]) + '</b><small>' + esc(x[5]) + '</small></td><td>' + esc(x[2]) + '</td><td>' + esc(x[3]) + '</td></tr>'; }).join('') + '</tbody></table>' +
+          '<div class="a4-tot"><span>Total fee diterima</span><b>' + esc(f(H.total)) + '</b></div>' +
+          '<p class="a4-cat">Angka memakai data dashboard teknisi (Daftar Service Jadi dan Data Perolehan) dan dikroscek ke LAP SERVIS. ' + esc(stLap) + '.</p>' +
+          '<div class="a4-ttd"><div><span>Teknisi</span><i></i><b>' + esc(nmTek(t)) + '</b></div><div><span>Mengetahui</span><i></i><b>Manager</b></div></div>';
+        document.body.classList.add('cetak-slip'); var lepas = function () { document.body.classList.remove('cetak-slip'); window.removeEventListener('afterprint', lepas); }; window.addEventListener('afterprint', lepas); try { window.print(); } catch (e) {} setTimeout(lepas, 4000);
+      }, 350);
+    });
   }
 
   (function pulihkan() {

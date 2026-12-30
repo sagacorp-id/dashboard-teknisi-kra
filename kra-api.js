@@ -172,6 +172,21 @@
   var AKSES = {}, NAMA = {};
   (function () { var inf = info(), skr = Date.now(), t = token(); Object.keys(inf).forEach(function (k) { if (inf[k] && inf[k].exp > skr) { AKSES[k] = inf[k].peran; NAMA[k] = inf[k].nama; } else delete inf[k]; }); simpanInfo(inf);
     if (t && !AKSES[t]) { try { localStorage.removeItem(SESI_KEY); sessionStorage.removeItem(SESI_KEY); } catch (e) {} } })();
+  /* FU Teknisi (folder fu/): kode akses dashboard = PIN FU, jadi sesi FU dibuat sekalian saat login. PIN tetap diperiksa server FU. */
+  window.KRA_FU_API = 'https://script.google.com/macros/s/AKfycbyvkm798JC-NozoODjmtWOng7Kt9PC2-FXgDNlLrk6DqV0yDq9YzmEt-ywWxqzDHuPO/exec';
+  var FU_KODE = { GILANG: 'SG', FUAD: 'FU', RYAN: 'RY' };
+  var fuUrut = 0;
+  function fuMasuk(peran, pin) {
+    var urut = ++fuUrut;
+    var kode = FU_KODE[peran]; if (!kode || !window.KRA_FU_API) return null;
+    var batas = new Promise(function (ok) { setTimeout(ok, 8000); });
+    var kerja = fetch(window.KRA_FU_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'masuk', arg: { kode: kode, pin: String(pin).trim() }, token: null }) })
+      .then(function (r) { return r.json(); }).then(function (j) {
+        if (!j || !j.ok || !j.data || !j.data.token || urut !== fuUrut) return;
+        localStorage.setItem('ikk-sesi', JSON.stringify({ kode: j.data.kode, token: j.data.token, exp: j.data.exp })); localStorage.setItem('kraFuOto', kode);
+      }).catch(function () {});
+    return Promise.race([kerja, batas]);
+  }
   window.KRA = {
     standalone: true,
     aksesAwal: function () { return AKSES; },
@@ -182,6 +197,7 @@
         if (!r.peran) return null;
         AKSES[r.token] = r.peran; NAMA[r.token] = r.nama || r.peran;
         var inf = info(); inf[r.token] = { peran: r.peran, nama: r.nama || r.peran, exp: r.exp }; simpanInfo(inf);
+        window.KRA.fuSiap = fuMasuk(r.peran, kode);
         return r.token;
       });
     },
@@ -189,7 +205,10 @@
     aiInfo: function () { return sesiKirim({ aksi: 'aiInfo' }); },
     aiAtur: function (o) { return sesiKirim({ aksi: 'aiAtur', urutan: o && o.urutan, kunci: o && o.kunci, model: o && o.model }); },
     aiTes: function (k) { return sesiKirim({ aksi: 'aiTes', penyedia: k }); },
+    stokMasuk: function () { return sesiKirim({ aksi: 'stokMasuk' }); },
+    stokAtur: function (sandi) { return sesiKirim({ aksi: 'stokAtur', sandi: sandi || '' }); },
     keluar: function () {
+      fuUrut++;
       var t = token(); if (!t) return;
       var inf = info(); delete inf[t]; simpanInfo(inf); delete AKSES[t];
       kirim({ aksi: 'keluar', token: t }).catch(function () {});

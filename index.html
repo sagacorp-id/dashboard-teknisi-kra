@@ -2,13 +2,13 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI Asisten Teknisi Karanganyar</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.5.9">
+<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.6.1">
 <link rel="icon" type="image/png" sizes="32x32" href="ikon/ikon-32.png">
 <link rel="apple-touch-icon" href="ikon/ikon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Teknisi KRA">
 <script src="config.js"></script>
-<script src="kra-api.js?v=159"></script>
+<script src="kra-api.js?v=161"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -2958,6 +2958,42 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
 :root[data-theme="dark"] .ru-s.akhir { background: rgba(34,197,94,.12); color: #6ee7a0; border-color: rgba(34,197,94,.35); }
 :root[data-theme="dark"] .ru-g { border-color: rgba(255,255,255,.12); }
 :root[data-theme="dark"] .rb-lama { color: #ffb48a; }
+
+/* v1.6.0 pencarian */
+html.ck-on .modal { z-index: 150; }
+html.ck-on .sq-opsi { z-index: 30; }
+.ck-esc-m { display: none; }
+.cx-h { margin: 4px 2px 8px; font: 700 13px var(--f-body); color: #0b2547; display: flex; align-items: center; gap: 8px; }
+.cx-h span { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: rgba(11,37,71,.08); }
+* + .cx-h { margin-top: 18px; }
+.ck .cx-akt { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+.ck .cx-akt .pd-k { background: rgba(11,37,71,.03); border: 1px solid rgba(11,37,71,.1); box-shadow: none; transform: none; padding: 12px 14px; }
+.ck .cx-akt .ed-aksi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.ck .cx-akt .ed-aksi .sl-btn { width: 100%; min-height: 36px; margin: 0; padding: 0 6px; border-radius: 10px; justify-content: center; text-align: center; white-space: nowrap; font-size: 13px; }
+.cx-l { border: 1px solid rgba(11,37,71,.1); border-radius: 14px; overflow: hidden; }
+.cx-s { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; padding: 10px 14px; color: #0b2547; }
+.cx-s + .cx-s { border-top: 1px solid rgba(11,37,71,.08); }
+.cx-s1 { min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; font-size: 13.5px; } .cx-s1 span { color: #3d5370; }
+.cx-s2 { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; } .cx-rp { font-size: 13px; font-variant-numeric: tabular-nums; }
+.cx-s3 { grid-column: 1 / -1; font-size: 12.5px; color: #3d5370; overflow-wrap: anywhere; }
+.cx-k { margin: 12px 2px 2px; font-size: 12px; color: #3d5370; }
+.kf-lbl { display: flex !important; align-items: center; justify-content: space-between; gap: 8px; }
+.kf-kini { flex: none; min-height: 26px; margin: -5px 0; padding: 0 10px; border: 0; border-radius: 999px; background: rgba(21,87,176,.12); color: #1557b0; font: 600 12px var(--f-body); cursor: pointer; }
+.kf-isi { animation: kfIsi .7s ease-out; } @keyframes kfIsi { from { background-color: rgba(24,138,74,.35); } }
+.chip.pj { background: #ece5fb; color: #5b2ea6; white-space: nowrap; }
+:root[data-theme="dark"] .chip.pj { background: rgba(178,146,255,.18); color: #cdb8ff; }
+:root[data-theme="dark"] .kf-kini { background: rgba(106,174,255,.18); color: #a9d0ff; }
+:root[data-theme="dark"] .cx-h, :root[data-theme="dark"] .cx-s { color: #e7eef8; } :root[data-theme="dark"] .cx-h span { background: rgba(255,255,255,.1); }
+:root[data-theme="dark"] .cx-s1 span, :root[data-theme="dark"] .cx-s3, :root[data-theme="dark"] .cx-k { color: #b7c4d3; }
+:root[data-theme="dark"] .cx-l, :root[data-theme="dark"] .ck .cx-akt .pd-k { border-color: rgba(255,255,255,.12); } :root[data-theme="dark"] .cx-s + .cx-s { border-top-color: rgba(255,255,255,.08); } :root[data-theme="dark"] .ck .cx-akt .pd-k { background: rgba(255,255,255,.05); }
+@media (max-width: 600px) {
+  .ck { padding: 10px 10px 0; } .ck-kartu { width: 100%; height: auto; max-height: 74dvh; border-radius: 18px; }
+  .ck-bar { padding: 8px 8px 8px 14px; } .ck-hasil { padding: 10px; min-height: 90px; } .ck-kaki { display: none; }
+  .ck-esc { height: 40px; padding: 0 14px; border-radius: 11px; font-size: 13.5px; } .ck-esc-d { display: none; } .ck-esc-m { display: inline; }
+  .ck .cx-akt { grid-template-columns: minmax(0, 1fr); } .ck .cx-akt .ed-aksi .sl-btn { min-height: 44px; }
+  .cx-s { grid-template-columns: minmax(0, 1fr); } .cx-s2 { justify-content: flex-start; }
+  .kf-kini { min-height: 34px; padding: 0 14px; }
+}
 </style>
 </head><body>
 
@@ -4564,7 +4600,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
   function sidTek(x) {
     if (TABS.indexOf(x.tab) >= 0) return hsDot(x.tab);
     if (x.tab === 'BELUM DIBAGI') return '<span class="chip warn">Belum dibagi</span>';
-    return '<span class="save-st">' + esc(x.tekSid || 'Lainnya') + '</span>';
+    return '<span class="save-st">' + esc(tekNama(x) || 'Lainnya') + '</span>';
   }
   function sidJenisChip(x) {
     return (!jualAktif() && x.jenis === 'DITUNGGU' ? '<span class="chip acc">Ditunggu</span>' : '<span class="chip">Ditinggal</span>') +
@@ -6193,7 +6229,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
     var hr = pdHariToko(x);
     return '<div class="pd-k"><div class="pd-k1"><b>' + esc(x.nama || '—') + '</b>' + pdStatusSid(x) + '</div>' +
       '<div class="pd-k2">' + esc(x.unit || '—') + '</div>' +
-      '<div class="pd-k3"><span class="mono">' + esc(x.kode) + '</span> · masuk ' + esc(sidTgl(x.tgl)) + (x.diToko && hr != null ? ' · ' + hr + ' hr di toko' : '') + (denganTek ? ' · ' + esc(x.tab === 'LAIN' ? (x.tekSid || 'belum dibagi') : x.tab) : '') + '</div>' +
+      '<div class="pd-k3"><span class="mono">' + esc(x.kode) + '</span> · masuk ' + esc(sidTgl(x.tgl)) + (x.diToko && hr != null ? ' · ' + hr + ' hr di toko' : '') + (denganTek ? ' · ' + esc(x.tab === 'LAIN' ? (tekNama(x) || 'belum dibagi') : x.tab) : '') + '</div>' +
       (x.keluhan ? '<div class="pd-k4">' + esc(x.keluhan) + '</div>' : '') + (x.telp ? '<span class="ms-kecil">' + sidWa(x.telp) + '</span>' : '') + '</div>';
   }
   function pdKosong(teks) { return '<div class="pd-k pd-kosong">' + teks + '</div>'; }
@@ -6638,7 +6674,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
     var hr = pdHariToko(x);
     return '<div class="pd-k"><div class="pd-k1"><b>' + esc(x.nama || '—') + '</b>' + pdStatusSid(x) + '</div>' +
       '<div class="pd-k2">' + esc(x.unit || '—') + '</div>' +
-      '<div class="pd-k3"><span class="mono">' + esc(x.kode) + '</span> · masuk ' + esc(sidTgl(x.tgl)) + (x.diToko && hr != null ? ' · ' + hr + ' hr di toko' : '') + (denganTek ? ' · ' + esc(x.tab === 'LAIN' ? (x.tekSid || 'belum dibagi') : x.tab) : '') + '</div>' +
+      '<div class="pd-k3"><span class="mono">' + esc(x.kode) + '</span> · masuk ' + esc(sidTgl(x.tgl)) + (x.diToko && hr != null ? ' · ' + hr + ' hr di toko' : '') + (denganTek ? ' · ' + esc(x.tab === 'LAIN' ? (tekNama(x) || 'belum dibagi') : x.tab) : '') + '</div>' +
       (x.keluhan ? '<div class="pd-k4">' + esc(x.keluhan) + '</div>' : '') + pdBiaya(x) + (x.telp ? '<span class="ms-kecil">' + sidWa(x.telp) + '</span>' : '') + '</div>';
   };
 
@@ -6892,7 +6928,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
     var biaya = function (x) { return x.jumlah || ((x.jasa || 0) + (x.part || 0)); }, tampil = rows.slice(0, 120), total = tampil.reduce(function (a, x) { return a + biaya(x); }, 0);
     b.innerHTML = rows.length ? tampil.map(function (x) {
       var hr = pdHariToko(x), cls = hr == null ? '' : hr >= 14 ? 'bad' : hr >= 7 ? 'warn' : '', by = biaya(x);
-      return '<tr><td class="mono">' + esc(x.kode) + (tek === 'SEMUA' ? '<span class="ms-kecil">' + esc(x.tab === 'LAIN' ? (x.tekSid || 'belum dibagi') : x.tab) + '</span>' : '') + '</td><td class="mono">' + esc(sidTgl(x.tgl)) + '</td><td class="nm">' + esc(x.nama) + (x.telp ? '<span class="ms-kecil">' + sidWa(x.telp) + '</span>' : '') + '</td><td>' + esc(x.unit) + '</td><td class="kel">' + esc(x.keluhan) + '</td><td class="ms-rp">' + (by ? 'Rp' + v2Rp(by) + (x.jasa || x.part ? '<span class="ms-kecil">' + (x.jasa ? 'jasa ' + v2Rp(x.jasa) : '') + (x.jasa && x.part ? ' · ' : '') + (x.part ? 'part ' + v2Rp(x.part) : '') + '</span>' : '') : '<span class="ms-kecil">belum diisi</span>') + '</td><td>' + pdStatusSid(x) + '</td><td class="age ' + cls + '">' + (x.diToko ? (hr == null ? '—' : hr + ' hr') : '—') + '</td></tr>';
+      return '<tr><td class="mono">' + esc(x.kode) + (tek === 'SEMUA' ? '<span class="ms-kecil">' + esc(x.tab === 'LAIN' ? (tekNama(x) || 'belum dibagi') : x.tab) + '</span>' : '') + '</td><td class="mono">' + esc(sidTgl(x.tgl)) + '</td><td class="nm">' + esc(x.nama) + (x.telp ? '<span class="ms-kecil">' + sidWa(x.telp) + '</span>' : '') + '</td><td>' + esc(x.unit) + '</td><td class="kel">' + esc(x.keluhan) + '</td><td class="ms-rp">' + (by ? 'Rp' + v2Rp(by) + (x.jasa || x.part ? '<span class="ms-kecil">' + (x.jasa ? 'jasa ' + v2Rp(x.jasa) : '') + (x.jasa && x.part ? ' · ' : '') + (x.part ? 'part ' + v2Rp(x.part) : '') + '</span>' : '') : '<span class="ms-kecil">belum diisi</span>') + '</td><td>' + pdStatusSid(x) + '</td><td class="age ' + cls + '">' + (x.diToko ? (hr == null ? '—' : hr + ' hr') : '—') + '</td></tr>';
     }).join('') + (rows.length > 120 ? '<tr><td colspan="8" class="empty">…dan ' + (rows.length - 120) + ' nota lain.</td></tr>' : '') + (total ? '<tr class="pd-tot"><td colspan="5">Total biaya ' + tampil.length + ' nota yang tampil</td><td class="ms-rp"><b>Rp' + v2Rp(total) + '</b></td><td colspan="2"></td></tr>' : '') :
       '<tr><td colspan="8" class="empty">' + (mode === 'sheet' ? 'Belum ada nota SID yang cocok dengan pendingan di sheet.' : 'Tidak ada nota servis yang masih di toko dalam ' + SID_HARI + ' hari terakhir.') + '</td></tr>';
   };
@@ -8376,7 +8412,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
     if (a === 'TEKNISI') f = '<label><span>Teknisi baru</span><select data-sqf="tek"><option value="">— pilih —</option>' + TABS.filter(function (t) { return t !== String(x.tekSid || '').toUpperCase(); }).map(function (t) { return '<option value="' + t + '"' + (t === x.tab && x.tab !== String(x.tekSid || '').toUpperCase() ? ' selected' : '') + '>' + esc(nmTek(t)) + '</option>'; }).join('') + '</select></label>';
     if (a === 'JASA') {
       f = (x.jasa > 0 ? '<label class="lebar"><span>Jasa yang sudah ada di SID (Rp) <small>ubah angkanya hanya bila nota punya satu baris jasa</small></span><input type="text" inputmode="numeric" data-sqf="ubah" value="' + sqTitik(x.jasa) + '" autocomplete="off"></label>' : '') +
-        '<div class="lebar sq-jl"><span class="sq-lbl">' + (x.jasa > 0 ? 'Tambah jasa' : 'Jasa') + ' <small>satu baris per jasa, bisa beberapa sekaligus</small></span><div id="sqBrs">' + sqBrsHtml() + '</div>' +
+        '<div class="lebar sq-jl"><span class="sq-lbl">' + (x.jasa > 0 ? 'Tambah jasa' : 'Jasa') + ' <small>bisa beberapa sekaligus; nominal boleh kosong (gratis) bila jasa lain ada nominalnya</small></span><div id="sqBrs">' + sqBrsHtml() + '</div>' +
         '<button type="button" class="sq-plus" id="sqTambahBrs">+ Tambah jasa</button></div>' +
         '<label><span>Diskon (Rp)</span><input type="text" inputmode="numeric" data-sqf="diskon" value="' + sqTitik(sqDiskon(x) || 0) + '" autocomplete="off"></label>' +
         '<div class="sq-tot" id="sqTot"></div>';
@@ -8495,7 +8531,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
       for (var bi = 0; bi < brs.length; bi++) {
         var r = brs[bi];
         if (!r.item) return { error: 'Baris jasa ' + r.no + ': pilih item jasa dari daftar' + (r.ketik ? ' (ketikan "' + r.ketik.slice(0, 20) + '" belum dipilih).' : '.') };
-        if (r.nom == null || r.nom <= 0) return { error: 'Baris jasa ' + r.no + ' (' + r.nama + '): isi nominalnya.' };
+        if (!r.gratis && (r.nom == null || r.nom <= 0)) return { error: 'Baris jasa ' + r.no + ' (' + r.nama + '): isi nominalnya.' };
         if (r.nom > 20000000) return { error: 'Baris jasa ' + r.no + ': nominal terlalu besar. Cek lagi angkanya.' };
         if (pakai[r.item]) return { error: 'Item jasa ' + r.nama + ' dipilih dua kali.' };
         pakai[r.item] = 1;
@@ -8507,7 +8543,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
       if (jml < 0) return { error: 'Diskon lebih besar dari jasa + part.' };
       var L2 = [];
       if (ubah) L2.push('jasa yang sudah ada: ' + sqRp(lama) + ' → <b>' + sqRp(ub) + '</b> (hanya bila nota punya satu baris jasa)');
-      brs.forEach(function (r) { L2.push('+ baris jasa baru: <b>' + esc(r.nama) + '</b> ' + sqRp(r.nom)); });
+      brs.forEach(function (r) { L2.push('+ baris jasa baru: <b>' + esc(r.nama) + '</b> ' + jnRp(r.nom)); });
       L2.push('total jasa: ' + sqRp(lama) + ' → <b>' + sqRp(js) + '</b>' + (brs.length > 1 || (brs.length && lama > 0) ? (lama > 0 ? ' (+' + brs.length + ' jasa baru)' : ' (' + brs.length + ' jasa)') : ''), 'diskon: ' + sqRp(sqDiskon(x)) + ' → ' + sqRp(dk), 'total nota: ' + sqRp(x.jumlah) + ' → <b>' + sqRp(jml) + '</b>', 'histori SID +1 baris');
       var data, pcV = sqPcVersi();
       if (lama === 0 && brs.length === 1) data = { jasa: brs[0].nom, diskon: dk, item: brs[0].item, nama: brs[0].nama };          // bentuk lama: satu jasa di nota kosong
@@ -9348,7 +9384,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
     f: {}, url: {}, siap: {}, tunggu: {}, masuk: {}, ket: {}, kini: '',
     sumber: {
       stok: { nama: 'Stok PL Inter', pages: 'stok-pl-inter/', alamat: '', berkas: '', luar: 'https://sagacorp-id.github.io/stok-pl-inter/' },
-      fu: { nama: 'FU Teknisi', pages: 'fu-teknisi/', alamat: '', berkas: 'fu/index.html', salinan: '23 Nov 2026', luar: 'https://sagacorp-id.github.io/fu-teknisi/' }
+      fu: { nama: 'FU Teknisi', pages: 'dashboard-teknisi-kra/fu/', alamat: '', dalam: 1, berkas: 'fu/index.html', salinan: '23 Nov 2026', luar: 'https://sagacorp-id.github.io/fu-teknisi/' }
     }
   };
   (function () {
@@ -9356,7 +9392,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
     Object.keys(BK.sumber).forEach(function (k) {
       var s = BK.sumber[k], o = luar[k] || {};
       Object.keys(o).forEach(function (n) { s[n] = o[n]; });
-      if (!s.alamat && mandiri && s.pages) s.alamat = location.origin + '/' + s.pages;   // standalone: akun GitHub yang sama
+      if (!s.alamat && mandiri && s.pages) s.alamat = s.dalam ? new URL('fu/index.html?v=161', location.href).href : location.origin + '/' + s.pages;   // standalone: akun GitHub yang sama
     });
   })();
   VIEW_JUDUL.stok = 'Stok PL Inter'; VIEW_JUDUL.fu = 'FU Teknisi';
@@ -9445,6 +9481,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
     stok: function (d) {   // login dashboard ini sudah cukup untuk melihat stok: langsung masuk sebagai pengunjung (admin tetap lewat tombol keluar di Stok PL)
       var l = d.getElementById('login'), b = d.getElementById('goViewer');
       if (BK.masuk.stok || !l || !b || d.body.className.indexOf('locked') < 0) return;
+      if (stokPeranSesi() === 'admin') return;   // sesi administrator sedang diperiksa server Stok PL
       BK.masuk.stok = 1; b.click();
     },
     fu: function (d) {     // teknisi masuk tanpa PIN (lihat fuSesiSiap); bila layar masuk FU tetap muncul (admin/manager, atau Keluar dari dalam FU), namanya dipilihkan
@@ -9492,6 +9529,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
         '<div class="bk-aksi"><a class="btn primary" href="' + esc(s.luar) + '" target="_blank" rel="noopener">Buka ' + esc(s.nama) + ' di tab baru</a></div></div>');
       return;
     }
+    var tahan = bkTahan(k, s); if (tahan) { bkInfo(k, '<div class="empty muat">' + tahan.teks + '</div>'); tahan.janji.then(function () { if (BK.kini === k || !BK.f[k]) bkMuat(k, paksa); }); return; }
     if (k === 'fu') fuSesiSiap(s);
     bkInfo(k, '<div class="empty muat">Memuat ' + esc(s.nama) + '…</div>');
     var f = document.createElement('iframe');
@@ -9505,7 +9543,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
     BK.f[k] = f;
     BK.tunggu[k] = setTimeout(function () { if (!BK.siap[k]) bkGagal(k, 'Sudah 20 detik belum tampil. Periksa sambungan internet, lalu coba lagi.'); }, 20000);
     if (s.alamat) {
-      bkKet(k, 'Langsung dari dashboard <b>' + esc(s.nama) + '</b>');
+      bkKet(k, s.dalam ? '<b>' + esc(s.nama) + '</b>' + (FU_KODE[state.role] ? ' · ' + esc(nmTek(state.role)) : '') : 'Langsung dari dashboard <b>' + esc(s.nama) + '</b>' + (BK.stokKet || ''));
       f.src = s.alamat; w.appendChild(f);
     } else {
       w.appendChild(f);
@@ -9547,8 +9585,11 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
   }
   function fuSesiSiap(s) {   // dipanggil tepat sebelum bingkai FU dimuat
     BK.fuBaru = false;
-    if (s.alamat) return;                       // versi standalone: FU memeriksa PIN di servernya sendiri, sesinya tidak disentuh dari sini
     var kode = FU_KODE[state.role];
+    if (s.alamat) {   // standalone: sesi asli dari server FU dibuat saat login dashboard (kra-api.js); di sini hanya memastikan bukan sesi teknisi lain
+      try { var xs = fuBaca('ikk-sesi'); if (xs && xs.kode !== kode) localStorage.removeItem('ikk-sesi'); if (kode) localStorage.setItem('kraFuOto', kode); } catch (e) {}
+      return;
+    }
     if (!kode) { fuSesiLepas(); return; }       // admin / manager tidak punya akun FU: FU tetap meminta nama + PIN
     try {
       var x = fuBaca('ikk-sesi');
@@ -10364,7 +10405,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
       if (x) dipakai[x.kode] = 1;
       kartu.push(puKartu(e.t, e.u, x || null, { cls: e.pend ? 'ok' : 'netral', teks: (isSuper() ? esc(nmTek(e.t)) + ' · ' : '') + esc(e.kat.join(' · ')) }));
     });
-    H.sid.filter(function (y) { return !dipakai[y.kode]; }).slice(0, 30).forEach(function (x) { kartu.push(puKartu(x.tab, null, x, { cls: 'sid', teks: 'Hanya di SID · ' + esc(x.tab === 'LAIN' ? (x.tekSid || 'belum dibagi') : nmTek(x.tab)) })); });
+    H.sid.filter(function (y) { return !dipakai[y.kode]; }).slice(0, 30).forEach(function (x) { kartu.push(puKartu(x.tab, null, x, { cls: 'sid', teks: 'Hanya di SID · ' + esc(x.tab === 'LAIN' ? (tekNama(x) || 'belum dibagi') : nmTek(x.tab)) })); });
     (H.jual || []).slice(0, 20).forEach(function (j) {
       kartu.push('<div class="pu-k pu-sid"><div class="pu-lbl sid">Nota jual · ' + esc(j.tab === 'LAIN' ? (j.tekSid || '-') : nmTek(j.tab)) + '</div><div class="pd-k"><div class="pd-k1"><b>' + esc(j.item || '—') + '</b>' + (rbDp(j) ? '<span class="chip warn">DP part</span>' : '') + '</div>' +
         '<div class="pd-k3"><span class="mono">' + esc(j.kode) + '</span> · ' + esc(sidTgl(j.tgl)) + (j.jumlah ? ' · <b>' + sqRp(j.jumlah) + '</b>' : '') + '</div>' + (j.catatan ? '<div class="pd-k4">' + esc(j.catatan) + '</div>' : '') + '</div></div>');
@@ -10375,8 +10416,10 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
   try { $('cariQ').setAttribute('placeholder', 'Cari nama + seri, atau no faktur (SRV-051226007)'); } catch (e) {}
 
   /* ============ KRA standalone v1.4 (9 Des 2026): tampilan baru ============ */
-  var KRA_VERSI = 'v1.5.9';
+  var KRA_VERSI = 'v1.6.1';
   var KRA_LOG = [
+    { v: 'v1.6.1', tgl: '31 Des 2026', isi: ['Lempar service: unit langsung ditulis ke sheet vendor saat disimpan, tidak menunggu jadwal 5 menit (berlaku untuk Gilang, Fuad, Ryan)', 'Unit yang selesai sebelum sempat tercatat di sheet vendor tetap dicatat lengkap dengan biaya dan status JADI', 'Cancel unit lempar ikut mengubah status di sheet vendor jadi CANCEL', 'Tab vendor 2027 (JAN sampai DES) dikenali; sebelumnya hanya DES_26'] },
+    { v: 'v1.6.0', tgl: '31 Des 2026', isi: ['Pencarian dirapikan: unit yang masih di toko di atas dengan tombol sesuai jenisnya, unit yang sudah selesai jadi daftar ringkas', 'Pencarian di HP tidak lagi menutup seluruh layar, dan formulir Ubah / Edit SID terbuka di depan hasil pencarian (dulu tertutup di belakangnya)', 'Tgl terakhir konfirm user: klik 2x (atau tombol Hari ini) langsung terisi tanggal hari ini', 'FU Teknisi menjadi bagian dashboard ini dan masuk otomatis sesuai teknisi yang login', 'Stok PL Inter masuk otomatis sebagai administrator untuk semua login (sandi disimpan di server, diisi sekali di Pengaturan)', 'Jasa tanpa nominal boleh disimpan selama ada minimal 1 jasa yang bernominal (butuh program PC toko KRA-3.1)', 'Nota RTRPJT diberi keterangan Penjualan dan nama marketingnya'] },
     { v: 'v1.5.9', tgl: '23 Des 2026', isi: ['Kalender Ceklis KPI tampil lagi (hilang sejak v1.5.6 karena tertimpa fungsi Kroscek harian)', 'Rekap Bulanan: selisih unit ditangani dan unit dibayar dijelaskan per sebab (dobel, belum tercatat, menunggu diambil, tanpa biaya, part saja, selesai bulan lalu); yang perlu dibetulkan punya tombol langsung', 'Servis yang hanya part tanpa jasa dianggap wajar dan tidak dihitung sebagai unit, dengan alasannya', 'Agenda awal: mulai jam 22.00 WIB otomatis untuk hari esok', 'Agenda pulang: teks singkat siap salin (shift dan jumlah servis done otomatis)', 'Nominal boleh ditulis pendek: 250 jadi 250.000, 1200 jadi 1.200.000', 'Nomor nota yang salah ketik satu angka di LAP SERVIS dikenali dan dilaporkan', 'Selesai dari dashboard tidak menulis baris Service Jadi yang sudah ada'] },
     { v: 'v1.5.8', tgl: '20 Des 2026', isi: ['Kotak Kroscek harian dan Slip fee memakai tampilan baru (kotak angka, tabel nota, struk fee yang bisa dibuka untuk cara hitung)', 'Cetak / simpan PDF slip fee: satu lembar A4 berwarna yang rapi (kop, info teknisi & periode, rincian, total, kolom tanda tangan)'] },
     { v: 'v1.5.7', tgl: '20 Des 2026', isi: ['Salin slip memakai format WhatsApp: judul tebal, periode miring, rincian berbutir, total fee tebal-miring'] },
@@ -10699,7 +10742,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
       '<div class="at-baris"><span>Menu samping</span>' + seg('menu', mini ? 'mini' : 'lebar', [['lebar', 'Lebar'], ['mini', 'Ikon saja']]) + '</div>' +
       '<div class="save-st">Otomatis: HP/laptop yang lebih lambat atau mode hemat daya memakai tampilan ringan (tanpa animasi & efek kaca).</div></section>' +
       '<section class="at-sec"><h3>Notifikasi</h3>' + notifIzinHtml() + '</section>' +
-      (bolehAtur() ? aiSecHtml() : '') + (bolehAtur() ? '<section class="at-sec"><h3>Admin</h3><button type="button" class="btn" id="atSheet">Pengaturan link sheet & sumber data</button></section>' : '');
+      (bolehAtur() ? aiSecHtml() + stokSecHtml() : '') + (bolehAtur() ? '<section class="at-sec"><h3>Admin</h3><button type="button" class="btn" id="atSheet">Pengaturan link sheet & sumber data</button></section>' : '');
   }
   function aturBuka() { $('atIsi').innerHTML = aturIsiHtml(); avaPakai(); temaPakai(); $('aturModal').hidden = false; $('notifPanel').hidden = true; aiMuat(); }
   $('aturBtn').addEventListener('click', aturBuka);
@@ -11559,7 +11602,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
     var unit = '<div class="sq-sek" data-sek="UNIT" hidden><label class="lebar"><span>Merek / seri (seperti di nota SID)</span><input type="text" data-sqf="unit" maxlength="60" autocomplete="off" spellcheck="false" style="text-transform:uppercase" value="' + esc(x.unit || '') + '"></label></div>';
     var jasa = '<div class="sq-sek" data-sek="JASA" hidden>' +
       (x.jasa > 0 ? '<label class="lebar"><span>Jasa yang sudah ada di SID (Rp) <small>ubah angkanya hanya bila nota punya satu baris jasa</small></span><input type="text" inputmode="numeric" data-sqf="ubah" value="' + sqTitik(x.jasa) + '" autocomplete="off"></label>' : '') +
-      '<div class="lebar sq-jl"><span class="sq-lbl">' + (x.jasa > 0 ? 'Tambah jasa' : 'Jasa') + ' <small>satu baris per jasa, bisa beberapa sekaligus</small></span><div id="sqBrs">' + sqBrsHtml() + '</div>' +
+      '<div class="lebar sq-jl"><span class="sq-lbl">' + (x.jasa > 0 ? 'Tambah jasa' : 'Jasa') + ' <small>bisa beberapa sekaligus; nominal boleh kosong (gratis) bila jasa lain ada nominalnya</small></span><div id="sqBrs">' + sqBrsHtml() + '</div>' +
       '<button type="button" class="sq-plus" id="sqTambahBrs">+ Tambah jasa</button></div>' +
       '<label><span>Diskon (Rp)</span><input type="text" inputmode="numeric" data-sqf="diskon" value="' + sqTitik(sqDiskon(x) || 0) + '" autocomplete="off"></label><div class="sq-tot" id="sqTot"></div></div>';
     var kat = (UXD.kat || []).map(function (k) { return '<option>' + esc(k) + '</option>'; }).join('');
@@ -12307,7 +12350,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
   var _sqPratinjau158 = sqPratinjau; sqPratinjau = function () { if (SQ.akar && SQ.akar.id === 'uxForm') return; return _sqPratinjau158.apply(this, arguments); };
   sqOpsiPasang($('uxForm'));
   function uxJasaHtml(judul) {
-    return '<div class="lebar sq-jl ux-jl"><span class="sq-lbl">' + (judul || 'Jasa SID') + ' <small>satu baris per jasa, bisa beberapa sekaligus</small></span><div id="uxBrs">' + sqBrsHtml() + '</div>' +
+    return '<div class="lebar sq-jl ux-jl"><span class="sq-lbl">' + (judul || 'Jasa SID') + ' <small>bisa beberapa sekaligus; nominal boleh kosong (gratis) bila jasa lain ada nominalnya</small></span><div id="uxBrs">' + sqBrsHtml() + '</div>' +
       '<button type="button" class="sq-plus" id="uxTambahBrs">+ Tambah jasa</button></div>';
   }
   $('uxForm').addEventListener('click', function (ev) {
@@ -12324,14 +12367,15 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
     }).filter(function (r) { return r.item || r.ketik || r.nom; });
   }
   function uxJasaCek(l) {
+    var bayar = (l || []).some(function (r) { return r.nom > 0; }) || !!(ux.sidKode && (sqNota(ux.sidKode) || {}).jasa > 0);
     var salah = (l || []).filter(function (r) { return !r.item; })[0]; if (salah) return 'Jasa "' + (salah.ketik || 'baris ' + salah.no) + '" belum dipilih dari daftar SID. Ketik lalu pilih salah satu opsi.';
-    var nol = (l || []).filter(function (r) { return r.item && !(r.nom > 0); })[0]; if (nol) return 'Isi nominal untuk jasa ' + nol.nama + '.';
+    var nol = (l || []).filter(function (r) { return r.item && !(r.nom > 0); })[0]; if (nol && !bayar) return 'Isi nominal minimal untuk 1 jasa. Jasa lainnya boleh dikosongkan (gratis).';
     return '';
   }
   function uxJasaRencana(x, l) {
-    l = (l || []).filter(function (r) { return r.item && r.nom > 0; }); if (!l.length) return null;
+    l = (l || []).filter(function (r) { return r.item; }); if (!l.length) return null;
     var R = sqRencana(x, 'JASA', { baris: l.map(function (r, i) { return { no: i + 1, item: r.item, nama: r.nama, nom: r.nom }; }), diskon: String(sqDiskon(x) || 0) });
-    return { R: R, ket: 'jasa ' + l.map(function (r) { return r.nama + ' ' + sqRp(r.nom); }).join(' + ') };
+    return { R: R, ket: 'jasa ' + l.map(function (r) { return r.nama + ' ' + jnRp(r.nom); }).join(' + ') };
   }
   var _uxAmbilForm158 = uxAmbilForm;
   uxAmbilForm = function () { var v = _uxAmbilForm158.apply(this, arguments); if (ux.aksi && (ux.aksi.aksi === 'ubahRB' || ux.aksi.aksi === 'ubahL')) v.jbrs = uxJasaNilai(); return v; };
@@ -12776,7 +12820,7 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
     if (sqTunggu(x.kode).length) return _sqRencana155(x, 'JASA', v);   // pesan "sedang dikirim"
     for (var i = 0; i < ub.length; i++) {
       var b = ub[i];
-      if (!b.hapus && (b.baru == null || b.baru <= 0)) return { error: 'Jasa ' + b.nama + ': isi nominalnya, atau tekan Hapus untuk membuang jasa ini.' };
+      if (!b.hapus && !b.gratis && (b.baru == null || b.baru <= 0)) return { error: 'Jasa ' + b.nama + ': isi nominalnya, atau tekan Hapus untuk membuang jasa ini.' };
       if (!b.hapus && b.baru > 20000000) return { error: 'Jasa ' + b.nama + ': nominal terlalu besar. Cek lagi angkanya.' };
     }
     var brs = v.baris || [], pakai = {}, ada = {};
@@ -12784,15 +12828,15 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
     for (var bi = 0; bi < brs.length; bi++) {
       var r = brs[bi];
       if (!r.item) return { error: 'Baris jasa ' + r.no + ': pilih item jasa dari daftar' + (r.ketik ? ' (ketikan "' + r.ketik.slice(0, 20) + '" belum dipilih).' : '.') };
-      if (r.nom == null || r.nom <= 0) return { error: 'Baris jasa ' + r.no + ' (' + r.nama + '): isi nominalnya.' };
+      if (!r.gratis && (r.nom == null || r.nom <= 0)) return { error: 'Baris jasa ' + r.no + ' (' + r.nama + '): isi nominalnya.' };
       if (r.nom > 20000000) return { error: 'Baris jasa ' + r.no + ': nominal terlalu besar. Cek lagi angkanya.' };
       if (pakai[r.item]) return { error: 'Item jasa ' + r.nama + ' dipilih dua kali.' };
       if (ada[String(r.item).toUpperCase()]) return { error: 'Item jasa ' + r.nama + ' sudah ada di nota ini. Ubah nominal di kartunya saja.' };
       pakai[r.item] = 1;
     }
     var lama = x.jasa || 0, dk = sqAngka(v.diskon) || 0, js = lama, L2 = [];
-    ub.forEach(function (b) { if (b.hapus) { js -= b.lama; L2.push('hapus jasa <b>' + esc(b.nama) + '</b> ' + sqRp(b.lama)); } else { js += b.baru - b.lama; L2.push('jasa ' + esc(b.nama) + ': ' + sqRp(b.lama) + ' → <b>' + sqRp(b.baru) + '</b>'); } });
-    brs.forEach(function (r) { js += r.nom; L2.push('+ baris jasa baru: <b>' + esc(r.nama) + '</b> ' + sqRp(r.nom)); });
+    ub.forEach(function (b) { if (b.hapus) { js -= b.lama; L2.push('hapus jasa <b>' + esc(b.nama) + '</b> ' + sqRp(b.lama)); } else { js += b.baru - b.lama; L2.push('jasa ' + esc(b.nama) + ': ' + jnRp(b.lama) + ' → <b>' + jnRp(b.baru) + '</b>'); } });
+    brs.forEach(function (r) { js += r.nom; L2.push('+ baris jasa baru: <b>' + esc(r.nama) + '</b> ' + jnRp(r.nom)); });
     var jml = js + (x.part || 0) - dk;
     if (js > 20000000) return { error: 'Total jasa terlalu besar. Cek lagi angkanya.' };
     if (jml < 0) return { error: 'Diskon lebih besar dari jasa + part.' };
@@ -13145,6 +13189,259 @@ body.bk-aktif header.topbar #bkKet { display: none !important; }
     while (i < p.length && p[i] === q[i]) i++;
     return p.length > q.length ? p.slice(i + 1) === q.slice(i) : p.length < q.length ? p.slice(i) === q.slice(i + 1) : p.slice(i + 1) === q.slice(i + 1);
   }
+
+  /* =====================================================================
+     v1.6.0: cari rapi + formulir di depan · konfirm klik 2x · FU menyatu · Stok PL admin otomatis · jasa gratis · RTRPJT
+     ===================================================================== */
+  /* ---------- (1) pencarian: masih di toko (bertombol) lalu sudah selesai (ringkas) ---------- */
+  function cxTombol(kat, u) {
+    var k = esc([u.nama, u.seri, u.tglRaw || u.tglTeks || u.tgl].join('|')), sek = kat === 'Pendingan' ? 'P' : kat === 'Lempar servis' ? 'L' : kat === 'Retur proses' ? 'RB' : '';
+    if (!sek || !uxBoleh()) return '';
+    var b = function (a, l, c) { return '<button type="button" class="sl-btn' + (c ? ' ' + c : '') + '" data-ux="' + a + '" data-sek="' + sek + '" data-k="' + k + '">' + l + '</button>'; };
+    return sek === 'P' ? b('ubahP', 'Ubah') + b('konfirmP', 'Konfirm') + b('selesaiP', 'Selesai', 'ok') + b('lemparP', 'Lempar') + b('cancelP', 'Cancel', 'bad')
+      : sek === 'L' ? b('ubahL', 'Ubah / status') : b('ubahRB', 'Ubah / status') + b('cancelRB', 'Cancel', 'bad');
+  }
+  function cxJudul(t, n) { return '<h3 class="cx-h">' + t + ' <span>' + n + '</span></h3>'; }
+  function cxSelesai(e, x) {
+    var u = e && e.u, tek = isSuper() ? (e ? nmTek(e.t) : x.tab === 'LAIN' ? tekNama(x) || 'belum dibagi' : nmTek(x.tab)) : '', by = x ? x.jumlah || (x.jasa || 0) + (x.part || 0) : 0, kel = (u && u.keluhan) || (x && x.keluhan) || '';
+    var kat = e ? e.kat.filter(function (k) { return k !== 'Pendingan'; }).join(' · ') : 'Hanya di SID';
+    return '<div class="cx-s"><div class="cx-s1"><b>' + esc((u && u.nama) || x.nama || '—') + '</b><span>' + esc((u && u.seri) || (x && x.unit) || '—') + '</span></div>' +
+      '<div class="cx-s2"><span class="chip">' + esc(kat) + '</span>' + (x ? pdStatusSid(x) : '') + (by ? '<b class="cx-rp">' + sqRp(by) + '</b>' : '') + '</div>' +
+      '<div class="cx-s3">' + (x ? '<span class="mono">' + esc(x.kode) + '</span> · ' : '') + 'masuk ' + esc((u && u.tgl) || sidTgl(x.tgl)) + (u && u.tglDone ? ' · selesai ' + esc(u.tglDone) : '') + (tek ? ' · ' + esc(tek) : '') + (kel ? ' · ' + esc(kel) : '') + (x && x.telp ? ' · ' + sidWa(x.telp) : '') + '</div></div>';
+  }
+  cariRender = function () {
+    var el = $('cariHasil'); if (!el) return;
+    var q = state.cari.q, H = cariData(q); $('cariX').hidden = !q;
+    if (!q.trim()) { el.innerHTML = ''; return; }
+    if (H.tok.join('').length < 2) { el.innerHTML = '<div class="note">Ketik minimal 2 huruf. Contoh: <b>BUDI A314</b> atau nomor faktur <b>SRV-051226007</b>.</div>'; return; }
+    var dipakai = {}, aktif = [], beres = [], jual = [], AKT = ['Pendingan', 'Lempar servis', 'Retur proses'];
+    H.sheet.slice(0, 40).forEach(function (e) {
+      var bebas = function (f) { return H.sid.filter(function (y) { return !dipakai[y.kode] && y.tab === e.t && f(e.u, y); })[0]; };
+      var x = e.x || bebas(pdCocok) || bebas(pdCocokLonggar) || null; if (x) dipakai[x.kode] = 1;
+      var kat = AKT.filter(function (k) { return e.kat.indexOf(k) >= 0; })[0];
+      if (!kat) { beres.push(cxSelesai(e, x)); return; }
+      var h = puKartu(e.t, e.u, x, { cls: kat === 'Pendingan' ? 'ok' : 'warn', teks: (isSuper() ? esc(nmTek(e.t)) + ' · ' : '') + esc(e.kat.join(' · ')) });
+      var tb = (e.t === state.role ? cxTombol(kat, e.u) : '') + puTombolSid(x), isi = tb ? '<div class="ed-aksi">' + tb + '</div>' : '';
+      aktif.push(/<div class="ed-aksi">/.test(h) ? h.replace(/<div class="ed-aksi">[\s\S]*?<\/div>/, isi) : isi ? h.replace(/<\/div><\/div>$/, isi + '</div></div>') : h);
+    });
+    H.sid.filter(function (y) { return !dipakai[y.kode]; }).slice(0, 40).forEach(function (x) {
+      if (!x.diToko) { beres.push(cxSelesai(null, x)); return; }
+      aktif.push(puKartu(x.tab, null, x, { cls: 'sid', teks: 'Hanya di SID · ' + esc(x.tab === 'LAIN' ? (tekNama(x) || 'belum dibagi') : nmTek(x.tab)) }));
+    });
+    (H.jual || []).slice(0, 20).forEach(function (j) {
+      jual.push('<div class="cx-s"><div class="cx-s1"><b>' + esc(j.item || '—') + '</b></div><div class="cx-s2"><span class="chip">Nota jual</span>' + (rbDp(j) ? '<span class="chip warn">DP part</span>' : '') + (j.jumlah ? '<b class="cx-rp">' + sqRp(j.jumlah) + '</b>' : '') + '</div><div class="cx-s3"><span class="mono">' + esc(j.kode) + '</span> · ' + esc(sidTgl(j.tgl)) + ' · ' + esc(j.tab === 'LAIN' ? (j.tekSid || '-') : nmTek(j.tab)) + (j.catatan ? ' · ' + esc(j.catatan) : '') + '</div></div>');
+    });
+    el.innerHTML = (aktif.length ? cxJudul('Masih dikerjakan', aktif.length) + '<div class="pu-list cx-akt">' + aktif.join('') + '</div>' : '') +
+      (beres.length ? cxJudul('Sudah selesai', beres.length) + '<div class="cx-l">' + beres.join('') + '</div>' : '') +
+      (jual.length ? cxJudul('Nota jual', jual.length) + '<div class="cx-l">' + jual.join('') + '</div>' : '') +
+      (aktif.length || beres.length || jual.length ? '' : '<div class="note">Tidak ada yang cocok dengan <b>' + esc(q.trim()) + '</b>. ' + (H.faktur ? 'Nota SID yang dikirim PC toko hanya 45 hari terakhir.' : 'Coba sebagian nama, seri, atau nomor faktur.') + '</div>') +
+      '<div class="cx-k">Sumber: tab dashboard bulan ini' + (isSuper() ? ' (semua teknisi)' : '') + ' dan nota SID 45 hari terakhir.</div>';
+  };
+  (function () {   // selesai mengedit dari hasil cari: hasilnya disegarkan
+    var segar = function () { if ($('ckBox') && !$('ckBox').hidden && state.cari.q) setTimeout(function () { try { cariRender(); } catch (e) {} }, 60); };
+    ['uxModal', 'sqModal'].forEach(function (id) { if ($(id)) new MutationObserver(function () { if ($(id).hidden) segar(); }).observe($(id), { attributes: true, attributeFilter: ['hidden'] }); });
+    var es = document.querySelector('.ck-esc'); if (es) es.innerHTML = '<span class="ck-esc-d">Esc</span><span class="ck-esc-m">Tutup</span>';
+  })();
+
+  /* ---------- (2) tgl terakhir konfirm: klik 2x = hari ini ---------- */
+  function kfIsi(i) { i.value = tglLokal(); i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); i.classList.remove('kf-isi'); void i.offsetWidth; i.classList.add('kf-isi'); }
+  function kfCari(t) { var l = t && t.closest && t.closest('label'); return l && l.querySelector('input[type="date"][data-uxf="konfirm"]'); }
+  document.addEventListener('dblclick', function (ev) { var i = kfCari(ev.target); if (i) { ev.preventDefault(); kfIsi(i); } }, true);
+  document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('.kf-kini'); if (b) { ev.preventDefault(); kfIsi(kfCari(b)); } });
+  new MutationObserver(function () {
+    Array.prototype.forEach.call($('uxForm').querySelectorAll('input[type="date"][data-uxf="konfirm"]'), function (i) {
+      var s = i.closest('label').querySelector('span'); if (!s || s.querySelector('.kf-kini')) return;
+      i.title = 'Klik 2x untuk mengisi tanggal hari ini'; s.classList.add('kf-lbl'); s.insertAdjacentHTML('beforeend', '<button type="button" class="kf-kini">Hari ini</button>');
+    });
+  }).observe($('uxForm'), { childList: true, subtree: true });
+
+  /* ---------- (3) FU Teknisi & Stok PL: masuk otomatis ---------- */
+  var STOK_ADMIN = ['GILANG', 'FUAD', 'RYAN', 'ADMIN', 'MANAGER'];
+  function stokPeranSesi() { try { return JSON.parse(sessionStorage.getItem('cekstok_role') || 'null'); } catch (e) { return null; } }
+  function stokLepas() { try { if (sessionStorage.getItem('kraStokOto')) ['cekstok_role', 'cekstok_tok', 'kraStokOto'].forEach(function (k) { sessionStorage.removeItem(k); }); } catch (e) {} }
+  function bkTahan(k, s) {   // null = langsung muat; selain itu tunggu janji masuk dulu
+    if (!s.alamat || !window.KRA) return null;
+    if (k === 'fu') { var j = window.KRA.fuSiap; if (!j) return null; window.KRA.fuSiap = null; return { teks: 'Menyiapkan FU Teknisi…', janji: j }; }
+    if (k !== 'stok') return null;
+    if (STOK_ADMIN.indexOf(state.role) < 0 || !window.KRA.stokMasuk) { stokLepas(); BK.stokKet = ''; return null; }
+    if (BK.stokCoba) { BK.stokCoba = 0; return null; }
+    if (stokPeranSesi() === 'admin') { BK.stokKet = ' · administrator'; return null; }
+    return { teks: 'Masuk ke Stok PL Inter sebagai administrator…', janji: window.KRA.stokMasuk().then(function (r) {
+      BK.stokCoba = 1;
+      if (r && r.ok && r.token) { try { sessionStorage.setItem('cekstok_tok', JSON.stringify(r.token)); sessionStorage.setItem('cekstok_role', '"admin"'); sessionStorage.setItem('kraStokOto', '1'); } catch (e) {} BK.stokKet = ' · administrator'; }
+      else BK.stokKet = ' · pengunjung. ' + esc((r && r.message) || 'Belum bisa masuk administrator.');
+    }, function () { BK.stokCoba = 1; BK.stokKet = ' · pengunjung. Server dashboard belum menjawab.'; }) };
+  }
+  document.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('#logoutBtn')) { stokLepas(); BK.stokKet = ''; } }, true);
+  var _bkMasuk160 = bkMasuk;
+  bkMasuk = function (k) {
+    _bkMasuk160.apply(this, arguments);
+    if (k !== 'stok' || stokPeranSesi() !== 'admin') return;
+    var n = 0, f = BK.f.stok, tm = setInterval(function () {   // sesi administrator kedaluwarsa: minta sekali lagi, lalu muat ulang
+      var d = bkDok('stok'); if (++n > 40 || BK.f.stok !== f || !d || !d.body) { clearInterval(tm); return; }
+      if (d.body.className.indexOf('locked') < 0) { clearInterval(tm); return; }
+      if (stokPeranSesi() === 'admin') return;
+      clearInterval(tm); if (BK.stokUlang === f) return; bkMuat('stok', true); BK.stokUlang = BK.f.stok;
+    }, 500);
+  };
+  var _bkBilah160 = bkBilah;
+  bkBilah = function () { _bkBilah160.apply(this, arguments); var l = $('bkLuar'); if (l) l.hidden = BK.kini === 'fu'; };
+  function stokSecHtml() {
+    if (!(window.KRA && window.KRA.stokAtur)) return '';
+    setTimeout(function () { window.KRA.stokAtur().then(function (r) { var e = $('stokSt'); if (e) e.textContent = r && r.ada ? 'Sandi sudah tersimpan di server.' : (r && r.message) || 'Sandi belum diisi: Stok PL terbuka sebagai pengunjung.'; }, function () {}); }, 0);
+    return '<section class="at-sec" id="atStok"><h3>Stok PL Inter</h3><p class="save-st">Isi sandi administrator Stok PL sekali saja. Sandi disimpan di server, tidak pernah ada di halaman web. Berlaku untuk semua login: Gilang, Fuad, Ryan, Admin, dan Manager.</p>' +
+      '<div class="at-pw"><input type="password" id="stokSandi" placeholder="Sandi administrator Stok PL" aria-label="Sandi administrator Stok PL" autocomplete="off"></div><div class="set-actions"><button type="button" class="btn primary" id="stokSimpan">Simpan & tes masuk</button><span class="save-st" id="stokSt" role="status"></span></div></section>';
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('#stokSimpan'); if (!b) return;
+    var i = $('stokSandi'), st = $('stokSt'), v = i.value; if (!v) { st.textContent = 'Isi sandinya dulu.'; i.focus(); return; }
+    b.disabled = true; st.textContent = 'Mengetes masuk…';
+    window.KRA.stokAtur(v).then(function (r) { b.disabled = false; if (r && r.ok) { i.value = ''; stokLepas(); if (BK.f.stok) { BK.f.stok.remove(); delete BK.f.stok; } st.textContent = 'Berhasil masuk. Stok PL kini terbuka sebagai administrator.'; } else st.textContent = (r && r.message) || 'Tidak tersimpan.'; },
+      function (e) { b.disabled = false; st.textContent = 'Gagal: ' + ((e && e.message) || e); });
+  });
+
+  /* ---------- (4) jasa tanpa nominal (gratis) selama ada 1 jasa bernominal ---------- */
+  function jnRp(n) { return n > 0 ? sqRp(n) : 'gratis (Rp0)'; }
+  var _sqRencana160 = sqRencana;
+  sqRencana = function (x, a, v) {
+    if (a !== 'JASA' || !v) return _sqRencana160.apply(this, arguments);
+    var brs = (v.baris || []).map(function (r) { return r.item && !(r.nom > 0) ? Object.assign({}, r, { nom: 0, gratis: 1 }) : r; });
+    var jk = v.jk && v.jk.map(function (b) { return !b.hapus && !(b.baru > 0) ? Object.assign({}, b, { baru: 0, gratis: 1 }) : b; });
+    var nol = brs.filter(function (r) { return r.gratis; }).concat((jk || []).filter(function (b) { return b.gratis && b.lama !== 0; }));
+    var w = Object.assign({}, v, { baris: brs }); if (jk) w.jk = jk;
+    if (!nol.length) return _sqRencana160.call(this, x, a, w);
+    var lain = jk ? jk.reduce(function (t, b) { return t + (b.hapus ? 0 : b.baru); }, 0) : v.ubah != null && x.jasa > 0 ? sqAngka(v.ubah) || 0 : x.jasa || 0;
+    if (lain + brs.reduce(function (t, r) { return t + (r.nom || 0); }, 0) <= 0) return { error: 'Isi nominal minimal untuk 1 jasa. Jasa lainnya boleh dikosongkan (gratis).' };
+    if (sqPcVersi() < 301) return { error: 'Jasa tanpa nominal (' + nol[0].nama + ') butuh program PC toko KRA-3.1 (sekarang ' + sqPcVersiTeks() + '). Timpa sid_sync.ps1 di PC toko dulu, atau isi nominalnya.' };
+    return _sqRencana160.call(this, x, a, w);
+  };
+
+  /* ---------- (5) RTRPJT = retur penjualan: nama marketing ---------- */
+  function rpJual(x) { return !!x && /^RTR[^A-Z0-9]*PJT/i.test(x.kode || ''); }
+  function tekNama(x) {   // "M : ANA" / "M RIDHO" / "FACHRI" → Penjualan · Ana
+    var s = String((x && x.tekSid) || '').trim(); if (!rpJual(x)) return s;
+    var m = s.toUpperCase().match(/\b(FACHRI|FAHRI|ANA|RIDHO)\b/), n = m ? (m[1] === 'FAHRI' ? 'FACHRI' : m[1]) : s.replace(/^M\s*[:.\-]?\s+/i, '');
+    return 'Penjualan · ' + (n ? nmTek(n) : 'marketing belum ditulis');
+  }
+  var _sidTek160 = sidTek;
+  sidTek = function (x) {
+    if (!rpJual(x)) return _sidTek160(x);
+    if (TABS.indexOf(x.tab) >= 0) return _sidTek160(x) + '<span class="ms-kecil">Penjualan</span>';
+    return '<span class="chip pj" title="Retur dari penjualan. Marketing: ' + esc(tekNama(x).split(' · ')[1]) + '">' + esc(tekNama(x)) + '</span>';
+  };
+
+  /* =====================================================================
+     v1.6.1: lempar service langsung tercatat di sheet vendor · selesai & cancel ikut · tab vendor JAN–DES 2027
+     ===================================================================== */
+  var VD_URUT = { JAN: 1, FEB: 2, MAR: 3, APR: 4, MEI: 5, JUN: 6, JUL: 7, AGS: 8, AGU: 8, SEP: 9, OKT: 10, NOV: 11, DES: 12 };
+  function vdNilaiTab(t) { var m = String(t || '').match(/^([A-Z]{3})(?:_(\d{2}))?$/); return m && VD_URUT[m[1]] ? (m[2] ? +m[2] : 27) * 12 + VD_URUT[m[1]] : 0; }   // file vendor 2027: JAN = Jan 2027, DES_26 = Des 2026
+  function vdTabKirim(tab) { var m = String(tab || '').match(/_([A-Z]{3})(\d{2})?$/); return m ? m[1] + (m[2] ? '_' + m[2] : '') : ''; }   // FUAD_DES26 → DES_26 · FUAD_JAN → JAN (sama dengan SETTING kolom J)
+  vdTabs = function (fid, segar) {
+    if (VD.tab[fid] && !segar) return Promise.resolve(VD.tab[fid]);
+    return panggil('get_spreadsheet', { spreadsheetId: fid, fields: ['sheets.properties.title'] }).then(function (r) {
+      var p = r && r.payload, l = ((p && p.sheets) || (p && p.content && p.content.sheets) || []).map(function (s) { return s.properties && s.properties.title; }).filter(vdNilaiTab);
+      l.sort(function (a, b) { return vdNilaiTab(b) - vdNilaiTab(a); }); return (VD.tab[fid] = l);
+    });
+  };
+  function vdPeta(rows) {   // baris judul + letak kolom
+    for (var r = 0; r < Math.min(rows.length, 15); r++) {
+      var c = { h: r }; (rows[r] || []).forEach(function (x, j) { var k = { 'NO': 'no', 'NAMA TEKNISI': 'tek', 'NAMA USER': 'user', 'SERI UNIT': 'seri', 'SERI': 'seri', 'KERUSAKAN': 'rusak', 'TGL KIRIM': 'kirim', 'TGL AMBIL': 'ambil', 'STATUS SERVIS': 'st', 'BIAYA': 'biaya', 'STATUS PAYMENT': 'pay' }[String(x).trim().toUpperCase()]; if (k && c[k] == null) c[k] = j; });
+      if (c.user != null) return c.biaya == null || c.tek == null || c.seri == null || c.st == null ? null : c;
+    }
+    return null;
+  }
+  function vdBaca(fid, tab) { return panggil('get_values', { spreadsheetId: fid, range: "'" + tab + "'!A1:Q400" }).then(function (r) { return valuesOf(r) || []; }); }
+  /* baris unit di file vendor. Seri boleh saling memuat (IP2770 / CANON IP2770). terbuka = hanya yang belum JADI / CANCEL */
+  vdCari = function (fid, u, tek, terbuka) {
+    var nm = vdNorm(u.nama), sr = vdNorm(u.seri), sel = function (x, i) { return i == null ? '' : String(x[i] == null ? '' : x[i]).trim(); };
+    return vdTabs(fid).then(function (tabs) {
+      var kini = vdNilaiTab(vdTabKirim(ux.tab)) || 1e9, coba = tabs.filter(function (t) { return vdNilaiTab(t) <= kini; }).slice(0, 3), i = 0;
+      var satu = function () {
+        if (i >= coba.length) return null; var tab = coba[i++];
+        return vdBaca(fid, tab).then(function (rows) {
+          var c = vdPeta(rows); if (!c) return satu(); var pas = [], mirip = [];
+          for (var r = c.h + 1; r < rows.length; r++) {
+            var x = rows[r] || []; if (!nm || vdNorm(x[c.user]) !== nm || sel(x, c.tek).toUpperCase() !== tek) continue;
+            var buka = !/JADI|CANCEL/i.test(sel(x, c.st)); if (terbuka && !buka) continue;
+            var s = vdNorm(x[c.seri]); if (s === sr) pas.push([r, buka]); else if (buka && s.length >= 4 && sr.length >= 4 && (s.indexOf(sr) >= 0 || sr.indexOf(s) >= 0)) mirip.push([r, buka]);
+          }
+          var l = pas.length ? pas : mirip; if (!l.length) return satu();
+          var b = l.filter(function (y) { return y[1]; }); if (b.length) l = b; var hr = l[l.length - 1][0];
+          return { tab: tab, r: hr, c: c, row: rows[hr] };
+        });
+      };
+      return satu();
+    });
+  };
+  function vdSel(fid, tab, c, r, v) { return panggil('update_values', { spreadsheetId: fid, range: "'" + tab + "'!" + uxKol(c) + (r + 1), values: [[v]] }); }
+  function vdTeks(s) { s = String(s == null ? '' : s).trim(); return s ? "'" + s : ''; }   // selalu teks, sama seperti tulisan skrip sheet
+  function vdTambah(v, it, tek, ulang) {   // baris baru di tab bulan berjalan → posisi baris, atau null bila tab belum ada
+    var tab = vdTabKirim(ux.tab); if (!tab) return Promise.resolve(null);
+    return vdTabs(v[2], true).then(function (l) {
+      if (l.indexOf(tab) < 0) return null;
+      return vdBaca(v[2], tab).then(function (rows) {
+        var c = vdPeta(rows); if (!c) return null;
+        var r = c.h; for (var i = c.h + 1; i < rows.length; i++) if ([c.tek, c.user, c.seri].some(function (k) { return String((rows[i] || [])[k] || '').trim(); })) r = i;
+        r++; var tulis = [[c.tek, tek], [c.user, vdTeks(it.nama)], [c.seri, vdTeks(it.seri)], [c.st, 'ON PROCESS']];
+        if (c.rusak != null) tulis.push([c.rusak, vdTeks(it.keluhan)]); if (c.kirim != null) tulis.push([c.kirim, vdTeks(uxTampilTgl(tglLokal()))]);
+        if (c.no != null && !String((rows[r] || [])[c.no] || '').trim()) tulis.push([c.no, r - c.h]);
+        return Promise.all(tulis.map(function (w) { return vdSel(v[2], tab, w[0], r, w[1]); })).then(function () { return vdBaca(v[2], tab); }).then(function (cek) {
+          var x = cek[r] || [];   // dua teknisi menyimpan bersamaan bisa memakai baris yang sama: periksa, ulangi sekali
+          if (vdNorm(x[c.user]) === vdNorm(it.nama) && String(x[c.tek] || '').trim().toUpperCase() === tek) return { tab: tab, r: r, c: c, row: x, baru: true };
+          if (ulang) throw { message: 'baris vendor dipakai teknisi lain, coba simpan lagi' };
+          return vdTambah(v, it, tek, true);
+        });
+      });
+    });
+  }
+  /* it: {ke, nama, seri, keluhan, biaya, jadi, batal, lempar(baru dilempar), pasti(harus ada barisnya)} */
+  vdTulis = function (it) {
+    var v = vdFile(it.ke); if (!v) return Promise.resolve('');
+    var b = vdAngka(it.biaya); if (!b && !it.jadi && !it.batal && !it.lempar && !it.pasti) return Promise.resolve('');
+    var tek = String(state.role || '').toUpperCase(), nmV = 'sheet vendor ' + v[1];
+    return vdCari(v[2], it, tek, !!it.lempar).then(function (f) { return f || (it.batal ? null : vdTambah(v, it, tek)); }).then(function (f) {
+      if (!f) return it.batal ? { ok: false, teks: it.nama + ' tidak ada di ' + nmV + ', status CANCEL tidak ditulis' }
+        : { ok: false, teks: it.nama + ' belum masuk ' + nmV + ': tab bulan ini belum ada. ' + (it.jadi ? 'Isi manual di sheet vendor.' : 'Skrip sheet mengirimnya dalam ±5 menit.') };
+      var tulis = [], st = String(f.row[f.c.st] || '').trim(), ada = function (k) { return f.c[k] != null && String(f.row[f.c[k]] || '').trim(); }, tgl = it.jadi || it.batal;
+      if (!it.batal && b && vdAngka(f.row[f.c.biaya]) !== b) tulis.push([f.c.biaya, b]);
+      if (tgl && f.c.ambil != null && !ada('ambil')) tulis.push([f.c.ambil, uxTulisNilai(tgl, true)]);
+      if (it.jadi && !/JADI/i.test(st)) tulis.push([f.c.st, 'JADI']);
+      if (it.jadi && f.c.pay != null && !ada('pay')) tulis.push([f.c.pay, 'PENDING']);
+      if (it.batal && !/JADI|CANCEL/i.test(st)) { tulis.push([f.c.st, 'CANCEL']); if (!ada('biaya')) tulis.push([f.c.biaya, '-']); }
+      if (!tulis.length && !f.baru) return { ok: true, sama: true, teks: nmV + ' sudah sesuai' };
+      return Promise.all(tulis.map(function (w) { return vdSel(v[2], f.tab, w[0], f.r, w[1]); })).then(function () {
+        var k = []; if (f.baru) k.push(it.nama + ' tercatat'); if (!it.batal && b) k.push('biaya ' + sqRp(b)); if (it.jadi) k.push('tgl ambil ' + it.jadi + ' · JADI'); if (it.batal) k.push('CANCEL');
+        return { ok: true, teks: nmV + ' (' + f.tab + ' baris ' + (f.r + 1) + '): ' + k.join(', ') };
+      });
+    }).catch(function (e) { return { ok: false, teks: nmV + ' tidak bisa diubah: ' + pesanError(e) + (it.lempar ? '. Skrip sheet mencoba lagi dalam ±5 menit.' : '') }; });
+  };
+  /* satu per satu: simpan dan pengecekan latar yang bersamaan tidak boleh menulis unit yang sama dua kali */
+  var _vdTulis161 = vdTulis, vdAntre = Promise.resolve();
+  vdTulis = function (it) { var p = vdAntre.then(function () { return _vdTulis161(it); }); vdAntre = p.then(function () {}, function () {}); return p; };
+  var _uxRencana161 = uxRencana;
+  uxRencana = function (aksi, v, rows, tab, hari) {
+    var R = _uxRencana161.apply(this, arguments);
+    try {
+      if (R && !R.error && v && /^(lemparP|ubahL|selesaiL|cancelL)$/.test(aksi)) {
+        var P = uxPeta(rows), a = uxCari(rows, P, aksi === 'lemparP' ? 'P' : 'L', v.k), tg = uxTampilTgl(hari);
+        if (a) {
+          var st = aksi === 'selesaiL' ? 'selesai' : aksi === 'cancelL' ? 'cancel' : aksi === 'ubahL' ? v.lst || '' : '';
+          R.vd = { ke: v.ke || a.ke, nama: a.nama, seri: a.seri, keluhan: a.keluhan, biaya: v.biaya != null && v.biaya !== '' ? v.biaya : a.biaya,
+            jadi: st === 'selesai' ? v.lp_done || v.done || tg : '', batal: st === 'cancel' ? tg : '', lempar: aksi === 'lemparP', pasti: aksi === 'ubahL' && !st };
+        }
+      }
+    } catch (e) { console.error(e); }
+    return R;
+  };
+  vdSelaraskan = function () {   // unit yang masih di Lempar Service: pastikan ada di sheet vendor, biaya disamakan (sekali per nilai biaya)
+    if (VD.jalan || !uxBoleh() || !ux.rows) return;
+    var P = uxPeta(ux.rows); if (P.error) return;
+    var kc = function (o) { return vNorm(o.ke) + '|' + o.nama + '|' + o.seri + '|' + vdAngka(o.biaya); };
+    var l = uxDaftar(ux.rows, P, 'L').filter(function (o) { return o.nama && o.seri && vdFile(o.ke) && !VD.cek[kc(o)]; }); if (!l.length) return;
+    var j = Promise.resolve(); VD.jalan = j;
+    l.forEach(function (o) { j = j.then(function () { return vdTulis({ ke: o.ke, nama: o.nama, seri: o.seri, keluhan: o.keluhan, biaya: o.biaya, pasti: true }).then(function (h) { if (h && h.ok) { VD.cek[kc(o)] = 1; if (!h.sama) toast(h.teks.charAt(0).toUpperCase() + h.teks.slice(1)); } }); }); });
+    var sudah = function () { VD.jalan = null; }; j.then(sudah, sudah);
+  };
 
   (function pulihkan() {
     var h = null;

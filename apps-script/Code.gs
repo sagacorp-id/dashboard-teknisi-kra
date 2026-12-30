@@ -7,12 +7,13 @@
  *   KODE_ADMIN, KODE_MANAGER, KODE_GILANG, KODE_FUAD, KODE_RYAN  → kode akses (otomatis diubah jadi hash lalu dihapus)
  *   GEMINI_API_KEY, GROQ_API_KEY → kunci Tanya asisten (bisa diisi dari dashboard: Pengaturan › Tanya Asisten)
  *   AI_URUTAN (mis. GEMINI,GROQ), GEMINI_MODEL, GROQ_MODEL → opsional
+ *   STOK_SANDI         → sandi administrator Stok PL Inter (diisi dari dashboard: Pengaturan › Stok PL Inter)
  *   DB_ID              → dibuat otomatis oleh pasang(): spreadsheet "KRA Dashboard DB"
  * File Kunci.js (bila ada) hanya dipakai sekali untuk memindahkan kunci ke Script Properties, lalu dihapus
  * pada pembaruan berikutnya. File itu tidak pernah ikut ke GitHub.
  */
 var KRA = {
-  VERSI: 'API-1.3',
+  VERSI: 'API-1.4',
   PERAN: ['ADMIN', 'MANAGER', 'GILANG', 'FUAD', 'RYAN'],
   SESI_INGAT_HARI: 30,          // "Ingat di perangkat ini"
   SESI_SINGKAT_JAM: 14,         // tanpa centang Ingat
@@ -40,6 +41,8 @@ function doPost(e) {
     if (req.aksi === 'aiInfo') return json_(aiInfo_(s));
     if (req.aksi === 'aiAtur') return json_(aiAtur_(req, s));
     if (req.aksi === 'aiTes') return json_(aiTes_(req, s));
+    if (req.aksi === 'stokMasuk') return json_(stokMasuk_(s));
+    if (req.aksi === 'stokAtur') return json_(stokAtur_(req, s));
     if (req.aksi === 'batch') {
       var hasil = (req.calls || []).slice(0, 60).map(function (c) {
         try { return { ok: true, hasil: jalan_(c.op, c.args || {}, s) }; } catch (x) { return galat_(x); }
@@ -108,6 +111,32 @@ function gantiKode_(req, s) {   // teknisi mengganti kode aksesnya sendiri dari 
   if (bentrok) return { ok: false, message: 'Password itu sudah dipakai akun lain. Pilih yang berbeda.' };
   PROP.setProperty('HASH_' + s.r, hb); cache.remove(ck);
   return { ok: true };
+}
+
+/* ================= Stok PL Inter: masuk administrator tanpa sandi di halaman web ================= */
+var STOK_API = 'https://script.google.com/macros/s/AKfycbwF9ssRSlPRhbFgaI2MeWdUpr0iWULOfOWB7vo00-nIMUSW9EqWSepFz93u2P5hrClabg/exec';
+var STOK_PERAN = ['GILANG', 'FUAD', 'RYAN', 'ADMIN', 'MANAGER'];
+function stokCoba_(sandi, s) {
+  var r = UrlFetchApp.fetch(STOK_API, { method: 'post', contentType: 'text/plain;charset=utf-8', payload: JSON.stringify({ fn: 'login', args: ['admin', sandi, 'kra-' + s.r.toLowerCase()] }), muteHttpExceptions: true, followRedirects: true });
+  var j; try { j = JSON.parse(r.getContentText()); } catch (x) { return { ok: false, message: 'Server Stok PL tidak menjawab (HTTP ' + r.getResponseCode() + ').' }; }
+  var d = j && j.ok ? j.data : null;
+  if (d && d.ok && d.token) return { ok: true, token: d.token };
+  return { ok: false, salah: !!(d && !d.locked), message: d && d.locked ? 'Stok PL terkunci sebentar karena sandi salah. Coba lagi 10 detik lagi.' : d ? 'Sandi administrator Stok PL tidak cocok.' : 'Server Stok PL menolak permintaan.' };
+}
+function stokMasuk_(s) {
+  if (STOK_PERAN.indexOf(s.r) < 0) return { ok: false, message: 'Login ini memakai Stok PL sebagai pengunjung.' };
+  var sandi = PROP.getProperty('STOK_SANDI'); if (!sandi) return { ok: false, message: 'Isi sandi administrator di Pengaturan › Stok PL Inter.' };
+  if (PROP.getProperty('STOK_SALAH')) return { ok: false, message: 'Sandi administrator Stok PL sudah berganti. Isi ulang di Pengaturan › Stok PL Inter.' };
+  var h = stokCoba_(sandi, s); if (h.salah) PROP.setProperty('STOK_SALAH', '1');   // jangan mencoba sandi salah berulang-ulang
+  return h;
+}
+function stokAtur_(req, s) {
+  if (AI_ATUR.indexOf(s.r) < 0) return { ok: false, message: 'Sandi Stok PL hanya bisa diisi oleh Gilang, admin, atau manager.' };
+  var v = String(req.sandi || ''); if (!v) return { ok: true, ada: !!PROP.getProperty('STOK_SANDI') && !PROP.getProperty('STOK_SALAH') };
+  if (v.length > 100) return { ok: false, message: 'Sandi terlalu panjang.' };
+  var h = stokCoba_(v, s); if (!h.ok) return { ok: false, message: h.message };
+  PROP.setProperty('STOK_SANDI', v); PROP.deleteProperty('STOK_SALAH');
+  return { ok: true, ada: true };
 }
 
 /* ================= operasi ================= */

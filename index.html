@@ -2,13 +2,13 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI Asisten Teknisi Karanganyar</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.6.2">
+<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.6.3">
 <link rel="icon" type="image/png" sizes="512x512" href="ikon/ikon-512.png"><link rel="icon" type="image/png" sizes="192x192" href="ikon/ikon-192.png">
 <link rel="apple-touch-icon" href="ikon/ikon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Teknisi KRA">
 <script src="config.js"></script>
-<script src="kra-api.js?v=162"></script>
+<script src="kra-api.js?v=163"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -6071,7 +6071,7 @@ html.ck-on .sq-opsi { z-index: 30; }
   function rbHitungT(t, rk) {
     var unit = rk.jadi.length, jasa = rk.totalServis, part = rk.totalPart;
     var hasil = Math.round(jasa * FEE_JASA[t] / 100), admin = unit * ADMIN_UNIT, feePart = Math.round(part * FEE_PART / 100);
-    return { unit: unit, jasa: jasa, part: part, hasil: hasil, admin: admin, feeJasa: hasil - admin, feePart: feePart, total: hasil - admin + feePart };
+    return { unit: unit, jasa: jasa, part: part, hasil: hasil, admin: admin, feeJasa: jasa ? hasil - admin : 0, feePart: feePart, total: (jasa ? hasil - admin : 0) + feePart };
   }
   function rbHitung(rk) { return rbHitungT(state.rb.tek, rk); }
   /* semua angka laporan bulanan satu teknisi, beserta pembandingnya */
@@ -6173,7 +6173,7 @@ html.ck-on .sq-opsi { z-index: 30; }
     var opsi = ''; for (var m = skr; m >= 0; m--) opsi += '<option value="' + m + '"' + (m === state.rb.bln ? ' selected' : '') + '>' + BLN_NAMA[m].charAt(0) + BLN_NAMA[m].slice(1).toLowerCase() + '</option>';
     $('rbBln').innerHTML = opsi;
     if (state.mcp) {
-      watch('lap', "'_LAP_SERVIS'!A2:S120", function (rows, err) { if (rows) state.lap = rows.filter(function (r) { return r && r[0]; }); else if (!state.lap && err && !transient[err.code]) state.lap = null; rbRender(); });
+      watch('lap', "'_LAP_SERVIS'!A2:S120", function (rows, err) { if (rows) state.lap = lapJudul(rows.filter(function (r) { return r && r[0]; })); else if (!state.lap && err && !transient[err.code]) state.lap = null; rbRender(); });
       watch('lap-jual', "'_LAP_JUAL'!A2:F900", function (rows, err) { if (rows) state.lapJual = rows.filter(function (r) { return r && r[0]; }); else if (!state.lapJual) state.lapJual = null; rbRender(); });
     }
     rbMuat();
@@ -9059,9 +9059,19 @@ html.ck-on .sq-opsi { z-index: 30; }
   function dtOto() { try { return localStorage.getItem('aiDtOto') !== '0'; } catch (e) { return true; } }
   function dtNorm(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
   function dtTindak(item) { return String(item || '').split(/\s*;\s*/).filter(function (s) { return s && !/^GARANSI\b/i.test(s); }).join(' + ').replace(/\s+/g, ' ').trim().slice(0, 60); }
+  function lapJudul(rows) {   // judul kolom teknisi di REKAB PART belum diganti admin (ILYAS) = part RYAN bulan itu
+    rows.forEach(function (x) {
+      if (String(x[1]).trim().toUpperCase() !== 'RYAN' || String(x[7] == null ? '' : x[7]).trim() !== '') return;
+      var y = rows.filter(function (z) { return z[0] === x[0] && String(z[1]).trim().toUpperCase() === 'ILYAS' && String(z[7] == null ? '' : z[7]).trim() !== ''; })[0];
+      if (y) { x[7] = y[7]; x[8] = y[8]; x[10] = ''; }
+    });
+    return rows;
+  }
   function dtNota(t) {   // nota jual berpenanda T: teknisi ini dalam periode berjalan; nota DP part tidak dihitung (masuk pendingan)
     if (!jualAktif()) return [];
     var hari = tglLokal(), per = null; try { per = d27Cari(state.d27.per[t] || [], hari); } catch (e) {}
+    if (!per && d27Pakai(t)) return [];                          // periode sheet belum termuat: jangan menebak (31/12 pernah memasukkan nota Desember ke Januari)
+    if (per && per.tab && ux.tab && per.tab !== ux.tab) return [];   // tab yang terbuka bukan tab periode ini
     var awal = per ? per.awal : hari.slice(0, 8) + '01';
     return state.jual.filter(function (x) { return x.tab === t && x.tgl >= awal && x.tgl <= hari && !/^\s*DP\b/i.test(x.item) && dtTindak(x.item); }).sort(function (a, b) { return a.tgl < b.tgl ? -1 : a.tgl > b.tgl ? 1 : a.kode < b.kode ? -1 : 1; });
   }
@@ -9397,7 +9407,7 @@ html.ck-on .sq-opsi { z-index: 30; }
     Object.keys(BK.sumber).forEach(function (k) {
       var s = BK.sumber[k], o = luar[k] || {};
       Object.keys(o).forEach(function (n) { s[n] = o[n]; });
-      if (!s.alamat && mandiri && s.pages) s.alamat = s.dalam ? new URL('fu/index.html?v=162', location.href).href : location.origin + '/' + s.pages;   // standalone: akun GitHub yang sama
+      if (!s.alamat && mandiri && s.pages) s.alamat = s.dalam ? new URL('fu/index.html?v=163', location.href).href : location.origin + '/' + s.pages;   // standalone: akun GitHub yang sama
     });
   })();
   VIEW_JUDUL.stok = 'Stok PL Inter'; VIEW_JUDUL.fu = 'FU Teknisi';
@@ -10421,8 +10431,9 @@ html.ck-on .sq-opsi { z-index: 30; }
   try { $('cariQ').setAttribute('placeholder', 'Cari nama + seri, atau no faktur (SRV-051226007)'); } catch (e) {}
 
   /* ============ KRA standalone v1.4 (9 Des 2026): tampilan baru ============ */
-  var KRA_VERSI = 'v1.6.2';
+  var KRA_VERSI = 'v1.6.3';
   var KRA_LOG = [
+    { v: 'v1.6.3', tgl: '2 Jan 2027', isi: ['Ganti bulan: servis ditunggu bulan lalu tidak lagi ikut tercatat di tab bulan baru', 'Rekap part Ryan tetap terbaca walau judul kolom di LAP SERVIS masih ILYAS', 'Fee jasa tidak lagi minus selama rekap jasa masih Rp0'] },
     { v: 'v1.6.2', tgl: '31 Des 2026', isi: ['Rekap Harian: pilihan Bulan laporan. Laporan bulan yang sudah lewat (mulai Desember 2026) bisa dibuka, dilengkapi dan disalin lengkap', 'Pergantian bulan tidak lagi menimpa catatan bulan lalu di tab _REKAP_HARIAN; baris Desember yang terlanjur kosong dipulihkan saat laporan Desember dibuka', 'Shortcut layar penuh diperbaiki dan ikonnya lebih tajam'] },
     { v: 'v1.6.1', tgl: '31 Des 2026', isi: ['Lempar service: unit langsung ditulis ke sheet vendor saat disimpan, tidak menunggu jadwal 5 menit (berlaku untuk Gilang, Fuad, Ryan)', 'Unit yang selesai sebelum sempat tercatat di sheet vendor tetap dicatat lengkap dengan biaya dan status JADI', 'Cancel unit lempar ikut mengubah status di sheet vendor jadi CANCEL', 'Tab vendor 2027 (JAN sampai DES) dikenali; sebelumnya hanya DES_26'] },
     { v: 'v1.6.0', tgl: '31 Des 2026', isi: ['Pencarian dirapikan: unit yang masih di toko di atas dengan tombol sesuai jenisnya, unit yang sudah selesai jadi daftar ringkas', 'Pencarian di HP tidak lagi menutup seluruh layar, dan formulir Ubah / Edit SID terbuka di depan hasil pencarian (dulu tertutup di belakangnya)', 'Tgl terakhir konfirm user: klik 2x (atau tombol Hari ini) langsung terisi tanggal hari ini', 'FU Teknisi menjadi bagian dashboard ini dan masuk otomatis sesuai teknisi yang login', 'Stok PL Inter masuk otomatis sebagai administrator untuk semua login (sandi disimpan di server, diisi sekali di Pengaturan)', 'Jasa tanpa nominal boleh disimpan selama ada minimal 1 jasa yang bernominal (butuh program PC toko KRA-3.1)', 'Nota RTRPJT diberi keterangan Penjualan dan nama marketingnya'] },

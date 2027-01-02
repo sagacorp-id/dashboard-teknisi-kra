@@ -2,13 +2,13 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI Asisten Teknisi Karanganyar</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.6.3">
+<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.6.4">
 <link rel="icon" type="image/png" sizes="512x512" href="ikon/ikon-512.png"><link rel="icon" type="image/png" sizes="192x192" href="ikon/ikon-192.png">
 <link rel="apple-touch-icon" href="ikon/ikon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Teknisi KRA">
 <script src="config.js"></script>
-<script src="kra-api.js?v=163"></script>
+<script src="kra-api.js?v=164"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -2999,6 +2999,14 @@ html.ck-on .sq-opsi { z-index: 30; }
 .rh-lalu { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; background: rgba(21,87,176,.08); color: var(--ink); font-size: 14px; }
 .rh-lalu[hidden] { display: none; } .rh-lalu.arsip { background: rgba(211,155,19,.14); } .rh-lalu span { flex: 1 1 240px; } .rh-lalu .btn { white-space: nowrap; }
 @media (max-width: 600px) { .rh-lalu .btn { width: 100%; min-height: 44px; } #rhBln { flex: 1 1 100%; min-height: 44px; } }
+
+/* v1.6.4: status live */
+.lv-st{display:inline-block}
+.lv-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#16A34A;margin:0 6px 1px 0;animation:lvNyala 2s ease-in-out infinite}
+.lv-dot.putus{background:#D97706;animation:none}
+@keyframes lvNyala{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.lv-dot{animation:none}}
+.lv-baris{margin:2px 0 10px;padding:0 16px}.lv-baris:has(.lv-st:empty){display:none}
 </style>
 </head><body>
 
@@ -3338,6 +3346,7 @@ html.ck-on .sq-opsi { z-index: 30; }
       <div class="stat-row rb-stat" id="rbKartu"></div>
       <div class="note" id="rbInfo">Memuat…</div>
       <div class="sub-h">Kroscek <span class="save-st">dashboard teknisi ↔ LAP SERVIS (rekap jasa, part, cancel, retur) ↔ nota jual SID</span></div>
+      <div class="save-st lv-baris"><span class="lv-st" role="status" aria-live="off"></span></div>
       <div class="viz-root" id="rbGrafik"></div>
       <div class="sub-h">Penyebab selisih &amp; cara mencocokkan</div>
       <div id="rbSebab"></div>
@@ -6173,8 +6182,8 @@ html.ck-on .sq-opsi { z-index: 30; }
     var opsi = ''; for (var m = skr; m >= 0; m--) opsi += '<option value="' + m + '"' + (m === state.rb.bln ? ' selected' : '') + '>' + BLN_NAMA[m].charAt(0) + BLN_NAMA[m].slice(1).toLowerCase() + '</option>';
     $('rbBln').innerHTML = opsi;
     if (state.mcp) {
-      watch('lap', "'_LAP_SERVIS'!A2:S120", function (rows, err) { if (rows) state.lap = lapJudul(rows.filter(function (r) { return r && r[0]; })); else if (!state.lap && err && !transient[err.code]) state.lap = null; rbRender(); });
-      watch('lap-jual', "'_LAP_JUAL'!A2:F900", function (rows, err) { if (rows) state.lapJual = rows.filter(function (r) { return r && r[0]; }); else if (!state.lapJual) state.lapJual = null; rbRender(); });
+      watch('lap', "'_LAP_SERVIS'!A2:S120", function (rows, err) { if (rows) state.lap = lapJudul(lvGabung('lap', rows.filter(function (r) { return r && r[0]; }))); else if (!state.lap && err && !transient[err.code]) state.lap = null; rbRender(); });
+      watch('lap-jual', "'_LAP_JUAL'!A2:F900", function (rows, err) { if (rows) state.lapJual = lvGabung('jual', rows.filter(function (r) { return r && r[0]; })); else if (!state.lapJual) state.lapJual = null; rbRender(); });
     }
     rbMuat();
   }
@@ -7844,7 +7853,7 @@ html.ck-on .sq-opsi { z-index: 30; }
   var _mulai48 = mulai;
   mulai = function () {
     var s0 = state.started; _mulai48();
-    if (!s0 && state.started) watch('lap-rinci', "'_LAP_RINCI'!A2:M1500", function (rows) { if (rows) { state.lapRinci = rows.filter(function (r) { return r && r[0]; }); try { rbRender(); } catch (e) {} } });
+    if (!s0 && state.started) watch('lap-rinci', "'_LAP_RINCI'!A2:M1500", function (rows) { if (rows) { state.lapRinci = lvGabung('rinci', rows.filter(function (r) { return r && r[0]; })); try { rbRender(); } catch (e) {} } });
   };
   function rbNorm(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').replace(/\b(KAK|KA|BU|IBU|PAK|BAPAK|MAS|MBAK|MB|SDR|BPK)\b/g, ' ').replace(/\s+/g, ' ').trim(); }
   function rbNamaCocok(a, b) {
@@ -9059,6 +9068,7 @@ html.ck-on .sq-opsi { z-index: 30; }
   function dtOto() { try { return localStorage.getItem('aiDtOto') !== '0'; } catch (e) { return true; } }
   function dtNorm(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
   function dtTindak(item) { return String(item || '').split(/\s*;\s*/).filter(function (s) { return s && !/^GARANSI\b/i.test(s); }).join(' + ').replace(/\s+/g, ' ').trim().slice(0, 60); }
+  var lvGabung = function (jenis, rows) { return rows; };   // diganti di v14.js (live)
   function lapJudul(rows) {   // judul kolom teknisi di REKAB PART belum diganti admin (ILYAS) = part RYAN bulan itu
     rows.forEach(function (x) {
       if (String(x[1]).trim().toUpperCase() !== 'RYAN' || String(x[7] == null ? '' : x[7]).trim() !== '') return;
@@ -9407,7 +9417,7 @@ html.ck-on .sq-opsi { z-index: 30; }
     Object.keys(BK.sumber).forEach(function (k) {
       var s = BK.sumber[k], o = luar[k] || {};
       Object.keys(o).forEach(function (n) { s[n] = o[n]; });
-      if (!s.alamat && mandiri && s.pages) s.alamat = s.dalam ? new URL('fu/index.html?v=163', location.href).href : location.origin + '/' + s.pages;   // standalone: akun GitHub yang sama
+      if (!s.alamat && mandiri && s.pages) s.alamat = s.dalam ? new URL('fu/index.html?v=164', location.href).href : location.origin + '/' + s.pages;   // standalone: akun GitHub yang sama
     });
   })();
   VIEW_JUDUL.stok = 'Stok PL Inter'; VIEW_JUDUL.fu = 'FU Teknisi';
@@ -10431,8 +10441,9 @@ html.ck-on .sq-opsi { z-index: 30; }
   try { $('cariQ').setAttribute('placeholder', 'Cari nama + seri, atau no faktur (SRV-051226007)'); } catch (e) {}
 
   /* ============ KRA standalone v1.4 (9 Des 2026): tampilan baru ============ */
-  var KRA_VERSI = 'v1.6.3';
+  var KRA_VERSI = 'v1.6.4';
   var KRA_LOG = [
+    { v: 'v1.6.4', tgl: '2 Jan 2027', isi: ['Rekap Bulanan dan Rekap Harian langsung (live): selama tabnya terbuka, LAP SERVIS, sheet dashboard, dan kiriman SID dicek tiap ±4 detik', 'LAP SERVIS dibaca langsung dari file admin, tidak lagi menunggu salinan per jam', 'Keterangan Live menampilkan jam cek terakhir dan jam admin menyimpan file'] },
     { v: 'v1.6.3', tgl: '2 Jan 2027', isi: ['Ganti bulan: servis ditunggu bulan lalu tidak lagi ikut tercatat di tab bulan baru', 'Rekap part Ryan tetap terbaca walau judul kolom di LAP SERVIS masih ILYAS', 'Fee jasa tidak lagi minus selama rekap jasa masih Rp0'] },
     { v: 'v1.6.2', tgl: '31 Des 2026', isi: ['Rekap Harian: pilihan Bulan laporan. Laporan bulan yang sudah lewat (mulai Desember 2026) bisa dibuka, dilengkapi dan disalin lengkap', 'Pergantian bulan tidak lagi menimpa catatan bulan lalu di tab _REKAP_HARIAN; baris Desember yang terlanjur kosong dipulihkan saat laporan Desember dibuka', 'Shortcut layar penuh diperbaiki dan ikonnya lebih tajam'] },
     { v: 'v1.6.1', tgl: '31 Des 2026', isi: ['Lempar service: unit langsung ditulis ke sheet vendor saat disimpan, tidak menunggu jadwal 5 menit (berlaku untuk Gilang, Fuad, Ryan)', 'Unit yang selesai sebelum sempat tercatat di sheet vendor tetap dicatat lengkap dengan biaya dan status JADI', 'Cancel unit lempar ikut mengubah status di sheet vendor jadi CANCEL', 'Tab vendor 2027 (JAN sampai DES) dikenali; sebelumnya hanya DES_26'] },
@@ -12896,8 +12907,14 @@ html.ck-on .sq-opsi { z-index: 30; }
     return b;
   };
   var LAPM = { minta: 0, kunci: '' };
+  var LV = { ada: null, data: {}, sidik: {}, kosong: {}, sid: '', ok: 0, jalan: 0, tm: 0, galat: '' };
+  lvGabung = function (jenis, rows) {   // salinan per jam di sheet tidak boleh menimpa angka live yang lebih baru
+    if (jenis === 'lap') rows.forEach(function (r) { var d = LV.data[String(r[0]).trim()], f = d && lapWaktu(r[18]); if (f && f.ms > d.mod) delete LV.data[String(r[0]).trim()]; });
+    Object.keys(LV.data).forEach(function (b) { rows = rows.filter(function (r) { return String(r[0]).trim() !== b; }).concat(LV.data[b][jenis]); });
+    return rows;
+  };
   function lapMinta(sebab) {
-    if (!state.mcp || !state.role) return;
+    if (!state.mcp || !state.role || LV.ada !== false) return;   // v1.6.4: server baru membaca langsung; jalur lama hanya cadangan
     var kini = Date.now(), lalu = 0; try { lalu = +localStorage.getItem('kraLapMinta') || 0; } catch (e) {}
     if (kini - Math.max(lalu, LAPM.minta) < 3 * 60000) { try { state.mcp.invalidate(SERVER, 'get_values'); } catch (e) {} return; }
     var b = rbLapBaca(rbBlnIso());
@@ -12923,9 +12940,56 @@ html.ck-on .sq-opsi { z-index: 30; }
     } catch (e) {}
     return r;
   };
+  /* v1.6.4: LIVE. Selama Rekap Bulanan / Rekap Harian tampil, server ditanya tiap ±4 detik; yang dikirim hanya yang berubah. */
+  function lvKini() {
+    var v = document.querySelector('.view[data-view="bulanan"]'); if (v && !v.hidden && state.rb && state.rb.bln != null) return { bln: rbBlnIso(), tek: state.rb.tek || state.role };
+    v = document.querySelector('.view[data-view="harian"]'); if (v && !v.hidden) return { bln: lapIsoKini(), tek: (RH && RH.tek) || state.tab };
+    return null;
+  }
+  function lvJamDetik(ms) { var d = new Date(ms); return lapPad(d.getHours()) + ':' + lapPad(d.getMinutes()) + ':' + lapPad(d.getSeconds()); }
+  function lvIsi(bln) {
+    var d = LV.data[bln], m = d && new Date(d.mod), telat = LV.ok && Date.now() - LV.ok > 20000;
+    var file = d ? ' · LAP SERVIS disimpan admin ' + sidTgl(msIso(m)) + ' ' + lapPad(m.getHours()) + ':' + lapPad(m.getMinutes()) : LV.kosong[bln] ? ' · file LAP SERVIS bulan ini belum ada' : '';
+    if (LV.galat) return '<i class="lv-dot putus"></i><b>LAP SERVIS belum terbaca</b>, dicoba lagi otomatis' + file;
+    if (!LV.ok || telat) return '<i class="lv-dot putus"></i><b>Menyambung…</b>' + file;
+    return '<i class="lv-dot"></i><b>Live</b> · dicek ' + lvJamDetik(LV.ok) + file;
+  }
+  function lvTampil() { var k = lvKini(); if (!k) return; Array.prototype.forEach.call(document.querySelectorAll('.lv-st'), function (el) { el.innerHTML = lvIsi(el.getAttribute('data-bln') || k.bln); }); }
+  function lvPasang(bln, d) {
+    LV.data[bln] = d; var ganti = function (lama, baru) { return (lama || []).filter(function (r) { return String(r[0]).trim() !== bln; }).concat(baru); };
+    state.lap = lapJudul(ganti(state.lap, d.lap)); state.lapJual = ganti(state.lapJual, d.jual); state.lapRinci = ganti(state.lapRinci, d.rinci);
+    try { rbRender(); } catch (e) {} try { rhSegar(); } catch (e) {}
+  }
+  function lvCek() {
+    clearTimeout(LV.tm); LV.tm = setTimeout(lvCek, 4000);
+    var k = lvKini(); if (!k || LV.jalan || LV.ada === false || document.hidden || !state.mcp || !state.role || !state.started) return;
+    var d = LV.data[k.bln], kt = 'tab-' + k.tek, df = state.unsub[kt] && watchDefs[kt], sk = LV.sidik[kt] || {}, arg = { bln: k.bln, sejak: d ? d.mod : 0, sid: LV.sid };
+    if (df) arg.tab = { id: df[2] || SHEET_ID, range: df[0], sidik: sk.r === df[0] ? sk.s : '' };
+    LV.jalan = Date.now();
+    panggil('live', arg).then(function (r) {
+      r = (r && r.payload) || {};
+      LV.jalan = 0; LV.ada = true; LV.ok = Date.now();
+      if (!state.role) return;
+      var L = r.lap || {}; LV.galat = L.galat || ''; LV.kosong[k.bln] = !!L.kosong;
+      if (L.lap) lvPasang(k.bln, L);
+      if (df && r.tab && r.tab.values && watchDefs[kt] === df) { LV.sidik[kt] = { r: df[0], s: r.tab.sidik }; df[1](r.tab.values, null); }
+      if (r.sid && r.sid.sidik) { if (LV.sid && r.sid.sidik !== LV.sid) { try { state.mcp.invalidate(SERVER, 'get_values'); } catch (e) {} } LV.sid = r.sid.sidik; }
+      lvTampil();
+      if (L.lap || L.sibuk) { clearTimeout(LV.tm); LV.tm = setTimeout(lvCek, L.sibuk ? 1500 : 4000); }
+    }, function (e) {
+      LV.jalan = 0;
+      if (/Operasi tidak dikenal/i.test(e && e.message || '')) { LV.ada = false; try { lapMinta('Rekap dibuka'); } catch (x) {} try { rbRender(); } catch (x) {} return; }   // server belum diperbarui: cara lama
+      lvTampil();
+    });
+  }
+  setTimeout(lvCek, 2000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) lvCek(); });
+  document.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('[data-view="bulanan"],[data-view="harian"],#rfBtn')) setTimeout(lvCek, 60); });
+  $('rbBln').addEventListener('change', function () { setTimeout(lvCek, 60); });
   rbLapJam = function (bln) {
+    if (LV.ada !== false) return ' <span class="lv-st" data-bln="' + esc(bln) + '">' + lvIsi(bln) + '</span>';
     var b = rbLapBaca(bln); if (!b) return '';
-    return ' LAP SERVIS ' + (b.file ? 'terakhir disimpan admin <b>' + sidTgl(b.file.iso) + ' ' + b.file.jam + '</b>, ' : '') + 'dibaca dashboard <b>' + sidTgl(b.iso) + ' ' + b.jam + '</b>. Simpanan admin berikutnya terbaca otomatis ±1–3 menit (skrip sheet v6.3); buka ulang tab ini atau tekan Refresh untuk meminta baca sekarang.';
+    return ' LAP SERVIS ' + (b.file ? 'terakhir disimpan admin <b>' + sidTgl(b.file.iso) + ' ' + b.file.jam + '</b>, ' : '') + 'dibaca dashboard <b>' + sidTgl(b.iso) + ' ' + b.jam + '</b>.';
   };
 
   /* =====================================================================

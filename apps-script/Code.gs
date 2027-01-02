@@ -13,7 +13,7 @@
  * pada pembaruan berikutnya. File itu tidak pernah ikut ke GitHub.
  */
 var KRA = {
-  VERSI: 'API-1.4',
+  VERSI: 'API-1.5',
   PERAN: ['ADMIN', 'MANAGER', 'GILANG', 'FUAD', 'RYAN'],
   SESI_INGAT_HARI: 30,          // "Ingat di perangkat ini"
   SESI_SINGKAT_JAM: 14,         // tanpa centang Ingat
@@ -159,6 +159,7 @@ function jalan_(op, a, s) {
       var r3 = Sheets.Spreadsheets.batchUpdate({ requests: a.requests || [] }, idSheet_(a.spreadsheetId));
       ubahVersi_(a.spreadsheetId); return r3;
     }
+    case 'live': return live_(a);
     case 'search_files': return cariFile_(a);
     case 'db_get': return dbGet_(a.path);
     case 'db_set': return dbSet_(a.path, a.data, s, false);
@@ -192,6 +193,315 @@ function cariFile_(a) {   // halaman hanya memakai bentuk "parentId = '<folder>'
   it = folder.getFolders(); while (it.hasNext() && out.length < 200) { var d = it.next(); if (!d.isTrashed()) out.push({ id: d.getId(), title: d.getName(), mimeType: 'application/vnd.google-apps.folder' }); }
   it = folder.getFiles(); while (it.hasNext() && out.length < 400) { var f = it.next(); if (!f.isTrashed()) out.push({ id: f.getId(), title: f.getName(), mimeType: f.getMimeType() }); }
   return { files: out };
+}
+
+/* ================= Rekap langsung (API-1.5) =================
+   Halaman memanggil op 'live' tiap ±4 detik selama Rekap Bulanan / Rekap Harian terbuka:
+   - LAP SERVIS: waktu simpan file dibandingkan; bila berubah, file .xlsx dibaca langsung dari Drive (hanya membaca),
+   - tab dashboard teknisi & catatan kirim SID: dibaca segar, dikirim hanya bila isinya berubah. */
+var LIVE_SID = '1WTE8yyHp5K6zziWC5sBBCyXXj8pSJXKrxEV9W_GAaGI';
+function live_(a) {
+  var out = { jam: Date.now() };
+  if (a.bln) { try { out.lap = lapLangsung_(String(a.bln), +a.sejak || 0); } catch (x) { out.lap = { galat: String(x && x.message || x).slice(0, 200) }; } }
+  if (a.tab && a.tab.id && a.tab.range) { try { out.tab = liveNilai_(idSheet_(a.tab.id), String(a.tab.range), a.tab.sidik); } catch (x2) { out.tab = { galat: String(x2 && x2.message || x2).slice(0, 200) }; } }
+  try {
+    out.sid = liveNilai_(LIVE_SID, "'_SID_LOG'!A2:B2", a.sid);
+    if (!out.sid.sama) ubahVersi_(LIVE_SID);      // data SID baru masuk: pembacaan berikutnya tidak memakai cache
+  } catch (x3) { out.sid = { galat: String(x3 && x3.message || x3).slice(0, 200) }; }
+  return out;
+}
+function liveNilai_(id, range, sidik) {   // cache 4 detik: beberapa perangkat bersamaan tetap satu kali baca
+  var cache = CacheService.getScriptCache(), k = 'lv:' + hash_(id + '|' + (cache.get('ver:' + id) || '0') + '|' + range).slice(0, 40), teks = cache.get(k);
+  if (!teks) { teks = JSON.stringify(Sheets.Spreadsheets.Values.get(id, range).values || []); if (teks.length < 95000) { try { cache.put(k, teks, 4); } catch (x) {} } }
+  var s = hash_(teks).slice(0, 16);
+  return s === sidik ? { sama: true, sidik: s } : { sidik: s, values: JSON.parse(teks) };
+}
+function lapId_(bln) {
+  if (!/^\d{4}-\d{2}$/.test(bln)) throw new Error('bulan tidak sah');
+  var cache = CacheService.getScriptCache(), ada = cache.get('lapid:' + bln); if (ada) return ada;
+  var r = (Sheets.Spreadsheets.Values.get(LIVE_SID, "'_ATUR'!A2:B80").values || []).filter(function (x) { return String(x[0]).trim() === bln && x[1]; })[0];
+  var m = r && (/\/d\/([A-Za-z0-9_-]{20,})/.exec(String(r[1])) || /^([A-Za-z0-9_-]{20,})$/.exec(String(r[1]).trim()));
+  if (!m) return '';
+  cache.put('lapid:' + bln, m[1], 300); return m[1];
+}
+function lapLangsung_(bln, sejak) {
+  var id = lapId_(bln); if (!id) return { kosong: true };
+  var f = DriveApp.getFileById(id), mod = f.getLastUpdated().getTime();
+  if (mod === sejak) return { sama: true, mod: mod };
+  var cache = CacheService.getScriptCache(), k = 'lap2:' + id + ':' + mod, ada = cache.get(k);
+  if (ada) return JSON.parse(Utilities.ungzip(Utilities.newBlob(Utilities.base64Decode(ada), 'application/x-gzip')).getDataAsString('UTF-8'));
+  if (cache.get(k + ':s')) return { sibuk: true };      // perangkat lain sedang membaca file yang sama
+  cache.put(k + ':s', '1', 25);
+  try {
+    var o = lapBaris_(bln, f.getBlob(), mod);
+    try { var z = Utilities.base64Encode(Utilities.gzip(Utilities.newBlob(JSON.stringify(o), 'application/json')).getBytes()); if (z.length < 95000) cache.put(k, z, 3600); } catch (x) {}
+    return o;
+  } finally { cache.remove(k + ':s'); }
+}
+/** Susunan baris sama dengan tab _LAP_SERVIS, _LAP_JUAL, _LAP_RINCI buatan skrip sheet SID v6.3. */
+function lapBaris_(bln, blob, mod) {
+  blob.setContentType('application/zip');
+  var peta = {}; Utilities.unzip(blob).forEach(function (x) { peta[x.getName()] = x; });
+  var h = lapUrai_(function (nama) { return peta[nama] ? peta[nama].getDataAsString('UTF-8') : ''; });
+  if (h.catatan.length) throw new Error(h.catatan.join('; '));   // file setengah tersimpan: pakai angka sebelumnya, dicoba lagi
+  var w = function (t) { return Utilities.formatDate(new Date(t), 'Asia/Jakarta', 'dd/MM/yyyy HH:mm:ss'); }, baca = w(Date.now()), simpan = w(mod), lap = [], jual = [], rinci = [];
+  var teks = function (r) { return r.map(function (v) { return String(v == null ? '' : v); }); };
+  var ekor = function (t) { var rt = h.retur && h.retur.per[t] != null ? h.retur.per[t] : '', c = h.cancel && h.cancel.per[t]; return [rt, c ? c.cancel : '', c ? c.non : '', c ? c.user : '', c ? c.normal : '', c ? c.garansi : '', c ? c.nopart : '', simpan]; };
+  Object.keys(h.jasa).forEach(function (t) { var j = h.jasa[t], p = h.part[t] || {}; lap.push(teks([bln, t, j['UNIT'], j['TOTAL'], j['HASIL PER@'], j['BIAYA ADMIN'], j['FEE BERSIH'], p['TOTAL'], p['FEE'], baca, h.part[t] ? '' : 'tidak ada kolom ' + t + ' di REKAB PART'].concat(ekor(t)))); });
+  Object.keys(h.part).forEach(function (t) { if (!h.jasa[t]) lap.push(teks([bln, t, '', '', '', '', '', h.part[t]['TOTAL'], h.part[t]['FEE'], baca, 'hanya ada di REKAB PART'].concat(ekor(t)))); });
+  var s = h.cancel ? h.cancel.semua : null;
+  lap.push(teks([bln, '(SEMUA)', '', '', '', '', '', '', '', baca, '', h.retur ? h.retur.total : '', s ? s.cancel : '', s ? s.non : '', s ? s.user : '', s ? s.normal : '', s ? s.garansi : '', s ? s.nopart : '', simpan]));
+  jual.push([bln, '(TAB)', h.tabHarian.join('|'), '', '', '']);
+  h.jual.forEach(function (x) { jual.push(teks([bln].concat(x))); });
+  h.rinci.forEach(function (x) { rinci.push(teks([bln].concat(x))); });
+  return { mod: mod, lap: lap, jual: jual, rinci: rinci };
+}
+/* ---- pembaca .xlsx: salinan persis dari skrip sheet SID v6.3 ---- */
+function xlsxTeks_(s) {
+  return String(s).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, function (m, d) { return String.fromCharCode(+d); }).replace(/&amp;/g, '&');
+}
+function xlsxDaftarSheet_(wbXml, relsXml) {
+  var rel = {}, out = {}, m, re = /<Relationship\b[^>]*>/g;
+  while ((m = re.exec(relsXml))) {
+    var id = /\bId="([^"]+)"/.exec(m[0]), tg = /\bTarget="([^"]+)"/.exec(m[0]);
+    if (id && tg) rel[id[1]] = tg[1].replace(/^\/xl\//, '').replace(/^\//, '');
+  }
+  re = /<sheet\b[^>]*>/g;
+  while ((m = re.exec(wbXml))) {
+    var nm = /\bname="([^"]*)"/.exec(m[0]), rid = /\br:id="([^"]+)"/.exec(m[0]);
+    if (nm && rid && rel[rid[1]]) out[xlsxTeks_(nm[1])] = 'xl/' + rel[rid[1]];
+  }
+  return out;
+}
+function xlsxString_(ssXml) {
+  var out = [], m, re = /<si\b[^>]*>([\s\S]*?)<\/si>|<si\b[^>]*\/>/g;
+  while ((m = re.exec(ssXml))) {
+    var isi = m[1] || '', t = '', n, rt = /<t\b[^>]*>([\s\S]*?)<\/t>/g;
+    isi = isi.replace(/<rPh\b[\s\S]*?<\/rPh>/g, '');
+    while ((n = rt.exec(isi))) t += n[1];
+    out.push(xlsxTeks_(t));
+  }
+  return out;
+}
+/** Mengembalikan peta { 'B4': nilai } berisi teks atau angka hasil hitung yang tersimpan di file. */
+function xlsxSel_(sheetXml, strings) {
+  var out = {}, m, re = /<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g;
+  while ((m = re.exec(sheetXml))) {
+    var a = m[1], isi = m[2] || '', r = /\br="([A-Z]+\d+)"/.exec(a);
+    if (!r || !isi) continue;
+    var t = /\bt="([^"]+)"/.exec(a), v = /<v\b[^>]*>([\s\S]*?)<\/v>/.exec(isi), val;
+    if (t && t[1] === 's') val = v ? strings[+v[1]] : '';
+    else if (t && t[1] === 'inlineStr') { var it = /<t\b[^>]*>([\s\S]*?)<\/t>/.exec(isi); val = it ? xlsxTeks_(it[1]) : ''; }
+    else if (t && (t[1] === 'str' || t[1] === 'e')) val = v ? xlsxTeks_(v[1]) : '';
+    else if (v) { var num = Number(v[1]); val = isNaN(num) ? v[1] : num; }
+    else continue;
+    if (val !== '' && val != null) out[r[1]] = val;
+  }
+  return out;
+}
+function xlsxKol_(huruf) { var n = 0; for (var i = 0; i < huruf.length; i++) n = n * 26 + huruf.charCodeAt(i) - 64; return n; }
+function xlsxHuruf_(n) { var s = ''; while (n > 0) { var k = (n - 1) % 26; s = String.fromCharCode(65 + k) + s; n = (n - 1 - k) / 26; } return s; }
+
+/** Dari sel satu tab rekap: cari baris judul (yang memuat "TGL"), lalu ambil baris berlabel untuk tiap kolom teknisi. */
+function lapAmbil_(sel, label) {
+  var hdr = null, k;
+  for (k in sel) if (String(sel[k]).trim().toUpperCase() === 'TGL') { var mm = /^([A-Z]+)(\d+)$/.exec(k); if (!hdr || +mm[2] < hdr.r) hdr = { c: xlsxKol_(mm[1]), r: +mm[2] }; }
+  if (!hdr) return null;
+  var kol = {}, c;
+  for (c = hdr.c + 1; c <= hdr.c + 8; c++) {
+    var nm = sel[xlsxHuruf_(c) + hdr.r];
+    if (nm == null || String(nm).trim() === '') break;
+    kol[String(nm).trim().toUpperCase()] = c;
+  }
+  var baris = {}, r;
+  for (r = hdr.r + 1; r <= hdr.r + 80; r++) {
+    var lb = sel[xlsxHuruf_(hdr.c) + r];
+    if (lb == null) continue;
+    lb = String(lb).trim().toUpperCase();
+    for (var i = 0; i < label.length; i++) if (lb === label[i] && baris[label[i]] == null) baris[label[i]] = r;
+  }
+  var out = {};
+  Object.keys(kol).forEach(function (n) {
+    out[n] = {};
+    label.forEach(function (lb2) { var v = baris[lb2] != null ? sel[xlsxHuruf_(kol[n]) + baris[lb2]] : null; out[n][lb2] = typeof v === 'number' ? Math.round(v) : (v == null ? '' : v); });
+  });
+  return out;
+}
+
+/* ---------- v4: tab RETUR SRV, CANCEL, dan tab harian ---------- */
+var LAP_TEK = ['GILANG', 'RYAN', 'FUAD', 'OTHER', 'ILYAS'];
+function lapCari_(sel, teks, awalan) {   // sel paling atas yang isinya = teks (atau diawali teks)
+  var hasil = null, k;
+  for (k in sel) {
+    var v = String(sel[k]).replace(/\s+/g, ' ').trim().toUpperCase();
+    if (awalan ? v.indexOf(teks) !== 0 : v !== teks) continue;
+    var mm = /^([A-Z]+)(\d+)$/.exec(k);
+    if (!hasil || +mm[2] < hasil.r || (+mm[2] === hasil.r && xlsxKol_(mm[1]) < hasil.c)) hasil = { c: xlsxKol_(mm[1]), r: +mm[2] };
+  }
+  return hasil;
+}
+function lapNilai_(sel, c, r) { var v = sel[xlsxHuruf_(c) + r]; return v == null ? '' : v; }
+function lapSatu_(v) { return v === 1 || String(v).trim() === '1'; }
+
+/** Tab RETUR SRV: jumlah baris bertanda 1 di kolom tiap teknisi. */
+function lapRetur_(sel) {
+  var h = lapCari_(sel, 'TEKNISI');
+  if (!h) return null;
+  var kol = {}, c, r, out = {}, total = 0;
+  for (c = h.c; c <= h.c + 6; c++) { var nm = String(lapNilai_(sel, c, h.r + 1)).trim().toUpperCase(); if (LAP_TEK.indexOf(nm) >= 0) kol[nm] = c; }
+  if (!Object.keys(kol).length) return null;
+  Object.keys(kol).forEach(function (n) { out[n] = 0; });
+  for (r = h.r + 2; r <= h.r + 400; r++) {
+    var label = ''; for (c = 1; c <= 4; c++) label += ' ' + String(lapNilai_(sel, c, r)).toUpperCase();
+    if (/TOTAL RETUR/.test(label)) break;
+    Object.keys(kol).forEach(function (n) { if (lapSatu_(lapNilai_(sel, kol[n], r))) { out[n]++; total++; } });
+  }
+  return { per: out, total: total };
+}
+
+/** Tab CANCEL: per teknisi jumlah tanda di kolom "cancel" dan "non", dirinci menurut kategori baris itu. */
+function lapCancel_(sel) {
+  var h = lapCari_(sel, 'TEKNISI');
+  if (!h) return null;
+  var kol = {}, c, r, kat = {};
+  for (c = h.c; c <= h.c + 12; c++) { var nm = String(lapNilai_(sel, c, h.r + 1)).trim().toUpperCase(); if (LAP_TEK.indexOf(nm) >= 0) kol[nm] = c; }
+  if (!Object.keys(kol).length) return null;
+  for (c = 1; c < h.c; c++) {
+    var lb = String(lapNilai_(sel, c, h.r + 1)).replace(/\s+/g, ' ').trim().toUpperCase();
+    if (lb === 'NORMAL') kat.normal = c; else if (lb === 'GARANSI') kat.garansi = c; else if (lb === 'CANCEL USER') kat.user = c; else if (/NO PART|SERI LAMA/.test(lb)) kat.nopart = c;
+  }
+  var kosong = function () { return { cancel: 0, non: 0, user: 0, normal: 0, garansi: 0, nopart: 0 }; };
+  var per = {}, semua = kosong(), baris = 0;
+  Object.keys(kol).forEach(function (n) { per[n] = kosong(); });
+  for (r = h.r + 3; r <= h.r + 320; r++) {
+    var isi = String(lapNilai_(sel, 4, r)).trim() + String(lapNilai_(sel, 5, r)).trim();   // nama / merk
+    var k = { user: kat.user && lapSatu_(lapNilai_(sel, kat.user, r)), normal: kat.normal && lapSatu_(lapNilai_(sel, kat.normal, r)), garansi: kat.garansi && lapSatu_(lapNilai_(sel, kat.garansi, r)), nopart: kat.nopart && lapSatu_(lapNilai_(sel, kat.nopart, r)) };
+    if (!isi && !k.user && !k.normal && !k.garansi && !k.nopart) continue;
+    if (!isi) continue;            // baris jumlah di bawah tabel tidak punya nama
+    baris++;
+    ['user', 'normal', 'garansi', 'nopart'].forEach(function (x) { if (k[x]) semua[x]++; });
+    Object.keys(kol).forEach(function (n) {
+      var cc = lapSatu_(lapNilai_(sel, kol[n], r)), nn = lapSatu_(lapNilai_(sel, kol[n] + 1, r));
+      if (!cc && !nn) return;
+      if (cc) { per[n].cancel++; semua.cancel++; } else { per[n].non++; semua.non++; }
+      ['user', 'normal', 'garansi', 'nopart'].forEach(function (x) { if (k[x]) per[n][x]++; });
+    });
+  }
+  return { per: per, semua: semua, baris: baris };
+}
+
+/** Satu tab harian: baris yang nomor servisnya nota jual (PJ...), dengan teknisi dari kolom jasa / sparepart yang terisi. */
+function lapHarian_(sel, tgl) {
+  var h = lapCari_(sel, 'NO SERVIS');
+  if (!h) return [];
+  var jasa = {}, part = {}, c;
+  for (c = h.c + 1; c <= h.c + 14; c++) {
+    var nm = String(lapNilai_(sel, c, h.r)).trim().toUpperCase();
+    if (LAP_TEK.indexOf(nm) >= 0) jasa[nm] = c;
+    var sub = String(lapNilai_(sel, c, h.r + 1)).trim().toUpperCase();
+    if (LAP_TEK.indexOf(sub) >= 0) part[sub] = c;
+  }
+  var out = [], r, uang = function (v) { var n = typeof v === 'number' ? v : parseFloat(String(v).replace(/[^\d.-]/g, '')); return isNaN(n) ? 0 : Math.round(n); };
+  for (r = h.r + 1; r <= h.r + 160; r++) {
+    var kode = String(lapNilai_(sel, h.c, r)).replace(/\s+/g, '').toUpperCase();
+    if (!/^PJ[A-Z]?-?\d{6,}/.test(kode)) continue;
+    var tek = '', j = 0, p = 0;
+    Object.keys(jasa).forEach(function (n) { var v = uang(lapNilai_(sel, jasa[n], r)); if (v) { j += v; if (!tek) tek = n; } });
+    Object.keys(part).forEach(function (n) { var v = uang(lapNilai_(sel, part[n], r)); if (v) { p += v; if (!tek) tek = n; } });
+    out.push([tgl, kode, tek, j, p]);
+  }
+  return out;
+}
+
+/* ---------- v5.2: rincian per nota ---------- */
+function lapTgl_(v) {   // nomor seri Excel / teks → 'dd/MM/yy'
+  if (typeof v === 'number' && v > 30000 && v < 80000) { var d = new Date(Date.UTC(1899, 11, 30) + Math.round(v) * 864e5); return ('0' + d.getUTCDate()).slice(-2) + '/' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '/' + String(d.getUTCFullYear()).slice(2); }
+  return v == null ? '' : String(v).trim();
+}
+function lapKolJudul_(sel, r, re, c0, c1) { for (var c = c0; c <= c1; c++) if (re.test(String(lapNilai_(sel, c, r)).replace(/\s+/g, ' ').trim().toUpperCase())) return c; return 0; }
+/** Tab harian: semua baris bernilai jasa/part teknisi → [TAB, KODE, NAMA, SERI, KET, TEKNISI, JASA, PART] */
+function lapHarianRinci_(sel, tgl) {
+  var h = lapCari_(sel, 'NO SERVIS'); if (!h) return [];
+  var jasa = {}, part = {}, c, cNama = lapKolJudul_(sel, h.r, /^NAMA USER/, h.c, h.c + 4), cSeri = lapKolJudul_(sel, h.r, /^SERI/, h.c, h.c + 5), cKet = lapKolJudul_(sel, h.r, /^KETERANGAN/, h.c, h.c + 6);
+  for (c = h.c + 1; c <= h.c + 14; c++) {
+    var nm = String(lapNilai_(sel, c, h.r)).trim().toUpperCase(); if (LAP_TEK.indexOf(nm) >= 0) jasa[nm] = c;
+    var sub = String(lapNilai_(sel, c, h.r + 1)).trim().toUpperCase(); if (LAP_TEK.indexOf(sub) >= 0) part[sub] = c;
+  }
+  var out = [], r, uang = function (v) { var n = typeof v === 'number' ? v : parseFloat(String(v).replace(/[^\d.-]/g, '')); return isNaN(n) ? 0 : Math.round(n); };
+  for (r = h.r + 2; r <= h.r + 160; r++) {
+    var kode = String(lapNilai_(sel, h.c, r)).replace(/\s+/g, '').toUpperCase(), nama = cNama ? String(lapNilai_(sel, cNama, r)).trim() : '';
+    if ((!kode && !nama) || /^(TOTAL|JUMLAH|SUBTOTAL)/.test(kode) || (!nama && !/^(SRV|PJ)/.test(kode))) continue;
+    LAP_TEK.forEach(function (n) {
+      var j = jasa[n] ? uang(lapNilai_(sel, jasa[n], r)) : 0, p = part[n] ? uang(lapNilai_(sel, part[n], r)) : 0;
+      if (j || p) out.push([tgl, kode, nama, cSeri ? String(lapNilai_(sel, cSeri, r)).trim() : '', cKet ? String(lapNilai_(sel, cKet, r)).trim() : '', n, j, p]);
+    });
+  }
+  return out;
+}
+/** Tab RETUR SRV → [NAMA, BARANG, TGL MASUK, TGL AMBIL, TEKNISI, KET] */
+function lapReturRinci_(sel) {
+  var h = lapCari_(sel, 'TEKNISI'); if (!h) return [];
+  var kol = {}, c, r, out = [], cNama = lapKolJudul_(sel, h.r, /^NAMA USER/, 1, h.c), cBrg = lapKolJudul_(sel, h.r, /^NAMA BARANG/, 1, h.c), cMasuk = lapKolJudul_(sel, h.r, /^TGL MASUK/, 1, h.c), cAmbil = lapKolJudul_(sel, h.r, /^TGL\s*DIAMBIL/, 1, h.c), cKet = lapKolJudul_(sel, h.r, /^KETERANGAN/, h.c, h.c + 8);
+  for (c = h.c; c <= h.c + 6; c++) { var nm = String(lapNilai_(sel, c, h.r + 1)).trim().toUpperCase(); if (LAP_TEK.indexOf(nm) >= 0) kol[nm] = c; }
+  for (r = h.r + 2; r <= h.r + 400; r++) {
+    var label = ''; for (c = 1; c <= 4; c++) label += ' ' + String(lapNilai_(sel, c, r)).toUpperCase();
+    if (/TOTAL RETUR/.test(label)) break;
+    Object.keys(kol).forEach(function (n) { if (lapSatu_(lapNilai_(sel, kol[n], r))) out.push([cNama ? String(lapNilai_(sel, cNama, r)).trim() : '', cBrg ? String(lapNilai_(sel, cBrg, r)).trim() : '', lapTgl_(lapNilai_(sel, cMasuk, r)), lapTgl_(lapNilai_(sel, cAmbil, r)), n, cKet ? String(lapNilai_(sel, cKet, r)).trim() : '']); });
+  }
+  return out;
+}
+/** Tab CANCEL → [NAMA, MERK, TGL MASUK, TGL AMBIL, TEKNISI, KATEGORI, CATATAN, KELUHAN] */
+function lapCancelRinci_(sel) {
+  var h = lapCari_(sel, 'TEKNISI'); if (!h) return [];
+  var kol = {}, c, r, kat = {}, out = [];
+  for (c = h.c; c <= h.c + 12; c++) { var nm = String(lapNilai_(sel, c, h.r + 1)).trim().toUpperCase(); if (LAP_TEK.indexOf(nm) >= 0) kol[nm] = c; }
+  for (c = 1; c < h.c; c++) { var lb = String(lapNilai_(sel, c, h.r + 1)).replace(/\s+/g, ' ').trim().toUpperCase(); if (lb === 'NORMAL') kat.normal = c; else if (lb === 'GARANSI') kat.garansi = c; else if (lb === 'CANCEL USER') kat.user = c; else if (/CATATAN/.test(lb)) kat.catatan = c; }
+  for (r = h.r + 3; r <= h.r + 320; r++) {
+    var nama = String(lapNilai_(sel, 4, r)).trim(); if (!nama) continue;
+    Object.keys(kol).forEach(function (n) {
+      var cc = lapSatu_(lapNilai_(sel, kol[n], r)), nn = lapSatu_(lapNilai_(sel, kol[n] + 1, r)); if (!cc && !nn) return;
+      var k = kat.normal && lapSatu_(lapNilai_(sel, kat.normal, r)) ? 'Cek Normal' : kat.garansi && lapSatu_(lapNilai_(sel, kat.garansi, r)) ? 'Unit Masih Garansi SC' : kat.user && lapSatu_(lapNilai_(sel, kat.user, r)) ? 'Cancel User' : cc ? 'Cancel Teknisi' : 'Cek Normal';
+      out.push([nama, String(lapNilai_(sel, 5, r)).trim(), lapTgl_(lapNilai_(sel, 2, r)), lapTgl_(lapNilai_(sel, 3, r)), n, k, kat.catatan ? String(lapNilai_(sel, kat.catatan, r)).trim() : '', String(lapNilai_(sel, 6, r)).trim()]);
+    });
+  }
+  return out;
+}
+
+/** Mengurai file LAP SERVIS dari isi berkas di dalam xlsx. ambil(nama) mengembalikan teks berkas itu. */
+function lapUrai_(ambil) {
+  var daftar = xlsxDaftarSheet_(ambil('xl/workbook.xml'), ambil('xl/_rels/workbook.xml.rels'));
+  var jasaTab = null, partTab = null;
+  Object.keys(daftar).forEach(function (n) {
+    var u = n.trim().toUpperCase();
+    if (/^REKA[BP] JASA$/.test(u)) jasaTab = daftar[n];
+    if (/^REKA[BP] (PART|SPAREPART)$/.test(u)) partTab = daftar[n];
+  });
+  if (!jasaTab || !partTab) throw new Error('tab REKAB JASA / REKAB PART tidak ditemukan');
+  var strings = xlsxString_(ambil('xl/sharedStrings.xml') || '');
+  var jasa = lapAmbil_(xlsxSel_(ambil(jasaTab), strings), ['TOTAL', 'HASIL PER@', 'UNIT', 'BIAYA ADMIN', 'FEE BERSIH']);
+  var part = lapAmbil_(xlsxSel_(ambil(partTab), strings), ['TOTAL', 'FEE']);
+  if (!jasa || !part) throw new Error('susunan tab rekap tidak dikenali (baris TGL tidak ada)');
+  // v4: cancel, retur, nota jual di tab harian. Gagal di bagian ini tidak menggagalkan rekap jasa/part.
+  var hasil = { jasa: jasa, part: part, retur: null, cancel: null, jual: null, catatan: [] };
+  var returTab = null, cancelTab = null, harian = [];
+  Object.keys(daftar).forEach(function (n) {
+    var u = n.replace(/\s+/g, ' ').trim().toUpperCase();
+    if (/^RETUR( SRV| SERVIS)?$/.test(u)) returTab = daftar[n];
+    else if (u === 'CANCEL') cancelTab = daftar[n];
+    else if (/^\d{1,2}( [A-Z]{3,})?$/.test(u)) harian.push([u, daftar[n]]);
+  });
+  hasil.rinci = [];
+  try { if (returTab) lapReturRinci_(xlsxSel_(ambil(returTab), strings)).forEach(function (x) { hasil.rinci.push(['RETUR', x[3], '', x[0], x[1], x[5], x[4], '', '', x[2], x[3], '']); }); } catch (eR) {}
+  try { if (cancelTab) lapCancelRinci_(xlsxSel_(ambil(cancelTab), strings)).forEach(function (x) { hasil.rinci.push(['CANCEL', x[3], '', x[0], x[1], x[6] || x[7], x[4], '', '', x[2], x[3], x[5]]); }); } catch (eC) {}
+  try { harian.forEach(function (x) { var isi = ambil(x[1]); if (isi) lapHarianRinci_(xlsxSel_(isi, strings), x[0]).forEach(function (y) { hasil.rinci.push(['UNIT', y[0], y[1], y[2], y[3], y[4], y[5], y[6], y[7], '', '', '']); }); }); } catch (eH) {}
+  try { if (returTab) hasil.retur = lapRetur_(xlsxSel_(ambil(returTab), strings)); if (!hasil.retur) hasil.catatan.push('tab RETUR SRV tidak terbaca'); } catch (e1) { hasil.catatan.push('RETUR: ' + e1.message); }
+  try { if (cancelTab) hasil.cancel = lapCancel_(xlsxSel_(ambil(cancelTab), strings)); if (!hasil.cancel) hasil.catatan.push('tab CANCEL tidak terbaca'); } catch (e2) { hasil.catatan.push('CANCEL: ' + e2.message); }
+  try {
+    var jl = [];
+    harian.forEach(function (x) { var isi = ambil(x[1]); if (isi) jl = jl.concat(lapHarian_(xlsxSel_(isi, strings), x[0])); });
+    hasil.jual = jl; hasil.nHarian = harian.length; hasil.tabHarian = harian.map(function (x) { return x[0]; });
+  } catch (e3) { hasil.catatan.push('tab harian: ' + e3.message); }
+  return hasil;
 }
 
 /* ================= database aplikasi (tab DB di spreadsheet DB_ID) =================

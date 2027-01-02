@@ -379,34 +379,35 @@ tr.jumlah td{border-top:2px solid var(--line)}
 'use strict';
 var K=1000;
 function T(id,cat,nama,mode,o){var t={id:id,cat:cat,nama:nama,mode:mode};for(var k in o)t[k]=o[k];return t;}
-var KATEGORI={A:'Instalasi sistem & aplikasi',B:'Servis hardware laptop',C:'Servis hardware PC',D:'Servis printer',E:'Servis lain-lain'};
-/* Sumber: Pricelist Tarif Servis Inter 2026 - Rev2.pdf. Tarif = tarif MAKSIMAL. */
+var KATEGORI={A:'Instalasi sistem & aplikasi',B:'Servis hardware laptop',C:'Servis hardware PC',D:'Servis printer',F:'Servis lempar',E:'Servis lain-lain'};
+/* Sumber: Pricelist Tarif Servis Inter 2027.pdf. Tarif = tarif MAKSIMAL. */
 var TARIF=[
-T('A1','A','Instalasi sistem','fixed',{harga:85*K,role:'install',label:'Install ulang Windows',garansi:'2 minggu'}),
+T('A1','A','Instalasi sistem','fixed',{harga:95*K,role:'install',label:'Install ulang Windows',garansi:'2 minggu'}),
 T('A2','A','Aplikasi ringan, umum dan free','fixed',{harga:20*K,role:'app',label:'Install aplikasi',ket:'Smadav/antivirus free, Chrome/Firefox/browser lain, CCleaner dkk, player, Adobe Reader, aktivasi Office dan Windows'}),
 T('A3','A','Aplikasi medium, umum, free atau berbayar','fixed',{harga:30*K,role:'app',label:'Install aplikasi',ket:'IDM, Nitro, Mendeley, Office/Access, Corel, Photoshop, Xampp dkk, SPSS, Myob'}),
 T('A4','A','Aplikasi medium, tidak umum, berbayar','fixed',{harga:35*K,role:'app',label:'Install aplikasi',ket:'SketchUp, Endnote, AutoCAD, Filmora, SAP, ArcGIS dkk, ArchiCAD dkk, aplikasi desain/pemrograman ringan lain'}),
 T('A5','A','Aplikasi berat dan berbayar','fixed',{harga:40*K,role:'app',label:'Install aplikasi',ket:'Autodesk selain AutoCAD, Adobe family, aplikasi desain berat lain'}),
 T('A6','A','Aplikasi berat dan potensi menimbulkan masalah','fixed',{harga:45*K,role:'app',label:'Install aplikasi',ket:'SolidWorks, Lumion, PES'}),
 T('APPS','A','Install beberapa aplikasi (hitung otomatis)','apps',{role:'app',label:'Install aplikasi',ket:'2-3 aplikasi: kelompok termahal + Rp 5.000. Paket standar Rp 40.000, standar + request Rp 50.000, di atas 3 aplikasi medium-berat Rp 50.000'}),
-T('A7a','A','Mac: install ulang + aplikasi (request)','fixed',{harga:200*K,role:'install',label:'Install ulang macOS + aplikasi'}),
-T('A7b','A','Mac: install 1 aplikasi','fixed',{harga:70*K,role:'app',label:'Install aplikasi (Mac)'}),
-T('A7c','A','Mac: install 2 atau lebih aplikasi','fixed',{harga:85*K,role:'app',label:'Install aplikasi (Mac)'}),
+T('A7a','A','Mac: install ulang + aplikasi (request)','fixed',{harga:225*K,role:'install',label:'Install ulang macOS + aplikasi'}),
+T('A7b','A','Mac: install 1 aplikasi (perlu crack / non-crack)','fixed',{harga:75*K,role:'app',label:'Install aplikasi (Mac)',ket:'Non-crack (Mendeley, browser) tarifnya sama'}),
+T('A7c','A','Mac: install 2 atau lebih aplikasi','fixed',{harga:90*K,role:'app',label:'Install aplikasi (Mac)'}),
 
-T('B1','B','Servis Keyboard','fixed',{harga:95*K,role:'servis',label:'Servis keyboard'}),
-T('B2','B','Ganti Keyboard Non-tanam seri biasa','hpp',{markup:115*K,fee:85*K,role:'ganti',label:'Ganti keyboard'}),
-T('B3','B','Ganti Keyboard Tanam (seri biasa)','hpp',{markup:175*K,fee:135*K,role:'ganti',label:'Ganti keyboard'}),
-T('B4','B','Ganti Keyboard Non-tanam seri premium atau tidak umum','hpp',{markup:175*K,fee:135*K,role:'ganti',label:'Ganti keyboard'}),
-T('B5','B','Ganti Keyboard Gaming','hpp',{markup:200*K,fee:150*K,role:'ganti',label:'Ganti keyboard'}),
+T('B1','B','Servis Keyboard','fixed',{harga:100*K,role:'servis',label:'Servis keyboard'}),
+T('B2','B','Ganti Keyboard Non-tanam seri biasa','hpp',{markup:120*K,fee:90*K,role:'ganti',label:'Ganti keyboard'}),
+T('B3','B','Ganti Keyboard Tanam (seri biasa)','hpp',{markup:180*K,fee:140*K,role:'ganti',label:'Ganti keyboard'}),
+T('B4','B','Ganti Keyboard Non-tanam seri premium atau jarang','hpp',{markup:180*K,fee:140*K,role:'ganti',label:'Ganti keyboard'}),
+T('B5','B','Ganti Keyboard Gaming','hpp',{markup:225*K,fee:175*K,role:'ganti',label:'Ganti keyboard'}),
 T('B6','B','Servis Speaker','range',{min:125*K,max:150*K,role:'servis',label:'Servis speaker'}),
-T('B7','B','Ganti Speaker','hpp',{markup:100*K,fee:75*K,role:'ganti',label:'Ganti speaker'}),
-T('B8','B','Servis Touchpad','fixed',{harga:95*K,role:'servis',label:'Servis touchpad'}),
-T('B9','B','Ganti Touchpad','hpp',{markup:130*K,fee:100*K,role:'ganti',label:'Ganti touchpad'}),
+T('B7','B','Ganti Speaker','hpp',{markup:120*K,fee:85*K,role:'ganti',label:'Ganti speaker'}),
+T('B8','B','Servis Touchpad','fixed',{harga:100*K,role:'servis',label:'Servis touchpad'}),
+T('B9','B','Ganti Touchpad','hpp',{markup:150*K,fee:100*K,role:'ganti',label:'Ganti touchpad'}),
 T('B10','B','Cleaning Repasta Laptop Lama','fixed',{harga:125*K,role:'servis',clean:1,label:'Cleaning & repasta',ket:'Intel gen 5 atau lebih lama, pakai pasta balsem'}),
 T('B11','B','Cleaning Repasta Laptop Baru non gaming','fixed',{harga:150*K,fee:140*K,pasta:10*K,role:'servis',clean:1,label:'Cleaning & repasta',ket:'Intel gen 6 atau lebih baru, pakai pasta bermerk. User bawa pasta sendiri: fee teknisi utuh Rp 150.000'}),
-T('B12','B','Cleaning repasta laptop Gaming','fixed',{harga:200*K,fee:180*K,pasta:20*K,role:'servis',clean:1,label:'Cleaning & repasta',ket:'Menggunakan pasta gaming. User bawa pasta sendiri: fee teknisi utuh Rp 200.000'}),
+T('B12','B','Cleaning repasta laptop Gaming','fixed',{harga:225*K,fee:205*K,pasta:20*K,role:'servis',clean:1,label:'Cleaning & repasta',ket:'Menggunakan pasta gaming. User bawa pasta sendiri: fee teknisi utuh Rp 225.000'}),
+T('B12b','B','Cleaning repasta laptop Gaming (pasta PCM)','fixed',{harga:275*K,fee:225*K,pasta:50*K,pcm:1,role:'servis',clean:1,label:'Cleaning & repasta',ket:'Menggunakan pasta PCM'}),
 T('B13','B','Ganti fan non-gaming','hpp',{markup:175*K,fee:125*K,role:'ganti',label:'Ganti fan'}),
-T('B14','B','Ganti Fan Gaming','hpp',{markup:200*K,fee:150*K,role:'ganti',label:'Ganti fan'}),
+T('B14','B','Ganti Fan Gaming','hpp',{markup:225*K,fee:175*K,role:'ganti',label:'Ganti fan'}),
 T('B15','B','Ganti Layar 10 - 11,6 inc dan 14 inc tebal','hpp',{markup:150*K,fee:120*K,role:'ganti',label:'Ganti layar'}),
 T('B16','B','Ganti Layar 12 - 15,6 inc kecuali 14 inc tebal','hpp',{markup:200*K,fee:120*K,role:'ganti',label:'Ganti layar'}),
 T('B17','B','Ganti layar AIO atau touchscreen','hpp',{markup:300*K,fee:150*K,role:'ganti',label:'Ganti layar'}),
@@ -414,20 +415,19 @@ T('B18','B','Servis Fleksibel atau layar','fixed',{harga:125*K,role:'servis',lab
 T('B19','B','Ganti Fleksibel','hpp',{markup:150*K,fee:120*K,role:'ganti',label:'Ganti fleksibel'}),
 T('B20','B','Servis bongkar/lepas pasang (kamera, wifi, baterai tanam)','fixed',{harga:75*K,role:'servis',label:'Servis bongkar/lepas pasang'}),
 T('B21','B','Servis mainboard seri biasa','from',{min:300*K,role:'servis',label:'Servis mainboard'}),
-T('B22','B','Servis mainboard seri gaming/premium','from',{min:500*K,role:'servis',label:'Servis mainboard'}),
-T('B23','B','Servis mainboard dilempar (biasa/gaming)','hpp',{markup:125*K,role:'servis',label:'Servis mainboard',ket:'HPP = biaya dari pihak luar'}),
+T('B22','B','Servis mainboard seri gaming/premium/macbook','from',{ket:'Menyesuaikan harga pasar',min:500*K,role:'servis',label:'Servis mainboard'}),
 T('B24','B','Pasang Part bongkar casing','fixed',{harga:60*K,role:'pasang',label:'Jasa pasang part'}),
 T('B25','B','Pasang Part bongkar backdoor saja','fixed',{harga:30*K,role:'pasang',label:'Jasa pasang part'}),
-T('B26','B','Pasang + Install (SSD + Install atau RAM + Install)','fixed',{harga:130*K,role:'pasang_install',label:'Jasa pasang + install Windows',garansi:'2 minggu'}),
-T('B27','B','Pasang Layar atau Fleksibel part bawa sendiri','fixed',{harga:125*K,role:'ganti',label:'Jasa pasang layar/fleksibel (part bawa sendiri)'}),
+T('B26','B','Pasang + Install (SSD + Install atau RAM + Install)','fixed',{harga:140*K,role:'pasang_install',label:'Jasa pasang + install Windows',garansi:'2 minggu'}),
+T('B27','B','Pasang Layar atau Fleksibel part bawa sendiri','fixed',{harga:130*K,role:'ganti',label:'Jasa pasang layar/fleksibel (part bawa sendiri)'}),
 T('B28','B','Pasang Keyboard part bawa sendiri non-tanam','fixed',{harga:60*K,role:'ganti',label:'Jasa pasang keyboard (part bawa sendiri)'}),
-T('B29','B','Pasang Keyboard part bawa sendiri tanam','fixed',{harga:125*K,role:'ganti',label:'Jasa pasang keyboard (part bawa sendiri)'}),
-T('B30','B','Pasang Keyboard part bawa sendiri tanam seri premium dan gaming','fixed',{harga:150*K,role:'ganti',label:'Jasa pasang keyboard (part bawa sendiri)'}),
-T('B31','B','Servis Engsel','fixed',{harga:150*K,role:'servis',label:'Servis engsel'}),
-T('B32','B','Ganti Engsel','hpp',{markup:175*K,fee:125*K,role:'ganti',label:'Ganti engsel',ket:'Di PDF tertulis "HPP + Rp. 175.00", dibaca Rp 175.000'}),
-T('B33','B','Pasang Engsel part bawa sendiri','fixed',{harga:125*K,role:'ganti',label:'Jasa pasang engsel (part bawa sendiri)'}),
-T('B34','B','Ganti casing set','hpp',{markup:200*K,fee:150*K,role:'ganti',label:'Ganti casing set'}),
-T('B35','B','Pasang casing set part bawa sendiri','fixed',{harga:150*K,role:'ganti',label:'Jasa pasang casing set (part bawa sendiri)'}),
+T('B29','B','Pasang Keyboard part bawa sendiri tanam','fixed',{harga:140*K,role:'ganti',label:'Jasa pasang keyboard (part bawa sendiri)'}),
+T('B30','B','Pasang Keyboard part bawa sendiri tanam seri premium dan gaming','fixed',{harga:175*K,role:'ganti',label:'Jasa pasang keyboard (part bawa sendiri)'}),
+T('B31','B','Servis Engsel','range',{min:150*K,max:200*K,role:'servis',label:'Servis engsel'}),
+T('B32','B','Ganti Engsel','hpp',{markup:185*K,fee:135*K,role:'ganti',label:'Ganti engsel'}),
+T('B33','B','Pasang Engsel part bawa sendiri','fixed',{harga:135*K,role:'ganti',label:'Jasa pasang engsel (part bawa sendiri)'}),
+T('B34','B','Ganti casing set','hpp',{markup:225*K,fee:175*K,role:'ganti',label:'Ganti casing set'}),
+T('B35','B','Pasang casing set part bawa sendiri','fixed',{harga:175*K,role:'ganti',label:'Jasa pasang casing set (part bawa sendiri)'}),
 T('B36','B','Servis Port charger','from',{min:175*K,role:'servis',label:'Servis port charger'}),
 T('B37','B','Ganti port charger tanam','hpp',{markup:225*K,fee:200*K,role:'ganti',label:'Ganti port charger'}),
 T('B38','B','Ganti port charger non tanam','hpp',{markup:150*K,fee:125*K,role:'ganti',label:'Ganti port charger'}),
@@ -435,12 +435,14 @@ T('B38','B','Ganti port charger non tanam','hpp',{markup:150*K,fee:125*K,role:'g
 T('C1','C','Servis Bongkar spek biasa','fixed',{harga:50*K,role:'servis',label:'Servis bongkar PC'}),
 T('C2','C','Servis Bongkar spek gaming','fixed',{harga:75*K,role:'servis',label:'Servis bongkar PC'}),
 T('C3','C','Cleaning repasta spek biasa (pasta biasa)','fixed',{harga:100*K,role:'servis',clean:1,label:'Cleaning & repasta PC'}),
-T('C4','C','Cleaning repasta spek gaming (pasta gaming)','fixed',{harga:200*K,role:'servis',clean:1,label:'Cleaning & repasta PC'}),
+T('C4','C','Cleaning repasta spek gaming (pasta gaming)','fixed',{fee:175*K,pasta:25*K,pcm:1,harga:200*K,role:'servis',clean:1,label:'Cleaning & repasta PC'}),
+T('C4b','C','Cleaning repasta spek gaming (pasta PCM)','fixed',{harga:300*K,fee:200*K,pasta:100*K,pcm:1,role:'servis',clean:1,label:'Cleaning & repasta PC'}),
+T('C4c','C','Tambahan repasta VGA (sekalian repasta PC)','fixed',{harga:75*K,fee:50*K,pasta:25*K,pcm:1,role:'jasa',label:'Repasta VGA',ket:'Ditambahkan ke cleaning repasta PC'}),
 T('C5','C','Jasa Ganti Part','fixed',{harga:50*K,role:'pasang',label:'Jasa ganti part'}),
 T('C6','C','Servis Casing (tombol power, usb dll)','fixed',{harga:50*K,role:'servis',label:'Servis casing'}),
 T('C7','C','Biaya Rakit (part bawa sendiri) spek biasa','fixed',{harga:100*K,role:'jasa',label:'Jasa rakit PC'}),
-T('C8','C','Biaya Rakit (part bawa sendiri) spek gaming','fixed',{harga:150*K,role:'jasa',label:'Jasa rakit PC'}),
-T('C9','C','Pasang + Install (SSD/HDD + install atau RAM + install)','fixed',{harga:130*K,role:'pasang_install',label:'Jasa pasang + install Windows',garansi:'2 minggu'}),
+T('C8','C','Biaya Rakit (part bawa sendiri) spek gaming','range',{min:150*K,max:200*K,role:'jasa',label:'Jasa rakit PC'}),
+T('C9','C','Pasang + Install (SSD/HDD + install atau RAM + install)','fixed',{harga:140*K,role:'pasang_install',label:'Jasa pasang + install Windows',garansi:'2 minggu'}),
 
 T('D1','D','Refill hitam atau warna','fixed',{harga:25*K,role:'jasa',label:'Refill tinta'}),
 T('D2','D','Refill hitam + warna','fixed',{harga:35*K,role:'jasa',label:'Refill tinta hitam + warna'}),
@@ -449,22 +451,32 @@ T('D4','D','Ganti cartridge hitam + warna seri non-infus pabrik','fixed',{harga:
 T('D5','D','Ganti cartridge seri infus pabrik (Canon G atau HP 315 dll)','fixed',{harga:50*K,role:'jasa',label:'Jasa ganti cartridge'}),
 T('D6','D','Servis cartridge hitam atau warna seri infus modif','fixed',{harga:35*K,role:'servis',label:'Servis cartridge'}),
 T('D7','D','Servis cartridge/printhead seri infus pabrik (Epson, Canon G, HP 315)','fixed',{harga:75*K,role:'servis',label:'Servis cartridge/printhead'}),
-T('D8','D','Servis roll/mekanik','fixed',{harga:75*K,role:'servis',label:'Servis roll/mekanik printer'}),
+T('D8','D','Servis roll/mekanik','from',{min:75*K,role:'servis',label:'Servis roll/mekanik printer'}),
 T('D9','D','Ganti busa pembuangan','hpp',{markup:50*K,fee:30*K,role:'ganti',label:'Ganti busa pembuangan'}),
 T('D10a','D','Reset seri lama','fixed',{harga:50*K,role:'servis',label:'Reset printer'}),
 T('D10b','D','Reset seri baru','fixed',{harga:75*K,role:'servis',label:'Reset printer'}),
-T('D11','D','Servis dilempar','hpp',{markup:60*K,role:'servis',label:'Servis printer',ket:'HPP = biaya dari pihak luar'}),
 T('D12','D','Pasang infus (jasa saja)','fixed',{harga:60*K,role:'jasa',label:'Jasa pasang infus'}),
 
-T('E1','E','Servis Monitor dilempar','hpp',{markup:50*K,role:'servis',label:'Servis monitor',ket:'HPP = biaya dari pihak luar'}),
-T('E2','E','Servis Proyektor dilempar','hpp',{markup:150*K,role:'servis',label:'Servis proyektor',ket:'HPP = biaya dari pihak luar'}),
-T('E3','E','Servis Macbook dilempar','hpp',{markup:250*K,role:'servis',label:'Servis MacBook',ket:'HPP = biaya dari pihak luar'}),
+T('E9','E','Ganti part MacBook 2015 ke bawah','hpp',{markup:300*K,fee:200*K,role:'ganti',label:'Ganti part MacBook'}),
+T('E10','E','Ganti part MacBook 2016 - 2020','hpp',{markup:400*K,fee:300*K,role:'ganti',label:'Ganti part MacBook'}),
+T('E11','E','Ganti part MacBook 2021 ke atas','hpp',{markup:500*K,fee:400*K,role:'ganti',label:'Ganti part MacBook'}),
 T('E5','E','Jasa copy data (bongkar)','fixed',{harga:60*K,role:'jasa',label:'Jasa copy data'}),
 T('E6','E','Jasa copy data (tanpa bongkar)','fixed',{harga:35*K,role:'jasa',label:'Jasa copy data'}),
 T('E7','E','Recovery data','from',{min:100*K,role:'jasa',label:'Recovery data'}),
-T('E8','E','Re-partisi (backup data)','fixed',{harga:35*K,role:'jasa',label:'Re-partisi (backup data)'})
+T('E8','E','Re-partisi (backup data)','fixed',{harga:35*K,role:'jasa',label:'Re-partisi (backup data)'}),
+T('E12','E','Jasa crimping kabel LAN','from',{min:25*K,role:'jasa',label:'Jasa crimping kabel LAN',ket:'1 kabel Rp 25.000. Lebih dari 1 kabel: + Rp 10.000 tiap kabel tambahan'}),
+
+T('F1','F','Servis lempar: Monitor','hpp',{markup:50*K,role:'servis',label:'Servis monitor',ket:'HPP = biaya dari pihak luar'}),
+T('F2','F','Servis lempar: Proyektor','hpp',{markup:100*K,role:'servis',label:'Servis proyektor',ket:'HPP = biaya dari pihak luar'}),
+T('F3','F','Servis lempar: MacBook','hpp',{markup:150*K,role:'servis',label:'Servis MacBook',ket:'HPP = biaya dari pihak luar'}),
+T('F4','F','Servis lempar: Printer','hpp',{markup:30*K,role:'servis',label:'Servis printer',ket:'HPP = biaya dari pihak luar'}),
+T('F5','F','Servis lempar: Laptop consumer','hpp',{markup:75*K,role:'servis',label:'Servis laptop',ket:'HPP = biaya dari pihak luar'}),
+T('F6','F','Servis lempar: Laptop gaming / premium','hpp',{markup:150*K,role:'servis',label:'Servis laptop',ket:'HPP = biaya dari pihak luar'})
 ];
 var MAP={};TARIF.forEach(function(t){MAP[t.id]=t;});
+/* id 2026 yang pindah ke kelompok F: draft kalkulator lama tetap terbuka dengan tarif 2027 */
+[['E1','F1'],['E2','F2'],['E3','F3'],['D11','F4'],['B23','F5']].forEach(function(x){MAP[x[0]]=MAP[x[1]];});
+function hrg(id){return MAP[id].harga;}
 
 /* Sumber: SOP FU bagian 6, PL 7 November 2026. Semua V-Gen, garansi 1 tahun, belum termasuk jasa. */
 var VGEN=[
@@ -538,7 +550,7 @@ function hitungAplikasi(a){
 
 function dasar(l){
   var t=l.tarifId?MAP[l.tarifId]:null,r={normal:0,kurang:[],catatan:[],fee:null,pasta:0,hpp:0,markup:null},v;
-  if(l.mode==='fixed'){r.normal=t.harga;if(t.fee!=null){r.fee=t.fee;r.pasta=t.pasta||0;if(l.bawaPasta&&t.pasta){r.fee=t.harga;r.pasta=0;}}}
+  if(l.mode==='fixed'){r.normal=t.harga;if(t.fee!=null){r.fee=t.fee;r.pasta=t.pasta||0;if(l.bawaPasta&&t.pasta&&!t.pcm){r.fee=t.harga;r.pasta=0;}}}
   else if(l.mode==='hpp'){r.hpp=num(l.hpp);r.markup=t.markup;r.fee=t.fee!=null?t.fee:null;r.normal=r.hpp+t.markup;if(!r.hpp)r.kurang.push('HPP belum diisi');}
   else if(l.mode==='range'){v=l.harga!=null&&l.harga!==''?num(l.harga):t.min;r.normal=v;if(v<t.min||v>t.max)r.catatan.push('Di luar rentang tarif '+rp(t.min)+' - '+rp(t.max));}
   else if(l.mode==='from'){v=l.harga!=null&&l.harga!==''?num(l.harga):t.min;r.normal=v;if(v<t.min)r.catatan.push('Di bawah tarif mulai '+rp(t.min));}
@@ -559,11 +571,11 @@ function hitung(lines,opts){
     var bongkar=aktif.some(function(i){return bongkarRole(H[i].role);});
     var pi=aktif.filter(function(i){return H[i].role==='pasang_install';}),ps=aktif.filter(function(i){return H[i].role==='pasang';});
     if(bongkar){
-      pi.forEach(function(i){H[i].tarif=85*K;H[i].aturan.push('Sudah ada servis/ganti part lain, jasa pasang tidak dihitung. Dihitung install saja Rp 85.000');});
+      pi.forEach(function(i){H[i].tarif=hrg('A1');H[i].aturan.push('Sudah ada servis/ganti part lain, jasa pasang tidak dihitung. Dihitung install saja '+rp(hrg('A1')));});
       ps.forEach(function(i){H[i].tarif=0;H[i].aturan.push('Sudah ada servis/ganti part lain, jasa pasang tidak dihitung');});
     }else if(pi.length){
       pi.slice(1).forEach(function(i){H[i].tarif=0;H[i].aturan.push('Jasa pasang + install dobel, dihitung satu saja');});
-      ps.forEach(function(i){H[i].tarif=0;H[i].aturan.push('Pasang sekaligus dengan pasang + install, jasa total Rp 130.000');});
+      ps.forEach(function(i){H[i].tarif=0;H[i].aturan.push('Pasang sekaligus dengan pasang + install, jasa total '+rp(H[pi[0]].tarif));});
     }else if(ps.length>1){
       var top=ps.reduce(function(a,i){return H[i].tarif>H[a].tarif?i:a;},ps[0]);
       ps.forEach(function(i){if(i!==top){H[i].tarif=0;H[i].aturan.push('Jasa pasang dobel, dihitung satu saja');}});
@@ -612,11 +624,11 @@ function ringkas(lines,HH,mode){
 
 /* ====== KETIKAN TEKNISI -> DATA -> PESAN WHATSAPP ====== */
 CFG_DEFAULT.teknisiUtama=0;
-var SUB_B=[[1,5,'Keyboard'],[6,9,'Speaker & touchpad'],[10,12,'Cleaning & repasta'],[13,14,'Fan'],[15,19,'Layar & fleksibel'],[20,20,'Bongkar / lepas pasang'],[21,23,'Mainboard'],[24,30,'Pasang part'],[31,35,'Engsel & casing'],[36,38,'Port charger']];
+var SUB_B=[[1,5,'Keyboard'],[6,9,'Speaker & touchpad'],[10,12,'Cleaning & repasta'],[13,14,'Fan'],[15,19,'Layar & fleksibel'],[20,20,'Bongkar / lepas pasang'],[21,22,'Mainboard'],[24,30,'Pasang part'],[31,35,'Engsel & casing'],[36,38,'Port charger']];
 var JENIS=[['JADI',/^(jadi|selesai)$/],['SRV',/^(srv|servis|service|penawaran)$/],['INUL',/^inul$/],['MOBO',/^(mobo|mainboard)$/],['CANCEL',/^(cancel|batal)$/],['PART',/^part$/],['LANJUTAN',/^(lanjutan|lanjut)$/],['EXT',/^(ext|perpanjangan)$/],['CLEANING',/^(cleaning|repasta)$/],['KOMPLAIN',/^(komplain|komplen|garansi)$/]];
 var KATA={JADI:'jadi',SRV:'srv',INUL:'inul',MOBO:'mobo',CANCEL:'cancel',PART:'part',LANJUTAN:'lanjutan',EXT:'ext',CLEANING:'cleaning',KOMPLAIN:'komplain'};
 var CONTOH={
-JADI:'jadi kak budi, acer a314-22\n- ssd 128gb 530k\n- inul 85k\n- srv speaker 150k\nnote\n- gar ssd 1 th\n- gar srv 2 mg\n- bh 87 | 28743\n- sh 100 | 128gb',
+JADI:'jadi kak budi, acer a314-22\n- ssd 128gb 530k\n- inul 95k\n- srv speaker 150k\nnote\n- gar ssd 1 th\n- gar srv 2 mg\n- bh 87 | 28743\n- sh 100 | 128gb',
 SRV:'srv kak dewi, thinkpad x390\nkeluhan keyboard error\ncek keyboard bawaan non-backlight, beberapa tombol tidak berfungsi\ncek komponen lain sementara aman\npilihan keyboard second original non-backlight 250 garansi 2 minggu\npilihan keyboard baru non-backlight 350 garansi 1 bulan\npilihan keyboard baru backlight 425 garansi 1 bulan\nestimasi 2-4 hari jika lancar',
 INUL:'inul bu sari, axioo neon\nkeluhan sering mati dan wifi tidak bisa digunakan\ncek komponen lain belum sepenuhnya bisa diperiksa',
 MOBO:'mobo pak budi, acer e1-410\nkondisi no display\ncek bagian dalam kotor dan ada korosi di mainboard\nbiaya 300-500\nestimasi 7-10 hari\n50:50\ngagal gratis\ndata hdd terdeteksi dan datanya masih terbaca',
@@ -644,15 +656,17 @@ function nominal(t){t=String(t).toLowerCase().trim().replace(/[.,]+$/,'');var m=
 function satuanDari(x){var m=String(x).toLowerCase().match(/(jt|juta|rb|ribu|k)\s*$/);return m?m[1]:'';}
 function pasangan(x,y){var u=satuanDari(y);if(u&&!satuanDari(x))x=String(x).trim()+u;var a=nominal(x),b=nominal(y);return a==null||b==null?null:[Math.min(a,b),Math.max(a,b)];}
 function rentangNominal(t){t=String(t).trim().replace(/\brp\.?\s*/gi,'').replace(/-an$|an$/i,'');var m=t.match(new RegExp('^'+NUM+'\\s*-\\s*'+NUM+'$','i'));if(m){var p=pasangan(m[1],m[2]);if(p)return p;}var n=nominal(t);return n==null?null:[n,n];}
-/* HPP + selisih dari Tarif 2026 */
-var HPPMAP=[[/(kb|keyboard).*gaming|gaming.*(kb|keyboard)/,'B5'],[/(kb|keyboard).*non ?tanam/,'B2'],[/(kb|keyboard).*(premium|tidak umum)/,'B4'],[/\b(kb|keyboard)\b/,'B3'],
+/* HPP + selisih dari Tarif 2027 */
+var HPPMAP=[[/(macbook|\bmac\b).*lempar|lempar.*(macbook|\bmac\b)/,'F3'],[/(macbook|\bmac\b).*\b202[1-9]\b/,'E11'],[/(macbook|\bmac\b).*\b(201[6-9]|2020)\b/,'E10'],[/(macbook|\bmac\b).*\b20(0\d|1[0-5])\b/,'E9'],
+ [/(layar|lcd|led|panel|keyboard|\bkb\b|baterai|batre|speaker|touchpad|fan|kipas|fleksibel|engsel).*(macbook|\bmac\b)|(macbook|\bmac\b).*(layar|lcd|led|panel|keyboard|\bkb\b|baterai|batre|speaker|touchpad|fan|kipas|fleksibel|engsel)/,'E9'],
+ [/(kb|keyboard).*gaming|gaming.*(kb|keyboard)/,'B5'],[/(kb|keyboard).*non ?tanam/,'B2'],[/(kb|keyboard).*(premium|tidak umum|jarang)/,'B4'],[/\b(kb|keyboard)\b/,'B3'],
  [/(layar|lcd|led|panel).*(touch|aio)|aio/,'B17'],[/(layar|lcd|led|panel).*(14 ?(inch|inc|")? ?tebal|\b1[01](,6)?\b)/,'B15'],[/\b(layar|lcd|led|panel)\b/,'B16'],
  [/flex|fleksibel/,'B19'],[/\b(speaker|spk)\b/,'B7'],[/\b(touchpad|tp)\b/,'B9'],[/(fan|kipas).*gaming/,'B14'],[/\b(fan|kipas)\b/,'B13'],[/engsel|\beng\b/,'B32'],[/casing|\bcsg\b/,'B34'],
- [/(port|dc ?jack).*non ?tanam/,'B38'],[/(port|dc ?jack).*tanam/,'B37'],[/\b(port|dc ?jack)\b/,'B38'],[/(mobo|mainboard).*lempar/,'B23'],[/busa/,'D9'],[/monitor/,'E1'],[/proyektor|projector/,'E2'],[/macbook|\bmac\b/,'E3'],[/printer/,'D11']];
+ [/(port|dc ?jack).*non ?tanam/,'B38'],[/(port|dc ?jack).*tanam/,'B37'],[/\b(port|dc ?jack)\b/,'B38'],[/laptop.*(gaming|premium).*lempar|lempar.*laptop.*(gaming|premium)|(mobo|mainboard).*(gaming|premium).*lempar/,'F6'],[/(mobo|mainboard|laptop).*lempar|lempar.*laptop/,'F5'],[/busa/,'D9'],[/monitor/,'F1'],[/proyektor|projector/,'F2'],[/macbook|\bmac\b/,'F3'],[/printer/,'F4']];
 var BULAT={n:0};
 function hppTarif(nama){var low=' '+String(nama).toLowerCase()+' ';for(var i=0;i<HPPMAP.length;i++)if(HPPMAP[i][0].test(low)){var t=MAP[HPPMAP[i][1]];if(t&&t.mode==='hpp'&&t.aktif!==false)return t;}return null;}
 function bulatkan(n){var b=BULAT.n;return b>0?Math.ceil(n/b)*b:n;}
-var AUTO=[[/^(inul|install ulang( windows)?)$/i,'Install ulang Windows',85*K,'2 minggu'],[/^(jasa )?pasang (ssd ?\+? ?)?(dan )?install( windows)?$/i,'Jasa pasang + install Windows',130*K,'2 minggu'],[/^(jasa )?pasang ram$/i,'Jasa pasang RAM',60*K,'']];
+var AUTO=[[/^(inul|install ulang( windows)?)$/i,'Install ulang Windows','A1','2 minggu'],[/^(jasa )?pasang (ssd ?\+? ?)?(dan )?install( windows)?$/i,'Jasa pasang + install Windows','B26','2 minggu'],[/^(jasa )?pasang ram$/i,'Jasa pasang RAM','B24','']];
 function barang(raw){
   var t=String(raw).replace(/[.;,]+$/,'').replace(/\brp\.?\s*/gi,'').trim(),g='',m,it={nama:'',garansi:'',gratis:false,normal:null,final:null,min:null,max:null,auto:false,grup:''};
   if((m=t.match(/\b(non[- ]?garansi|tanpa garansi)\b/i))){g='non-garansi';t=t.replace(m[0],' ');}
@@ -664,7 +678,7 @@ function barang(raw){
   else if((m=t.match(new RegExp('(?:^|\\s)'+NUM+'\\s*(?:->|>|jadi)\\s*'+NUM+'$','i')))&&(a=nominal(m[1]))!=null&&(b=nominal(m[2]))!=null){it.normal=a;it.final=b;nm=t.slice(0,m.index);}
   else if((m=t.match(new RegExp('(?:^|\\s)'+NUM+'$','i')))&&(a=nominal(m[1]))!=null){it.normal=a;it.final=a;nm=t.slice(0,m.index);}
   else if((m=t.match(new RegExp('(?:^|\\s)'+NUM+'\\s*-\\s*'+NUM+'$','i')))&&(b=pasangan(m[1],m[2]))){it.min=b[0];it.max=b[1];nm=t.slice(0,m.index);}
-  else{for(var i=0;i<AUTO.length;i++)if(AUTO[i][0].test(t)){it.nama=AUTO[i][1];it.normal=it.final=AUTO[i][2];it.auto=true;if(!g)it.garansi=AUTO[i][3];return it;}return null;}
+  else{for(var i=0;i<AUTO.length;i++)if(AUTO[i][0].test(t)){it.nama=AUTO[i][1];it.normal=it.final=hrg(AUTO[i][2]);it.auto=true;if(!g)it.garansi=AUTO[i][3];return it;}return null;}
   nm=nm.replace(/[\s:=@\-]+$/,'').trim();if(!nm)return null;it.nama=rapi(nm);return it;
 }
 var MEREK=/^(acer|asus|lenovo|hp|dell|toshiba|axioo|msi|thinkpad|ideapad|macbook|mac|apple|canon|epson|brother|samsung|advan|zyrex|lg|huawei|xiaomi|infinix|vivobook|zenbook|legion|rog|tuf|nitro|aspire|pavilion|probook|elitebook|latitude|inspiron|vostro|laptop|printer|monitor|proyektor|projector|cpu|pc|notebook|netbook|aio|\d+)$/i;
@@ -834,7 +848,7 @@ GEN.INUL=function(P,cfg){
   var f=P.f,b=[pembuka(P,cfg)],p=[];
   b.push('Menginformasikan hasil pengecekan unit *'+un(P)+'* milik '+pj(P)+(P.keluhan?' dengan keluhan *'+P.keluhan+'*':'')+'. Dari hasil pengecekan, kami sarankan untuk *install ulang Windows*.');
   b.push(blokCek(P,'*Hasil pengecekan:*'));
-  b.push(['Biaya install ulang : *_'+rp(f.biaya!=null?f.biaya:85*K)+'_*','Garansi service : *'+(f.garansi||'2 minggu')+'*','Estimasi pengerjaan : *'+(P.estimasi||'1 x 24 jam jika lancar')+'*'].join('\n'));
+  b.push(['Biaya install ulang : *_'+rp(f.biaya!=null?f.biaya:hrg('A1'))+'_*','Garansi service : *'+(f.garansi||'2 minggu')+'*','Estimasi pengerjaan : *'+(P.estimasi||'1 x 24 jam jika lancar')+'*'].join('\n'));
   p.push('Data pribadi kami bantu backup selama datanya masih terbaca dan dapat diakses. Untuk data yang error atau tidak terbaca tidak bisa kami jamin.');
   p.push('Data yang hanya tersimpan di cloud (misalnya OneDrive atau Google Drive) tidak otomatis ikut ter-backup.');
   p.push('Login akun aplikasi, pengaturan akun, dan history browser tidak otomatis dipindahkan.');
@@ -940,7 +954,7 @@ function periksa(P,cfg,teks){
     if(T.adaPilihan)e('Masih ada baris pilihan. Tulis hanya pekerjaan yang benar-benar dikerjakan.');
     if(P.dp>T.total)e('DP '+rp(P.dp)+' lebih besar dari total '+rp(T.total)+'.');
   }
-  P.items.forEach(function(it){if(it.tanpaTarif)e(it.nama+': tidak ada di Tarif 2026, isi harga langsung.');else if(it.hpp&&it.tarif)V.push({lvl:'info',msg:it.nama+': HPP '+rp(it.hpp)+' + '+rp(it.markup)+' = '+rp(it.final)+(it.fee!=null?' · jasa teknisi '+rp(it.fee)+' · toko '+rp(it.markup-it.fee):'')+' ('+(it.usulan?'USULAN, tidak ada di Tarif 2026: ':it.tarif.id+' ')+it.tarif.nama+')'});if(it.usulan)w(it.nama+': tambahan '+rp(it.markup)+' adalah usulan ('+it.tarif.dasar+'). Konfirmasi SPV/Admin.');
+  P.items.forEach(function(it){if(it.tanpaTarif)e(it.nama+': tidak ada di Tarif 2027, isi harga langsung.');else if(it.hpp&&it.tarif)V.push({lvl:'info',msg:it.nama+': HPP '+rp(it.hpp)+' + '+rp(it.markup)+' = '+rp(it.final)+(it.fee!=null?' · jasa teknisi '+rp(it.fee)+' · toko '+rp(it.markup-it.fee):'')+' ('+(it.usulan?'USULAN, tidak ada di Tarif 2027: ':it.tarif.id+' ')+it.tarif.nama+')'});if(it.usulan)w(it.nama+': tambahan '+rp(it.markup)+' adalah usulan ('+it.tarif.dasar+'). Konfirmasi SPV/Admin.');
     if(!it.gratis&&!it.garansi)w(it.nama+': garansi belum ditulis.');if(it.auto)w(it.nama+': harga '+rp(it.final)+' diisi otomatis dari tarif.');if(it.normal!=null&&it.final>it.normal)e(it.nama+': harga setelah diskon lebih besar dari harga normal.');});
   if(P.fu==='MOBO'){if(!P.f.kondisi)e('Kondisi awal belum ditulis, mis. "kondisi no display" atau "kondisi mati total".');if(!P.f.biaya)e('Estimasi biaya belum ditulis, mis. "biaya 300-500".');
     else if(P.f.biaya[0]<300*K)w('Estimasi di bawah tarif service mainboard (mulai Rp 300.000).');
@@ -949,7 +963,7 @@ function periksa(P,cfg,teks){
   if(P.fu==='PART'&&!P.f.part)e('Nama part belum ditulis, mis. "part baterai internal".');
   if(P.fu==='EXT'&&!P.f.tambah)w('Tambahan waktu belum ditulis, mis. "tambah 1-2 minggu".');
   if(P.fu==='KOMPLAIN'){if(!P.keluhan)e('Keluhan customer belum ditulis.');if(P.f.status!=='masih'&&/retur|tukar|ganti baru|refund/i.test(P.f.solusi||''))w('Solusi menyebut retur/penggantian. Pastikan syarat klaim sudah dikonfirmasi.');}
-  if(P.fu==='INUL'&&P.f.biaya>85*K)w('Biaya install ulang melebihi tarif Rp 85.000.');
+  if(P.fu==='INUL'&&P.f.biaya>hrg('A1'))w('Biaya install ulang melebihi tarif '+rp(hrg('A1'))+'.');
   if(teks){
     if(/~~/.test(teks))e('Ada tanda ~~. WhatsApp memakai satu tanda ~ di kiri dan kanan.');
     if(/\*\*/.test(teks))e('Ada tanda **. WhatsApp memakai satu tanda * di kiri dan kanan.');
@@ -968,7 +982,7 @@ var GRUP=[['selesai','Selesai'],['laptop','Konfirmasi laptop'],['mobo','Mainboar
 var BUKA='Selamat {SALAM} {SAPA}.\nKami dari Internasional Komputer Karanganyar dengan Teknisi {TEKNISI}.';
 var TUTUP='Terimakasih.';
 var TPL=[
-{id:'JADI',grup:'selesai',nama:'Service jadi',engine:'JADI',contoh:'kak budi, acer a314-22\n- ssd 128gb 530k\n- inul 85k\n- srv speaker 150k\nnote\n- gar ssd 1 th\n- gar srv 2 mg\n- bh 87 | 28743\n- sh 100 | 128gb'},
+{id:'JADI',grup:'selesai',nama:'Service jadi',engine:'JADI',contoh:'kak budi, acer a314-22\n- ssd 128gb 530k\n- inul 95k\n- srv speaker 150k\nnote\n- gar ssd 1 th\n- gar srv 2 mg\n- bh 87 | 28743\n- sh 100 | 128gb'},
 
 {id:'KONF_SERV',grup:'laptop',nama:'Konfirmasi service',contoh:'kak budi, asus x441m\nkeluhan lemot\ncek ssd health 64%, perlu ganti\ncek baterai drop 40%\n- ssd 256gb 1070k\n- baterai 450k\nestimasi 2-3 harian',
 teks:BUKA+'\n\nUntuk service *{UNIT}* yang anda masukkan dengan keterangan *{KELUHAN}* ini sudah proses pengecekan.\n\nUntuk unitnya ini setelah kami cek keseluruhan, hasilnya sbb :\n{HASIL}\n\n{RINCIAN}\n\n*Catatan.*\n- Garansi service {GARANSI|2 minggu}\n- Jika ACC semua, proses pengerjaan jika lancar {ESTIMASI|2-3 harian}, semisal jadi lebih cepat dari estimasi akan segera kami infokan\n{CATATAN}\n\nJadi bagaimana {sp}, mohon konfirmasinya?\n'+TUTUP},
@@ -989,13 +1003,13 @@ teks:BUKA+'\n\nUntuk service *{UNIT}* yg anda masukkan dgn keterangan *{KELUHAN|
 teks:BUKA+'\n\nUntuk service *{UNIT}* yang anda masukkan dgn keterangan *{KELUHAN|Lemot}* setelah kami cek ini lemotnya karna masih pakai hardisk.\n\nJika ingin mengurangi lemotnya, kami beri solusi supaya lancar upgrade ke SSD, berikut untuk rinciannya :\n{OPSI_SSD}\n( pilih salah satu , garansi SSD 1 tahun , biaya sudah termasuk pasang ).\n\n*Catatan.*\n- Jika ACC upgrade SSD dan hardisk mau dipasang, bisa ditambah converter dgn melepas CD-ROM, harganya *100rb.*\n- Untuk data berkas aman kami bantu backup.\n- Untuk aplikasi bawaan nanti hilang semua, namun bisa kami installkan aplikasi standard + request ( jika kami ada masternya ).\n- Untuk kondisi yang lain kami belum bisa cek, akan kami cek keseluruhan setelah ACC dikerjakan dan masuk system Windows dengan normal.\n- Jika ACC, estimasi proses pengerjaan {ESTIMASI|1-2 harian}, semisal jadi lebih cepat dari estimasi akan segera kami infokan.\n{CATATAN}\n\nJadi bagaimana {sp}, mohon konfirmasinya?\n'+TUTUP},
 
 {id:'INUL',grup:'laptop',nama:'Install ulang',contoh:'kak budi, axioo neon\nkeluhan bluescreen',
-teks:'Selamat {SALAM} {SAPA}.\nKami dari Teknisi Internasional Komputer Karanganyar. 😊🙏\n\nKami ingin mengonfirmasi terkait service *{UNIT}* dengan kendala *{KELUHAN|Bluescreen}*.\nSebagai langkah awal, kami sarankan *Install Ulang Windows* terlebih dahulu agar sistem kembali fresh.\n\n*Rincian :*\n- Biaya : *_{BIAYARP|Rp 85.000}_*\n- Garansi service {GARANSI|2 minggu}\n- Estimasi pengerjaan {ESTIMASI|1x24 jam}\n\n*Catatan.*\n- Untuk data bisa di backup kecuali data yang error, data yang tersambung di cloud *_( Onedrive, Googledrive, dll )_* dan data dalam aplikasi seperti akun untuk login dan history browser dll tidak bisa dibackup namun bisa login ulang dari awal.\n- Aplikasi dan game sebelumnya akan terhapus. Namun dari kami akan menginstalkan aplikasi standar, dan apabila ada aplikasi tertentu yang diinginkan, silakan diinformasikan selama tersedia.\n- Jika laptop menggunakan *_Microsoft Office original_*, mohon disiapkan akses akun Microsoft-nya untuk login dan aktivasi kembali saat pengambilan, *_mohon tidak mengirimkan password lewat WhatsApp_*. Apabila tidak tersedia, dapat kami bantu instal *_Office non-original_* sesuai kebutuhan.\n- Pengecekan komponen lain baru dapat dilakukan setelah Windows dapat masuk dengan normal.\n{CATATAN}\n\nKira-kira bagaimana ya {sp}, mohon konfirmasinya 😊🙏\nTerima kasih.'},
+teks:'Selamat {SALAM} {SAPA}.\nKami dari Teknisi Internasional Komputer Karanganyar. 😊🙏\n\nKami ingin mengonfirmasi terkait service *{UNIT}* dengan kendala *{KELUHAN|Bluescreen}*.\nSebagai langkah awal, kami sarankan *Install Ulang Windows* terlebih dahulu agar sistem kembali fresh.\n\n*Rincian :*\n- Biaya : *_{BIAYARP|Rp 95.000}_*\n- Garansi service {GARANSI|2 minggu}\n- Estimasi pengerjaan {ESTIMASI|1x24 jam}\n\n*Catatan.*\n- Untuk data bisa di backup kecuali data yang error, data yang tersambung di cloud *_( Onedrive, Googledrive, dll )_* dan data dalam aplikasi seperti akun untuk login dan history browser dll tidak bisa dibackup namun bisa login ulang dari awal.\n- Aplikasi dan game sebelumnya akan terhapus. Namun dari kami akan menginstalkan aplikasi standar, dan apabila ada aplikasi tertentu yang diinginkan, silakan diinformasikan selama tersedia.\n- Jika laptop menggunakan *_Microsoft Office original_*, mohon disiapkan akses akun Microsoft-nya untuk login dan aktivasi kembali saat pengambilan, *_mohon tidak mengirimkan password lewat WhatsApp_*. Apabila tidak tersedia, dapat kami bantu instal *_Office non-original_* sesuai kebutuhan.\n- Pengecekan komponen lain baru dapat dilakukan setelah Windows dapat masuk dengan normal.\n{CATATAN}\n\nKira-kira bagaimana ya {sp}, mohon konfirmasinya 😊🙏\nTerima kasih.'},
 
-{id:'CLEANING',grup:'laptop',nama:'Cleaning repasta',contoh:'kak budi, lenovo legion 5\nkeluhan panas / kipas bising\nbiaya 150-250',
-teks:'Selamat {SALAM} {SAPA}.\nKami dari Internasional Komputer Karanganyar dengan Teknisi {TEKNISI}.\n\nBaik {sp}, untuk service *{UNIT}* yg anda masukkan dgn keterangan *{KELUHAN|Panas / Kipas Bising}*.\nKami beri solusi awal dicoba cleaning repasta dulu {sp}.\n\nSebelum kami lanjutkan proses service, kami sampaikan penjelasan dan ketentuan untuk *_cleaning & repasta_* ya {Sp}, supaya tidak terjadi kesalahpahaman ke depannya 😊🙏\n\nProses ini *hanya mencakup perawatan internal*, yaitu :\n- Pembersihan debu pada fan dan heatsink\n- Penggantian *thermal paste* pada chip processor _(CPU)_ dan VGA _(GPU)_\n- Penggantian *thermal pad* apabila diperlukan _(jika kondisi sudah kering atau getas)_\n\nService ini *tidak mempengaruhi* naik atau turunnya FPS, error aplikasi/game, system error, bluescreen, atau kendala software lainnya karena bisa dipengaruhi faktor lain _( driver, OS, setting windows, usia hardware, dsb )._\n\nDengan melakukan _service cleaning & repasta_, berarti *memahami dan menyetujui* bahwa layanan ini bertujuan untuk *menjaga suhu dan performa termal perangkat* , bukan untuk memperbaiki masalah software atau meningkatkan FPS secara langsung.\n\n*INFORMASI*\n💰 Biaya : *_{BIAYA|150-250rb}_* ( tergantung seri )\n⏱ Pengerjaan : {ESTIMASI|1×24 jam} ( jika lancar )\n🛡 Garansi service :\n- Garansi service {GARANSI|2 minggu}, berlaku untuk hasil pengerjaan cleaning & repasta.\n- Garansi tidak mencakup kerusakan atau kendala di luar ruang lingkup service tersebut.\n⚠️ Untuk kondisi setelah proses *_cleaning repasta_* akan kami infokan setelah ACC dikerjakan dan pengecekan di system windowsnya.\n{CATATAN}\n\nMohon konfirmasi persetujuannya ya {Sp} sebelum kami lanjutkan. Terima kasih 🙏'},
+{id:'CLEANING',grup:'laptop',nama:'Cleaning repasta',contoh:'kak budi, lenovo legion 5\nkeluhan panas / kipas bising\nbiaya 225',
+teks:'Selamat {SALAM} {SAPA}.\nKami dari Internasional Komputer Karanganyar dengan Teknisi {TEKNISI}.\n\nBaik {sp}, untuk service *{UNIT}* yg anda masukkan dgn keterangan *{KELUHAN|Panas / Kipas Bising}*.\nKami beri solusi awal dicoba cleaning repasta dulu {sp}.\n\nSebelum kami lanjutkan proses service, kami sampaikan penjelasan dan ketentuan untuk *_cleaning & repasta_* ya {Sp}, supaya tidak terjadi kesalahpahaman ke depannya 😊🙏\n\nProses ini *hanya mencakup perawatan internal*, yaitu :\n- Pembersihan debu pada fan dan heatsink\n- Penggantian *thermal paste* pada chip processor _(CPU)_ dan VGA _(GPU)_\n- Penggantian *thermal pad* apabila diperlukan _(jika kondisi sudah kering atau getas)_\n\nService ini *tidak mempengaruhi* naik atau turunnya FPS, error aplikasi/game, system error, bluescreen, atau kendala software lainnya karena bisa dipengaruhi faktor lain _( driver, OS, setting windows, usia hardware, dsb )._\n\nDengan melakukan _service cleaning & repasta_, berarti *memahami dan menyetujui* bahwa layanan ini bertujuan untuk *menjaga suhu dan performa termal perangkat* , bukan untuk memperbaiki masalah software atau meningkatkan FPS secara langsung.\n\n*INFORMASI*\n💰 Biaya : *_{BIAYA|125-275rb}_* ( tergantung seri )\n⏱ Pengerjaan : {ESTIMASI|1×24 jam} ( jika lancar )\n🛡 Garansi service :\n- Garansi service {GARANSI|2 minggu}, berlaku untuk hasil pengerjaan cleaning & repasta.\n- Garansi tidak mencakup kerusakan atau kendala di luar ruang lingkup service tersebut.\n⚠️ Untuk kondisi setelah proses *_cleaning repasta_* akan kami infokan setelah ACC dikerjakan dan pengecekan di system windowsnya.\n{CATATAN}\n\nMohon konfirmasi persetujuannya ya {Sp} sebelum kami lanjutkan. Terima kasih 🙏'},
 
-{id:'CLEANING_PENDEK',grup:'laptop',nama:'Cleaning repasta (pendek)',contoh:'kak budi, lenovo legion 5\nkeluhan panas\nbiaya 150-250',
-teks:'Selamat {SALAM} {SAPA}.\nKami dari Internasional Komputer Karanganyar dengan Teknisi {TEKNISI}.\n\nBaik {sp}, untuk service *{UNIT}* yg anda masukkan dgn keterangan *{KELUHAN|Panas / Kipas Bising}*.\nKami beri solusi awal dicoba cleaning repasta dulu {sp}.\n\nSebelum kami lanjutkan proses service, kami sampaikan penjelasan dan ketentuan untuk *_cleaning & repasta_* ya {Sp}, supaya tidak terjadi kesalahpahaman ke depannya 😊🙏\n\n*Service Cleaning & Repasta* meliputi :\n- Pembersihan debu pada fan dan heatsink.\n- Penggantian *thermal paste* CPU & GPU.\n- Penggantian *thermal pad* jika diperlukan.\n\n*Catatan.*\n- Service ini bertujuan menjaga suhu dan performa termal perangkat.\n- *Tidak* memperbaiki FPS, error aplikasi/game, system error, bluescreen, maupun kendala software lainnya karena dapat dipengaruhi faktor lain (driver, OS, pengaturan Windows, usia hardware, dll).\n{CATATAN}\n\nDengan melanjutkan service ini, berarti *memahami dan menyetujui* ketentuan di atas.\n\n*INFORMASI*\n💰 Biaya : *_{BIAYA|150-250rb}_* ( tergantung seri )\n⏱ Pengerjaan : {ESTIMASI|1×24 jam} ( jika lancar )\n🛡 Garansi service :\n- Garansi service {GARANSI|2 minggu}, berlaku untuk hasil pengerjaan cleaning & repasta.\n- Garansi tidak mencakup kerusakan atau kendala di luar ruang lingkup service tersebut.\n⚠️ Untuk kondisi setelah proses *_cleaning repasta_* akan kami infokan setelah ACC dikerjakan dan pengecekan di system windowsnya.\n\nMohon konfirmasi persetujuannya ya {Sp} sebelum kami lanjutkan.\nTerima kasih 🙏'},
+{id:'CLEANING_PENDEK',grup:'laptop',nama:'Cleaning repasta (pendek)',contoh:'kak budi, lenovo legion 5\nkeluhan panas\nbiaya 225',
+teks:'Selamat {SALAM} {SAPA}.\nKami dari Internasional Komputer Karanganyar dengan Teknisi {TEKNISI}.\n\nBaik {sp}, untuk service *{UNIT}* yg anda masukkan dgn keterangan *{KELUHAN|Panas / Kipas Bising}*.\nKami beri solusi awal dicoba cleaning repasta dulu {sp}.\n\nSebelum kami lanjutkan proses service, kami sampaikan penjelasan dan ketentuan untuk *_cleaning & repasta_* ya {Sp}, supaya tidak terjadi kesalahpahaman ke depannya 😊🙏\n\n*Service Cleaning & Repasta* meliputi :\n- Pembersihan debu pada fan dan heatsink.\n- Penggantian *thermal paste* CPU & GPU.\n- Penggantian *thermal pad* jika diperlukan.\n\n*Catatan.*\n- Service ini bertujuan menjaga suhu dan performa termal perangkat.\n- *Tidak* memperbaiki FPS, error aplikasi/game, system error, bluescreen, maupun kendala software lainnya karena dapat dipengaruhi faktor lain (driver, OS, pengaturan Windows, usia hardware, dll).\n{CATATAN}\n\nDengan melanjutkan service ini, berarti *memahami dan menyetujui* ketentuan di atas.\n\n*INFORMASI*\n💰 Biaya : *_{BIAYA|125-275rb}_* ( tergantung seri )\n⏱ Pengerjaan : {ESTIMASI|1×24 jam} ( jika lancar )\n🛡 Garansi service :\n- Garansi service {GARANSI|2 minggu}, berlaku untuk hasil pengerjaan cleaning & repasta.\n- Garansi tidak mencakup kerusakan atau kendala di luar ruang lingkup service tersebut.\n⚠️ Untuk kondisi setelah proses *_cleaning repasta_* akan kami infokan setelah ACC dikerjakan dan pengecekan di system windowsnya.\n\nMohon konfirmasi persetujuannya ya {Sp} sebelum kami lanjutkan.\nTerima kasih 🙏'},
 
 {id:'ENGSEL',grup:'laptop',nama:'Service engsel',contoh:'kak budi, hp 14\nkeluhan engsel rusak\nbiaya 165',
 teks:BUKA+'\n\nUntuk service *{UNIT}* yang anda masukkan dengan keterangan *{KELUHAN|Engsel Rusak}* ini sudah proses pengecekan, dan untuk solusi dari kami ini dicoba service dahulu {sp}, untuk biaya *{BIAYA}.*\n\n*Catatan.*\n- Garansi service {GARANSI|2 minggu}\n- Service ini ada resiko : *_layar pecah dan bergaris._*\n- Untuk kondisi yang lain kami belum bisa cek, akan kami cek keseluruhan setelah ACC dikerjakan dan masuk system Windows dengan normal.\n- Jika ACC dikerjakan, proses pengerjaan jika lancar {ESTIMASI|2-3 harian}, semisal jadi lebih cepat dari estimasi akan segera kami infokan\n{CATATAN}\n\nJadi bagaimana {sp}, mohon konfirmasinya?\n'+TUTUP},
@@ -1027,7 +1041,7 @@ teks:BUKA+'\n\nBaik {sp}, mau konfirmasi lanjutan terkait service *{UNIT}* yang 
 {id:'MOBO_KOMPLIKASI',grup:'mobo',nama:'Komplikasi mainboard',contoh:'kak budi, acer e1-410\nkeluhan mati total\nhasil keyboardnya manjer jadi setiap nyala bunyi beep dan ini indikasi mainboardnya lemah\nbiaya 500',
 teks:BUKA+'\n\nUntuk service *{UNIT}* yang anda masukkan dgn keterangan *{KELUHAN}* setelah kami cek kemarin sempat nyala tapi susah {sp}, ini kendalanya komplikasi {sp}.\n\n{HASIL_KALIMAT|Mainboardnya terindikasi lemah}, semisal dilanjutkan service estimasi biayanya lebih dari *{BIAYA|500rb}*\n\n*Catatan*\n- Ada resiko gagal service jadi mati total\n- Jika berhasil service, kedepannya juga kami tidak bisa menjamin akan aman normal\n- Untuk kondisi HDD, key, ram, baterai dan komponen lain belum bisa cek.\n{CATATAN}\n\nBagaimana mohon konfirmasinya?\n'+TUTUP},
 
-{id:'MOBO_PROCI',grup:'mobo',nama:'Mobo & processor (PC)',contoh:'pak budi, cpu rakitan h81\n- mobo venomrx h81 450k\n- processor i3 gen4 185-230\n- psu jika sekalian mau diganti 160k\n- ram 4gb 200k\n- jasa pasang 75-130\nnote\n- jasa pasang 130rb jika windows error dan harus install ulang, 75rb tanpa install',
+{id:'MOBO_PROCI',grup:'mobo',nama:'Mobo & processor (PC)',contoh:'pak budi, cpu rakitan h81\n- mobo venomrx h81 450k\n- processor i3 gen4 185-230\n- psu jika sekalian mau diganti 160k\n- ram 4gb 200k\n- jasa pasang 75-140\nnote\n- jasa pasang 140rb jika windows error dan harus install ulang, 75rb tanpa install',
 teks:'Selamat {SALAM} {SAPA}.\nKami dari Teknisi Internasional Komputer Karanganyar.\n\nMau menginfokan {sp}, ini setelah kami cek ini indikasi diantara mainboard atau processornya.\nUntuk service mainboard sudah kami lakukan namun ini indikasi ada komponen yg harus diganti sedangkan kami tidak punya partnya.\n\nKami beri solusi ganti partnya, untuk kerusakan bisa mainboard saja bisa juga processor dan ramnya yg kena, karna kebetulan ini kami mau cek tidak ada part yg sama.\n\nRincian biayanya sbb :\n{RINCIAN_BARIS}\n\n*Catatan.*\n- Untuk Processor & RAM semisal aman tidak perlu ganti\n- Untuk kondisi yg lain seperti SSD, HDD, VGA blm bisa cek\n- Jika ACC, proses pengerjaan {ESTIMASI|2-3 harian}\n{CATATAN}\n\nBagaimana {sp}, mohon konfirmasinya?\n'+TUTUP},
 
 {id:'GANTI_CARTRIDGE',grup:'printer',nama:'Ganti cartridge',contoh:'bu sari, canon mp287\nkeluhan hasil cetak warna pudar\n- cartridge hitam 250k\n- cartridge warna 300k\n- jasa pasang 50k',
@@ -1178,7 +1192,7 @@ U('U3','Ganti charger / adaptor',50*K,'chg charger adaptor adapter cas','penjual
 U('U4','Ganti WiFi card',100*K,'wifi wlan card kartu','setara lepas pasang WiFi Rp 75.000 (B20) + margin'),
 U('U5','Ganti kamera / webcam',125*K,'kamera webcam cam','bongkar bezel layar, di bawah ganti fleksibel (B19)'),
 U('U6','Ganti RAM',60*K,'ram memori memory ddr','jasa pasang part bongkar casing Rp 60.000 (B24)'),
-U('U7','Ganti SSD / HDD + install',130*K,'ssd hdd hardisk harddisk nvme storage','pasang + install Rp 130.000 (B26)'),
+U('U7','Ganti SSD / HDD + install',140*K,'ssd hdd hardisk harddisk nvme storage','pasang + install Rp 140.000 (B26)'),
 U('U8','Ganti HDD caddy / converter',60*K,'caddy converter konverter dvd','jasa pasang part bongkar casing Rp 60.000 (B24)'),
 U('U9','Ganti baterai CMOS',75*K,'cmos bios jam','setara servis bongkar/lepas pasang Rp 75.000 (B20)'),
 U('U10','Ganti tombol / switch power',125*K,'power tombol switch saklar','bongkar casing + solder ringan, setara ganti port non-tanam (B38)'),
@@ -1189,11 +1203,11 @@ U('U14','Ganti cartridge infus pabrik',50*K,'cartridge katrit infus tinta','jasa
 U('U15','Ganti head / pompa printer',75*K,'head pompa printhead printer','setara servis printhead Rp 75.000 (D7)'),
 U('U16','Ganti roller / mekanik printer',75*K,'roller roll mekanik mekanis printer','setara servis roll/mekanik Rp 75.000 (D8)'),
 U('X1','Part lain, ringan (tanpa bongkar / backdoor)',50*K,'','ringan: di atas pasang part backdoor Rp 30.000 (B25)'),
-U('X2','Part lain, sedang (bongkar casing)',100*K,'','sedang: setara ganti speaker HPP + Rp 100.000 (B7)'),
-U('X3','Part lain, berat (bongkar total / tanam)',175*K,'','berat: setara ganti keyboard tanam HPP + Rp 175.000 (B3)')];
+U('X2','Part lain, sedang (bongkar casing)',120*K,'','sedang: setara ganti speaker HPP + Rp 120.000 (B7)'),
+U('X3','Part lain, berat (bongkar total / tanam)',180*K,'','berat: setara ganti keyboard tanam HPP + Rp 180.000 (B3)')];
 var KATA_TARIF={B2:'kb key keyboard',B3:'kb key keyboard',B4:'kb key keyboard',B5:'kb key keyboard',B7:'spk speaker suara',B9:'tp touchpad',B13:'fan kipas',B14:'fan kipas',
-  B15:'lcd led layar screen panel',B16:'lcd led layar screen panel',B17:'lcd led layar screen panel ts',B19:'flex fleksibel flexible kabel',B23:'mobo mb mainboard',B32:'engsel hinge',B34:'casing case csg body',
-  B37:'port charger dc jack',B38:'port charger dc jack',D9:'busa printer',D11:'printer',E1:'monitor',E2:'proyektor projector',E3:'macbook mac'};
+  B15:'lcd led layar screen panel',B16:'lcd led layar screen panel',B17:'lcd led layar screen panel ts',B19:'flex fleksibel flexible kabel',F5:'mobo mb mainboard laptop lempar',F6:'mobo mb mainboard laptop lempar gaming',B32:'engsel hinge',B34:'casing case csg body',
+  B37:'port charger dc jack',B38:'port charger dc jack',D9:'busa printer',F4:'printer lempar',F1:'monitor lempar',F2:'proyektor projector lempar',F3:'macbook mac lempar',E9:'macbook mac part',E10:'macbook mac part',E11:'macbook mac part'};
 var POPULER=['B3','B16','U1','B32','B7','B13','B38','U3','B2','B15'];
 function kerja(id){if(MAP[id]&&MAP[id].mode==='hpp')return MAP[id];for(var i=0;i<USULAN.length;i++)if(USULAN[i].id===id)return USULAN[i];return null;}
 function semuaKerja(){return TARIF.filter(function(t){return t.mode==='hpp'&&t.aktif!==false;}).concat(USULAN.filter(function(u){return u.id.charAt(0)==='U';}));}
@@ -1209,7 +1223,7 @@ function cariKerja(q){
 }
 function usulanUntuk(nama){var r=cariKerja(String(nama).replace(/\b(ganti|gnt|pasang|psg)\b/gi,'')).filter(function(x){return x.usulan;});return r[0]||kerja('X2');}
 function sudahMatot2(k){return /matot|mati total|short|konslet|korslet|tidak bisa nyala|tdk bisa nyala/i.test(k||'');}
-function opsiSSD(){var o=[],J=130*K;['128GB','256GB','512GB'].forEach(function(c,i){var a=null,b=null;VGEN.forEach(function(v){if(/^SSD/.test(v.grup)&&v.nama.indexOf(c)>=0&&v.grup!=='SSD M.2 SATA'){var h=v.harga+J;a=a==null?h:Math.min(a,h);b=b==null?h:Math.max(b,h);}});
+function opsiSSD(){var o=[],J=hrg('B26');['128GB','256GB','512GB'].forEach(function(c,i){var a=null,b=null;VGEN.forEach(function(v){if(/^SSD/.test(v.grup)&&v.nama.indexOf(c)>=0&&v.grup!=='SSD M.2 SATA'){var h=v.harga+J;a=a==null?h:Math.min(a,h);b=b==null?h:Math.max(b,h);}});
   if(a!=null)o.push((i+1)+'. SSD '+c.toLowerCase()+' biaya *'+fmtKR(a,b)+'*');});return o.join('\n');}
 function hargaK(it){if(it.gratis)return '*_Gratis_*';if(it.min!=null)return '*_'+fmtKR(it.min,it.max)+'_*';if(it.final==null)return '*_[HARGA]_*';return (it.normal>it.final?'~'+rp(it.normal)+'~ ':'')+'*_'+rp(it.final)+'_*';}
 function garK(it){return it.garansi?(/^non/.test(it.garansi)?' ( non-garansi )':' ( garansi '+it.garansi+' )'):'';}
@@ -1222,6 +1236,7 @@ function isiTpl(P,cfg){
   for(var k in P.v)V[k]=P.v[k];
   if(P.biaya)V.BIAYA=fmtKR(P.biaya[0],P.biaya[1]);else if(w.length&&!w.some(function(x){return x.final==null&&x.min==null&&!x.gratis;}))V.BIAYA=fmtKR(P.T.min,P.T.max);
   if(P.biaya)V.BIAYARP=rpR(P.biaya[0],P.biaya[1]);else if(V.BIAYA)V.BIAYARP=rpR(P.T.min,P.T.max);
+  if(!V.BIAYA&&/^CLEANING/.test(P.tpl))V.BIAYA=kisaranCleaning(P);
   if(P.biayaPart)V.BIAYAPART=fmtKR(P.biayaPart[0],P.biayaPart[1]);
   V.HASIL=P.cek.length?P.cek.map(function(x){return '- '+x;}).join('\n'):'';
   V.HASIL_KALIMAT=P.cek.length?P.cek.join('. '):'';
@@ -1248,6 +1263,17 @@ function isiTpl(P,cfg){
   });
   var s=out.join('\n').replace(/\n?\u0000\n?/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
   return {teks:uangWA(s),miss:miss};
+}
+/* Cleaning tanpa "biaya ..." di ketikan: kisaran dari tarif 2027 sesuai unit. Unit tidak dikenali = seluruh kisaran. */
+var UNIT_GAMING=/\b(gaming|legion|loq|rog|tuf|strix|zephyrus|nitro|predator|helios|omen|victus|katana|cyborg|raider|stealth|vector|alienware|pongo|g[fpelst]\d{2}\w*|fx\d{3}\w*|fa\d{3}\w*|an5\d{2}\w*|an1[567]\w*)\b/i;
+function kisaranCleaning(P){
+  var s=[P.unit,P.keluhan].concat(P.catatan||[],P.bebas||[]).join(' '),h=function(a,b){var x=hrg(a),y=hrg(b||a);return fmtKR(x,y);},gm=UNIT_GAMING.test(s),m;
+  if(/^\s*(pc|cpu|komputer)\b/i.test(P.unit||''))return gm?h('C4','C4b'):h('C3','C4b');
+  if(gm)return h('B12','B12b');
+  if(/\bcore ?2\b/i.test(s))return h('B10');
+  if((m=s.match(/\bgen(?:erasi)?\s*-?(\d{1,2})\b/i)))return h(+m[1]<=5?'B10':'B11');
+  if((m=s.match(/\bi[3579][- ]?(\d{4,5})[a-z0-9]*\b/i))){var g=m[1].length===5?+m[1].slice(0,2):+m[1].charAt(0)===1?10:+m[1].charAt(0);return h(g<=5?'B10':'B11');}
+  return h('B10','B12b');
 }
 var NAMA_TOKEN={SAPA:'Sapaan & nama customer (baris pertama, mis. "kak budi, acer a314-22")',UNIT:'Unit (setelah koma di baris pertama)',KELUHAN:'Keluhan (tulis "keluhan ...")',BIAYA:'Biaya (tulis "biaya 400-450" atau baris pekerjaan dengan harga)',
   HASIL:'Hasil cek (tulis "cek ..." per temuan)',BAGIAN:'Bagian yang dicurigai (tulis "bagian ...")',BIAYAPART:'Biaya jika ganti part (tulis "part 300")',DP:'DP (tulis "dp 100")',SISA:'Sisa bayar (perlu harga part dan dp)',
@@ -1290,11 +1316,11 @@ function periksaTpl(P,cfg,hasil,teks){
   var V=[];function e(m){V.push({lvl:'err',msg:m});}function w(m){V.push({lvl:'warn',msg:m});}
   var t=TPLMAP[P.tpl];
   hasil.miss.forEach(function(k){if(k==='SAPA'&&t.statis)return;e('Belum diisi: '+(NAMA_TOKEN[k]||k)+'.');});
-  P.items.forEach(function(it){if(it.tanpaTarif)e(it.nama+': tidak ada di Tarif 2026, isi harga langsung (mis. "'+it.nama.toLowerCase()+' 450k").');
-    else if(it.hpp&&it.tarif)V.push({lvl:'info',msg:it.nama+': HPP '+rp(it.hpp)+' + '+rp(it.markup)+' = '+rp(it.final)+(it.fee!=null?' · jasa teknisi '+rp(it.fee)+' · toko '+rp(it.markup-it.fee):'')+' ('+(it.usulan?'USULAN, tidak ada di Tarif 2026: ':it.tarif.id+' ')+it.tarif.nama+')'});if(it.usulan)w(it.nama+': tambahan '+rp(it.markup)+' adalah usulan ('+it.tarif.dasar+'). Konfirmasi SPV/Admin.');});
+  P.items.forEach(function(it){if(it.tanpaTarif)e(it.nama+': tidak ada di Tarif 2027, isi harga langsung (mis. "'+it.nama.toLowerCase()+' 450k").');
+    else if(it.hpp&&it.tarif)V.push({lvl:'info',msg:it.nama+': HPP '+rp(it.hpp)+' + '+rp(it.markup)+' = '+rp(it.final)+(it.fee!=null?' · jasa teknisi '+rp(it.fee)+' · toko '+rp(it.markup-it.fee):'')+' ('+(it.usulan?'USULAN, tidak ada di Tarif 2027: ':it.tarif.id+' ')+it.tarif.nama+')'});if(it.usulan)w(it.nama+': tambahan '+rp(it.markup)+' adalah usulan ('+it.tarif.dasar+'). Konfirmasi SPV/Admin.');});
   if(P.sapaanAuto)w('Sapaan tidak ditulis, dipakai "Kak". Tulis pak / bu / mas / mbak jika perlu.');
   if(P.tpl==='MOBO'&&!P.keluhan)w('Kondisi awal belum ditulis. Unit belum mati total wajib disebut risiko mati total, unit sudah mati total tidak.');
-  if(P.tpl==='INUL'&&P.biaya&&P.biaya[0]>85*K)w('Biaya install ulang melebihi tarif Rp 85.000.');
+  if(P.tpl==='INUL'&&P.biaya&&P.biaya[0]>hrg('A1'))w('Biaya install ulang melebihi tarif '+rp(hrg('A1'))+'.');
   if(teks){if(/~~/.test(teks))e('Ada tanda ~~. WhatsApp memakai satu tanda ~.');if(/\*\*/.test(teks))w('Ada tanda ** berdempetan. Cek format tebal.');}
   return V;
 }
@@ -1305,7 +1331,7 @@ function pakaiSheet(D,cfg){
   function baris(rows){if(!rows||rows.length<2)return [];var h=rows[0].map(function(x){return String(x).trim().toLowerCase();});return rows.slice(1).filter(function(r){return r&&r.some(function(c){return String(c).trim();});}).map(function(r){var o={};h.forEach(function(k,i){o[k]=r[i]==null?'':String(r[i]);});return o;});}
   var sk=baris(D.SINGKATAN),nsk=0;sk.forEach(function(r){if(/percakapan/i.test(r.jenis||'')&&r.singkatan&&r.arti){String(r.singkatan).split('/').forEach(function(k){k=k.trim();if(k){var o={};o[k]=r.arti;tambahSingkatan(o);nsk++;}});}});if(nsk)log.push(nsk+' singkatan');
   var tp=baris(D.TEMPLATE_FU);if(tp.length){var n=0;tp.forEach(function(r){if(!r.id||!r.teks)return;var ada=TPLMAP[r.id],o=ada||{id:r.id};o.teks=r.teks.replace(/\r/g,'');o.grup=r.grup||o.grup||'laptop';o.nama=r.nama||o.nama||r.id;if(r.contoh_input)o.contoh=r.contoh_input.replace(/\r/g,'');o.statis=!/\{(SAPA|UNIT|KELUHAN|BIAYA)/.test(o.teks);o.aktif=ya(r.aktif);if(!ada)TPL.push(o);n++;});indeksTpl();log.push(n+' template');}
-  var tf=baris(D.TARIF);if(tf.length){var MODE={'tetap':'fixed','hpp + selisih':'hpp','rentang':'range','mulai dari':'from','hitung otomatis':'apps'};tf.forEach(function(r){var t=MAP[r.id];if(!t){t={id:r.id,cat:'E',role:'servis'};TARIF.push(t);MAP[r.id]=t;}
+  var tf=baris(D.TARIF);if(tf.length){var MODE={'tetap':'fixed','hpp + selisih':'hpp','rentang':'range','mulai dari':'from','hitung otomatis':'apps'};tf.forEach(function(r){var t=MAP[r.id];if(!t){t={id:r.id,cat:KATEGORI[String(r.id).charAt(0)]?String(r.id).charAt(0):'E',role:'servis'};TARIF.push(t);MAP[r.id]=t;}
       t.nama=r.jenis_servis||t.nama;t.label=r.nama_di_pesan||t.label;t.mode=MODE[String(r.cara_hitung).toLowerCase()]||t.mode;var g=function(x){var v=angkaSheet(x);return v||null;};
       if(t.mode==='fixed')t.harga=g(r.tarif)||t.harga;if(t.mode==='hpp'){t.markup=g(r.selisih_dari_hpp)||t.markup;}if(t.mode==='range'||t.mode==='from'){t.min=g(r.tarif_min)||t.min;t.max=g(r.tarif_max)||t.max;}
       t.fee=r.fee_teknisi!==''?angkaSheet(r.fee_teknisi):null;t.pasta=angkaSheet(r.biaya_pasta)||0;t.garansi=r.garansi_default||'';t.ket=r.keterangan||'';t.aktif=ya(r.aktif);});log.push(tf.length+' tarif');}
@@ -1381,7 +1407,7 @@ function htmlBaca(){
   return o;
 }
 var CARA_UMUM=[['budi acer a314-22','baris pertama: nama dan unit. Sapaan (kak / pak / bu / mas / mbak) boleh ditulis, kalau tidak dipakai Kak'],['baterai kembung','tulis apa adanya: baris teks pertama dibaca sebagai keluhan, berikutnya hasil cek atau catatan sesuai jenis FU'],
- ['400-450','angka saja dibaca sebagai biaya. 150 / 150rb / 150k / 1,5jt semua jadi Rp'],['ganti ssd 256 1070','pekerjaan dengan harga di akhir, total dihitung otomatis'],['gnt kb hpp 75','HPP saja: tambahan & jasa teknisi otomatis dari Tarif 2026'],
+ ['400-450','angka saja dibaca sebagai biaya. 150 / 150rb / 150k / 1,5jt semua jadi Rp'],['ganti ssd 256 1070','pekerjaan dengan harga di akhir, total dihitung otomatis'],['gnt kb hpp 75','HPP saja: tambahan & jasa teknisi otomatis dari Tarif 2027'],
  ['2-3 hari','lama pengerjaan'],['garansi 1 bulan','garansi (th / bln / mg)'],['dp 100','DP yang sudah dibayar'],['0812xxxx','nomor WA customer untuk tombol Buka WhatsApp'],['note','baris setelahnya jadi catatan tambahan'],
  ['keluhan ... / cek ... / biaya ...','kata bantu tetap bisa dipakai kalau mau lebih pasti']];
 function htmlCara(){
@@ -1458,7 +1484,7 @@ function htmlBaris(){
     f+=fld('Garansi',inT(p+'garansi',l.garansi,'mis. 2 minggu',' list="dl-garansi"'));
     f+=fld('Kelompok',sel(p+'group',l.group||'',[['','Wajib'],['opsional','Opsional'],['A','Pilihan (pilih satu)']],1));
     var fl=cek(p+'est',l.est,'Estimasi (rentang)',1)+cek(p+'gratis',l.gratis,'Gratis',1);
-    if(t&&t.pasta)fl+=cek(p+'bawaPasta',l.bawaPasta,'User bawa pasta sendiri',1);
+    if(t&&t.pasta&&!t.pcm)fl+=cek(p+'bawaPasta',l.bawaPasta,'User bawa pasta sendiri',1);
     return '<div class="ln"><div class="ln-head"><input type="text" data-k="'+p+'nama" value="'+esc(l.nama)+'" aria-label="Nama pekerjaan di pesan"><button type="button" class="x" data-act="hapus-baris" data-i="'+i+'" aria-label="Hapus baris">×</button></div>'+
       '<div class="ln-src">'+esc(src)+'</div><div class="ln-grid">'+f+'</div><div class="ln-flags">'+fl+'</div><div class="ln-note" data-o="ln.'+l.id+'.note">'+catatanBaris(l,h)+'</div></div>';
   }).join('');
@@ -1472,9 +1498,9 @@ function htmlTotal(){
   o+='<div><span class="muted">Internal: fee teknisi sesuai tarif</span><span>'+(R.feeAda?rp(R.fee):'tidak tertulis di tarif')+'</span></div>';
   return o;
 }
-function htmlSaran(){if(!XK.wajibDiskon)return '';var l=KS.lines[XK.saranDiskon];return 'Ada 2 jenis servis atau lebih. Tarif 2026 mewajibkan diskon minimal Rp 25.000 di salah satunya. <button type="button" class="btn sm" data-act="diskon25">Diskon '+rp(XK.kurangDiskon)+' di '+esc(l?l.nama:'')+'</button>';}
+function htmlSaran(){if(!XK.wajibDiskon)return '';var l=KS.lines[XK.saranDiskon];return 'Ada 2 jenis servis atau lebih. Tarif 2027 mewajibkan diskon minimal Rp 25.000 di salah satunya. <button type="button" class="btn sm" data-act="diskon25">Diskon '+rp(XK.kurangDiskon)+' di '+esc(l?l.nama:'')+'</button>';}
 function kartuBaris(){
-  return '<section class="card"><div class="card-head"><h2>Rincian biaya</h2><span class="small muted">Tarif 2026 = tarif maksimal</span></div>'+
+  return '<section class="card"><div class="card-head"><h2>Rincian biaya</h2><span class="small muted">Tarif 2027 = tarif maksimal</span></div>'+
     '<div class="row"><button type="button" class="btn sm" data-act="tambah-part">+ Barang / part</button><button type="button" class="btn sm" data-act="tambah-custom">+ Pekerjaan lain</button>'+(KS.lines.length?'<button type="button" class="btn sm ghost danger" data-act="kalk-kosong">Hapus semua</button>':'')+'</div>'+
     '<div class="stack" style="gap:10px">'+htmlBaris()+'</div><div data-o="saran" class="'+(XK.wajibDiskon?'note warn':'')+'">'+htmlSaran()+'</div>'+
     '<div class="row">'+cek('opts.aturanDobel',KS.opts.aturanDobel,'Aturan jasa pasang dobel',1)+cek('opts.macbook',KS.opts.macbook,'Unit MacBook (+Rp 50.000)',1)+'</div>'+
@@ -1490,7 +1516,7 @@ function daftarTarif(kat,q){
     return hit.length?'<div class="tgroup">'+hit.map(trow).join('')+'</div>':'<p class="empty">Tidak ada tarif yang cocok. Jenis servis di luar daftar dikonsultasikan ke SPV, Admin, atau Manajer.</p>';}
   var rows=L.TARIF.filter(function(t){return t.cat===kat;});
   if(kat!=='B')return '<div class="tgroup">'+rows.map(trow).join('')+(kat==='E'?'<div class="trow" style="cursor:default"><span class="id">E4</span><span><span class="nm">Servis hardware Macbook</span><br><span class="kt">Centang Unit MacBook di kalkulator</span></span><span class="hg"><b>+ Rp 50.000</b><span>dari tarif laptop biasa</span></span></div>':'')+'</div>';
-  return L.SUB_B.map(function(s){return '<div class="tgroup"><h3>'+esc(s[2])+'</h3>'+rows.filter(function(t){var n=+t.id.slice(1);return n>=s[0]&&n<=s[1];}).map(trow).join('')+'</div>';}).join('');
+  return L.SUB_B.map(function(s){return '<div class="tgroup"><h3>'+esc(s[2])+'</h3>'+rows.filter(function(t){var n=parseInt(t.id.slice(1),10);return n>=s[0]&&n<=s[1];}).map(trow).join('')+'</div>';}).join('');
 }
 function chipKat(aktif,act){return Object.keys(L.KATEGORI).map(function(c){return '<button type="button" data-act="'+act+'" data-v="'+c+'" aria-pressed="'+(aktif===c)+'">'+esc(L.KATEGORI[c].replace('Servis hardware ','').replace('Servis ','').replace(/^./,function(x){return x.toUpperCase();}))+'</button>';}).join('');}
 
@@ -1511,11 +1537,11 @@ function htmlQKHasil(){var r=hitungQK(),t=kerjaQK();
     '<div class="qk-rows"><div><span>HPP part</span><span>'+rp(r.hpp)+'</span></div><div><span>Tambahan '+(t.usulan?'(usulan)':'sesuai tarif ('+esc(t.id)+')')+'</span><span>+ '+rp(t.markup)+'</span></div>'+
     '<div class="sum"><span>Harga real</span><span>'+rp(r.real)+'</span></div>'+(r.bul!==r.real?'<div><span>Pembulatan ke atas</span><span>+ '+rp(r.bul-r.real)+'</span></div>':'')+
     '<div class="int"><span>Jasa teknisi'+(t.usulan?' (usulan)':'')+'</span><span>'+(r.fee!=null?rp(r.fee):'tidak tertulis di tarif')+'</span></div><div class="int"><span>Bagian toko</span><span>'+rp(r.toko)+'</span></div></div>'+
-    (t.usulan?'<div class="note warn">Tidak ada di Tarif 2026. Tambahan ini usulan: '+esc(t.dasar)+'. Konfirmasi SPV / Admin sebelum dipakai.</div>':'')+
+    (t.usulan?'<div class="note warn">Tidak ada di Tarif 2027. Tambahan ini usulan: '+esc(t.dasar)+'. Konfirmasi SPV / Admin sebelum dipakai.</div>':'')+
     '<div class="row"><button type="button" class="btn pri" data-act="qk-salin">Salin harga</button><button type="button" class="btn" data-act="qk-fu">Masukkan ke ketikan FU</button></div></div>';}
 function kartuQK(){
   var st=[[0,'Tanpa'],[5000,'5rb'],[10000,'10rb'],[25000,'25rb'],[50000,'50rb']].map(function(s){return '<button type="button" data-act="qk-step" data-v="'+s[0]+'" aria-pressed="'+(+QK.step===s[0])+'">'+s[1]+'</button>';}).join('');
-  return '<section class="card qk"><div class="card-head"><h2>Hitung harga dari HPP</h2><span class="small muted">Tambahan & jasa teknisi otomatis dari PL Tarif Servis 2026</span></div>'+
+  return '<section class="card qk"><div class="card-head"><h2>Hitung harga dari HPP</h2><span class="small muted">Tambahan & jasa teknisi otomatis dari PL Tarif Servis 2027</span></div>'+
     '<div class="qk-grid"><div class="stack" style="gap:12px"><label class="f">Cari pekerjaan / part<input type="search" id="qk-cari" value="'+esc(QK.q)+'" placeholder="Ketik 2 huruf: kb, la, ba, eng, fan, ch ..." autocomplete="off"></label>'+
     '<div class="qk-list" id="qk-list">'+htmlQKList()+'</div>'+
     '<label class="f">HPP part<input type="text" id="qk-hpp" class="rp big" inputmode="numeric" value="'+esc(QK.hpp)+'" placeholder="mis. 500 atau 500.000"></label>'+
@@ -1560,7 +1586,7 @@ function htmlVgen(){
   var spek=[];L.VGEN.forEach(function(v){if(v.grup==='RAM laptop')spek.push([v.nama.replace('RAM laptop V-Gen ',''),v.status]);});
   var ram=spek.map(function(s){return '<tr><td><b>'+esc(s[0])+'</b>'+(s[1]?' <span class="pill warn">'+esc(s[1])+'</span>':'')+'</td><td class="r">'+selV(vIdx('RAM laptop',s[0]))+'</td><td class="r">'+selV(vIdx('RAM PC',s[0]))+'</td></tr>';}).join('');
   return '<div class="duo"><div class="stack" style="gap:12px"><h3>SSD V-Gen</h3><div class="tblwrap"><table><thead><tr><th>Kapasitas</th><th class="r">SATA 2.5"</th><th class="r">M.2 SATA</th><th class="r">M.2 NVMe</th></tr></thead><tbody>'+ssd+'</tbody></table></div>'+
-    '<ul class="rules"><li>Garansi SSD dan RAM V-Gen <b>1 tahun</b>.</li><li>Jasa pasang SSD + install Windows <b>Rp 130.000</b>.</li><li>Jasa pasang RAM saja <b>Rp 60.000</b>.</li><li>SSD + RAM sekaligus, jasa total <b>Rp 130.000</b>.</li><li>Cek jenis slot dan kompatibilitas sebelum menawarkan.</li></ul></div>'+
+    '<ul class="rules"><li>Garansi SSD dan RAM V-Gen <b>1 tahun</b>.</li><li>Jasa pasang SSD + install Windows <b>'+rp(L.MAP.B26.harga)+'</b>.</li><li>Jasa pasang RAM saja <b>'+rp(L.MAP.B24.harga)+'</b>.</li><li>SSD + RAM sekaligus, jasa total <b>'+rp(L.MAP.B26.harga)+'</b>.</li><li>Cek jenis slot dan kompatibilitas sebelum menawarkan.</li></ul></div>'+
     '<div class="stack" style="gap:12px"><h3>RAM V-Gen</h3><div class="tblwrap"><table><thead><tr><th>Tipe</th><th class="r">Laptop</th><th class="r">PC</th></tr></thead><tbody>'+ram+'</tbody></table></div></div></div>'+
     '<p class="small muted">PL 7 November 2026. Harga belum termasuk jasa, harga dan stok dapat berubah. Klik harga untuk menambahkannya ke kalkulator.</p>';
 }
@@ -1569,12 +1595,12 @@ function htmlTarifBody(){
   if(UI.tsec==='vgen')return htmlVgen();
   if(UI.tsec==='catatan')return '<ul class="rules"><li>Tarif adalah <b>tarif maksimal</b>. Teknisi boleh memberi diskon jika pengerjaan mudah atau unit jadul/low-end.</li>'+
     '<li><b>Jasa pasang dobel dihitung satu.</b> Ganti layar + tambah SSD: jasa pasang SSD tidak dihitung, jadi ganti layar + install.</li>'+
-    '<li><b>Servis hardware + pasang part dihitung jasa servis saja.</b> Servis keyboard + tambah SSD: Rp 95.000 + install Rp 85.000.</li>'+
+    '<li><b>Servis hardware + pasang part dihitung jasa servis saja.</b> Servis keyboard + tambah SSD: '+rp(L.MAP.B1.harga)+' + install '+rp(L.MAP.A1.harga)+'.</li>'+
     '<li><b>Dua jenis servis atau lebih:</b> wajib diskon minimal Rp 25.000 di salah satu jenis servis.</li>'+
     '<li><b>Servis gratis</b> diizinkan untuk kasus ringan yang sekali jalan dengan pengerjaan utama.</li>'+
     '<li>Install 2-3 aplikasi: tarif kelompok termahal + Rp 5.000. Standar tanpa request Rp 40.000, standar + request Rp 50.000, di atas 3 aplikasi medium-berat Rp 50.000.</li>'+
     '<li>Jenis dan skenario yang belum tercantum wajib dikonsultasikan ke SPV, Admin, atau Manajer.</li></ul>'+
-    '<p class="small muted">Sumber: Pricelist Tarif Servis Inter 2026 Rev2 dan Master Workflow SOP FU versi 1.0.</p>';
+    '<p class="small muted">Sumber: Pricelist Tarif Servis Inter 2027 dan Master Workflow SOP FU versi 1.0.</p>';
   return daftarTarif(UI.tsec,'');
 }
 function viewTarif(){
@@ -2220,8 +2246,14 @@ function prosesLogin(){
 }
 
 /* ---------- versi & catatan pembaruan (klik versi di bawah halaman) ---------- */
-var VERSI='1.2.1';
+var VERSI='1.3';
 var CHANGELOG=[
+ {v:'1.3',tgl:'2 Januari 2027',pendek:'2 Jan 2027',judul:'Tarif servis 2027',isi:[
+  ['up','Seluruh tarif diganti ke Pricelist Tarif Servis Inter 2027, tarif 2026 dihapus'],
+  ['new','Kelompok Servis lempar: monitor, proyektor, MacBook, printer, laptop consumer, laptop gaming / premium'],
+  ['new','Ganti part MacBook per tahun, repasta PCM, repasta VGA, dan crimping kabel LAN'],
+  ['up','Kalkulator, ketikan inul, dan template Install Ulang memakai Rp 95.000; pasang + install Rp 140.000'],
+  ['up','Template Cleaning: kisaran Rp 125.000 - 275.000, otomatis menyempit sesuai unit (gaming, Intel lama / baru, PC) bila biaya tidak diketik']]},
  {v:'1.2.1',tgl:'23 November 2026',pendek:'23 Nov 2026',judul:'Perbaikan AI',isi:[
   ['up','Draft balasan Konsultasi kini bergaya FU toko: salam, nama teknisi, unit ditebalkan, Catatan, konfirmasi, dan tanda teknisi'],
   ['new','Konsultasi dan FU bebas otomatis mencari riwayat customer / unit yang cocok, jadi tidak perlu mengetik ulang'],

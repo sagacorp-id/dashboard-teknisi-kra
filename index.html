@@ -2,13 +2,13 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI Asisten Teknisi Karanganyar</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.6.4">
+<meta name="theme-color" content="#283D72"><meta name="kra-versi" content="v1.6.5">
 <link rel="icon" type="image/png" sizes="512x512" href="ikon/ikon-512.png"><link rel="icon" type="image/png" sizes="192x192" href="ikon/ikon-192.png">
 <link rel="apple-touch-icon" href="ikon/ikon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Teknisi KRA">
 <script src="config.js"></script>
-<script src="kra-api.js?v=164"></script>
+<script src="kra-api.js?v=165"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -9417,7 +9417,7 @@ html.ck-on .sq-opsi { z-index: 30; }
     Object.keys(BK.sumber).forEach(function (k) {
       var s = BK.sumber[k], o = luar[k] || {};
       Object.keys(o).forEach(function (n) { s[n] = o[n]; });
-      if (!s.alamat && mandiri && s.pages) s.alamat = s.dalam ? new URL('fu/index.html?v=164', location.href).href : location.origin + '/' + s.pages;   // standalone: akun GitHub yang sama
+      if (!s.alamat && mandiri && s.pages) s.alamat = s.dalam ? new URL('fu/index.html?v=165', location.href).href : location.origin + '/' + s.pages;   // standalone: akun GitHub yang sama
     });
   })();
   VIEW_JUDUL.stok = 'Stok PL Inter'; VIEW_JUDUL.fu = 'FU Teknisi';
@@ -10441,8 +10441,9 @@ html.ck-on .sq-opsi { z-index: 30; }
   try { $('cariQ').setAttribute('placeholder', 'Cari nama + seri, atau no faktur (SRV-051226007)'); } catch (e) {}
 
   /* ============ KRA standalone v1.4 (9 Des 2026): tampilan baru ============ */
-  var KRA_VERSI = 'v1.6.4';
+  var KRA_VERSI = 'v1.6.5';
   var KRA_LOG = [
+    { v: 'v1.6.5', tgl: '2 Jan 2027', isi: ['Popup Ubah / Tambah di Dashboard bisa ditutup dengan klik di luar kotaknya (Esc tetap bisa)', 'FU Teknisi memakai Tarif Servis 2027; tarif 2026 dihapus dari halaman dan sheet DATABASE FU TEKNISI', 'FU Teknisi › Tarif: kelompok baru Servis lempar, ganti part MacBook per tahun, repasta PCM, crimping kabel LAN'] },
     { v: 'v1.6.4', tgl: '2 Jan 2027', isi: ['Rekap Bulanan dan Rekap Harian langsung (live): selama tabnya terbuka, LAP SERVIS, sheet dashboard, dan kiriman SID dicek tiap ±4 detik', 'LAP SERVIS dibaca langsung dari file admin, tidak lagi menunggu salinan per jam', 'Keterangan Live menampilkan jam cek terakhir dan jam admin menyimpan file'] },
     { v: 'v1.6.3', tgl: '2 Jan 2027', isi: ['Ganti bulan: servis ditunggu bulan lalu tidak lagi ikut tercatat di tab bulan baru', 'Rekap part Ryan tetap terbaca walau judul kolom di LAP SERVIS masih ILYAS', 'Fee jasa tidak lagi minus selama rekap jasa masih Rp0'] },
     { v: 'v1.6.2', tgl: '31 Des 2026', isi: ['Rekap Harian: pilihan Bulan laporan. Laporan bulan yang sudah lewat (mulai Desember 2026) bisa dibuka, dilengkapi dan disalin lengkap', 'Pergantian bulan tidak lagi menimpa catatan bulan lalu di tab _REKAP_HARIAN; baris Desember yang terlanjur kosong dipulihkan saat laporan Desember dibuka', 'Shortcut layar penuh diperbaiki dan ikonnya lebih tajam'] },
@@ -12940,6 +12941,16 @@ html.ck-on .sq-opsi { z-index: 30; }
     } catch (e) {}
     return r;
   };
+  /* v1.6.5: klik di luar kotak menutup popup Ubah / Tambah (sama seperti Edit SID); Esc tetap berlaku. Harus ditekan DAN dilepas di luar kotak, supaya memblok teks tidak ikut menutup. */
+  (function () {
+    var PT = { uxModal: 'uxTutup', edModal: 'edBatal' }, tekan = null;
+    document.addEventListener('pointerdown', function (ev) { tekan = ev.target && PT[ev.target.id] ? ev.target : null; }, true);
+    document.addEventListener('click', function (ev) {
+      var m = ev.target, t = m && PT[m.id]; if (!t || tekan !== m) return;
+      tekan = null; if (m.id === 'uxModal' && $('uxCek').disabled) return;   // sedang menyimpan: tunggu hasilnya
+      $(t).click();
+    });
+  })();
   /* v1.6.4: LIVE. Selama Rekap Bulanan / Rekap Harian tampil, server ditanya tiap ±4 detik; yang dikirim hanya yang berubah. */
   function lvKini() {
     var v = document.querySelector('.view[data-view="bulanan"]'); if (v && !v.hidden && state.rb && state.rb.bln != null) return { bln: rbBlnIso(), tek: state.rb.tek || state.role };
